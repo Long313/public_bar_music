@@ -94,3 +94,11 @@ Kích thước `characters.glb`: khoảng 490 KB, nén Draco. Toàn bộ là hì
 **Ảnh xem trước**
 - `docs/screenshots/blender_character_{long,girl,nam,an}.png`
 - Ảnh trong game: `docs/cute/`
+
+## Nội dung YouTube (Online Lounge, v0.6)
+- Game **không chứa, tải về hay phát lại** âm thanh/video YouTube. Video do người chơi tự dán link được phát bằng trình phát nhúng chính thức (YouTube IFrame Player API, `youtube-nocookie.com`), hiển thị trên màn hình theo điều khoản YouTube API; tên bài lấy từ oEmbed công khai, ảnh bìa từ `i.ytimg.com`.
+- Bản quyền nội dung thuộc chủ video; video bị chủ sở hữu chặn nhúng sẽ không phát.
+- Video dùng để kiểm thử tự động/thủ công: "Me at the zoo" (jNQXAC9IVRw), Big Buck Bunny (Blender Foundation, CC BY 3.0) — chỉ phát qua embed khi chạy script kiểm tra, không đưa vào game.
+
+## Đồ mưa, khay phục vụ (v0.7, 2026-12-23)
+- `Prop_Umbrella`, `Prop_UmbrellaFrame`, `Acc_Raincoat`, `Acc_RainHood`, `Prop_Tray`, `Prop_TrayCups` + 4 clip (`WalkUmbrella`, `StandUmbrella`, `CarryTray`, `HoldTray`) — tự dựng bằng bpy trong `blender/scripts/build_characters.py`, không dùng asset ngoài. Ảnh xem trước: `docs/screenshots/blender_character_{umbrella,poncho,waiter}.png`. Bản trước được lưu ở `blender/versions/v0.3_chibi/*_v04cute.*`.

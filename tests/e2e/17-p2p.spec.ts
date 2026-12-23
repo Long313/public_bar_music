@@ -54,7 +54,7 @@ test('P2P lounge: host browser runs the room, guest joins by link, music request
   await B.page.getByRole('button', { name: '🎵 Order nhạc' }).click();
   await B.page.getByRole('button', { name: 'Yêu cầu Underground Bass' }).click();
   await A.page.getByRole('button', { name: '🎵 Order nhạc' }).click();
-  await A.page.getByRole('button', { name: 'Phát ngay' }).click();
+  await A.page.getByTestId('queue-item').getByRole('button', { name: 'Phát ngay' }).click();
   await expect(B.page.getByTestId('now-playing')).toContainText('Underground Bass');
   await expect.poll(async () => [(await snap(A.page)).record, (await snap(B.page)).record]).toEqual(['underground_bass', 'underground_bass']);
 

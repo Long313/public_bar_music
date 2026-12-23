@@ -1,3 +1,4 @@
+import { Pedestrians } from './Pedestrians';
 import { WarmUp } from './WarmUp';
 import { Suspense, useEffect, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -101,6 +102,7 @@ export function GameCanvas() {
         <Characters />
         <LoungeScene />
         <Traffic />
+        <Pedestrians />
         <Effects />
         <Ambience />
         <Rain />

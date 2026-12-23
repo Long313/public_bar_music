@@ -86,6 +86,9 @@ export const sim = {
     lightPreset: null as number | null,
     staffClip: null as ClipName | null,
     anim: {} as Record<string, { clip: string; time: number; weight: number; pose: number }>,
+    /** passers-by currently on the sidewalk: look key ("~umb" / "~hood" in the rain) + clip */
+    pedestrians: [] as { key: string; clip: string; x: number }[],
+    riders: [] as string[],
   },
 };
 

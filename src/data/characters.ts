@@ -314,3 +314,58 @@ export const WALKIN_NAMES = [
   'Anh shipper', 'Chị áo cam', 'Cậu học sinh', 'Cô gái tóc ngắn', 'Anh xe ôm', 'Chị văn phòng', 'Cặp đôi', 'Anh thợ ảnh',
   'Bạn sinh viên', 'Chú bảo vệ', 'Anh Tây balo', 'Cô bán vé số', 'Anh grab', 'Chị chủ shop',
 ];
+
+function hashSeed(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+const GUEST_HAIRS = ['Hair_Short', 'Hair_Messy', 'Hair_Long', 'Hair_Bun', 'Hair_Undercut', 'Hair_Spiky', 'Hair_Long', 'Hair_Short'];
+const GUEST_SHIRTS = [...SHIRTS, '#f2a7b8', '#5fc9a8', '#ffd36b', '#6fa8ff', '#ff8a3d', '#a8ff60', '#f5ebd8', '#d93434'];
+const GUEST_PANTS = [...PANTS, '#6a4a8a', '#8fa3b8', '#3a8f7a'];
+const GUEST_HAIR_COL = [...HAIR_COL, '#7a4a2c', '#c98c5a', '#e8c35a', '#8a8a8a', '#3a2f5c'];
+const GUEST_SHOES = ['#f2f2f2', '#1d1d1d', '#d93434', '#e7b93b', '#6fa8ff', '#f2a7b8'];
+export const RAIN_COLORS = ['#4aa3e0', '#e85d75', '#ffd23f', '#5fc9a8', '#915bff', '#ff8a3d', '#2a2a2a', '#7ad3ff'];
+
+/**
+ * Online Lounge players: every seed is a different guest (never staff — no apron, no collar/tie uniform).
+ * Seeds are short strings (rolled on the join screen); the room keeps them unique.
+ */
+export function guestAppearance(seed: string): Appearance {
+  const h = hashSeed(seed);
+  const r = (n: number, k: number) => (Math.imul(h ^ (k * 0x9e3779b1), 2654435761) >>> 0) % n;
+  const acc: string[] = [];
+  if (r(10, 1) < 2) acc.push('Acc_Glasses');
+  const extra = r(20, 2);
+  if (extra < 3) acc.push('Acc_HeadphonesNeck');
+  else if (extra < 6) acc.push('Acc_Backpack', 'Acc_BackpackPocket', 'Acc_Strap1', 'Acc_Strap-1', 'Acc_StrapF1', 'Acc_StrapF-1');
+  else if (extra < 7) acc.push('Acc_Camera', 'Acc_CameraGlass');
+  return {
+    hair: GUEST_HAIRS[r(GUEST_HAIRS.length, 3)],
+    hat: r(10, 4) < 2 ? 'Hat_Cap' : null,
+    torso: r(10, 5) < 4 ? 'Over' : 'Tee',
+    longSleeves: r(10, 6) < 3,
+    acc,
+    colors: {
+      skin: SKINS[r(SKINS.length, 7)],
+      shirt: GUEST_SHIRTS[r(GUEST_SHIRTS.length, 8)],
+      pants: GUEST_PANTS[r(GUEST_PANTS.length, 9)],
+      shoes: GUEST_SHOES[r(GUEST_SHOES.length, 10)],
+      hair: GUEST_HAIR_COL[r(GUEST_HAIR_COL.length, 11)],
+      acc: ['#d93434', '#2867b2', '#e7b93b', '#3b9a57', '#151515', '#f2f2f2'][r(6, 12)],
+      acc2: '#111111',
+      rain: RAIN_COLORS[r(RAIN_COLORS.length, 13)],
+    },
+  };
+}
+
+/** Same person dressed for the rain: 'umb' umbrella only (the clip shows it), 'coat' poncho (riders), 'hood' poncho + hood. */
+export function rainGear(a: Appearance, kind: string, key: string): Appearance {
+  const rain = a.colors.rain ?? RAIN_COLORS[hashSeed(key) % RAIN_COLORS.length];
+  if (kind !== 'coat' && kind !== 'hood') return { ...a, colors: { ...a.colors, rain } };
+  const acc = (a.acc ?? []).filter((n) => !/^Acc_(Backpack|Strap|Camera)/.test(n));
+  acc.push('Acc_Raincoat');
+  if (kind === 'hood') acc.push('Acc_RainHood');
+  return { ...a, acc, colors: { ...a.colors, rain } };
+}

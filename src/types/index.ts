@@ -22,7 +22,7 @@ export type ClipName =
   | 'Idle' | 'Walk' | 'SitDown' | 'SitIdle' | 'StandUp' | 'DrinkCoffee' | 'Talk' | 'Laugh' | 'LookAround'
   | 'CheckPhone' | 'HeadBob' | 'Dance' | 'DJMix' | 'DJTurnKnob' | 'DJHeadphone' | 'PourDrink' | 'ShakeDrink'
   | 'CleanTable' | 'Wave' | 'Leave' | 'Angry' | 'Sleepy' | 'Ride' | 'PlayGuitar' | 'SitAngry'
-  | 'DanceB' | 'Cheer' | 'StandDrink';
+  | 'DanceB' | 'Cheer' | 'StandDrink' | 'WalkUmbrella' | 'StandUmbrella' | 'CarryTray' | 'HoldTray';
 
 export interface Appearance {
   hair: string | null; // node name e.g. Hair_Short
@@ -38,6 +38,8 @@ export interface Appearance {
     hair: string;
     acc?: string;
     acc2?: string;
+    /** umbrella canopy / poncho / hood */
+    rain?: string;
   };
 }
 

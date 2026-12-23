@@ -5,7 +5,7 @@ import {
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { clone as skeletonClone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { Appearance } from '../types';
-import { CHARACTER_MAP, walkinAppearance } from '../data/characters';
+import { CHARACTER_MAP, RAIN_COLORS, guestAppearance, rainGear, walkinAppearance } from '../data/characters';
 import { EXPRESSION_NODES, PROP_NODES } from '../systems/AnimationSystem';
 
 const VARIANT_PREFIX = ['Hair_', 'Hat_', 'Acc_', 'Prop_', 'Torso_', 'Arm_Up', 'Arm_Low', 'Mouth_', 'Brow_'];
@@ -16,8 +16,9 @@ const isDynamicPart = (n: string) => n.startsWith('Mouth_') || n.startsWith('Bro
 export function visibleParts(a: Appearance): Set<string> {
   const v = new Set<string>();
   if (a.hair) v.add(a.hair);
-  if (a.hat) {
-    v.add(a.hat);
+  const hood = a.acc?.includes('Acc_RainHood');
+  if (a.hat || hood) {
+    if (a.hat && !hood) v.add(a.hat);
     // hats hide tall hair volumes
     if (a.hair === 'Hair_Spiky' || a.hair === 'Hair_Messy' || a.hair === 'Hair_Undercut' || a.hair === 'Hair_Bun') {
       v.delete(a.hair);
@@ -56,6 +57,7 @@ function materialColor(matName: string, a: Appearance, fallback: Color): Color {
     case 'CH_Hair': return new Color(c.hair);
     case 'CH_Accent': return new Color(c.acc ?? '#333333');
     case 'CH_Accent2': return new Color(c.acc2 ?? '#d93434');
+    case 'CH_Rain': return new Color(c.rain ?? RAIN_COLORS[parseInt(c.shirt.slice(1, 7), 16) % RAIN_COLORS.length]);
     default: return fallback.clone();
   }
 }
@@ -101,8 +103,35 @@ const VY: Appearance = {
   colors: { skin: '#f0c4a0', shirt: '#5fc9a8', pants: '#2b2f38', shoes: '#f2f2f2', hair: '#2a1a10', acc: '#3a2a20', acc2: '#ffc857' },
 };
 
+/** The Online Lounge waiter (Tú): white shirt, black apron, carries the drinks to the guests. */
+const TU: Appearance = {
+  hair: 'Hair_Short',
+  torso: 'Shirt',
+  acc: ['Acc_ApronUp', 'Acc_ApronLow', 'Acc_ApronPocket', 'Acc_Collar'],
+  colors: { skin: '#e0a67e', shirt: '#f2f2f2', pants: '#1d1d1d', shoes: '#1d1d1d', hair: '#141414', acc: '#1b1b1d', acc2: '#d93434' },
+};
+
+/** The DJ's friends who dance inside the shop in the Online Lounge. */
+const FRIENDS: Appearance[] = [
+  { hair: 'Hair_Long', torso: 'Over', longSleeves: true, acc: ['Acc_HeadphonesNeck'],
+    colors: { skin: '#f0c4a0', shirt: '#f2a7b8', pants: '#2b3445', shoes: '#f2f2f2', hair: '#3a2416', acc: '#151515', acc2: '#a8ff60' } },
+  { hair: 'Hair_Undercut', torso: 'Tee', acc: ['Acc_Glasses'],
+    colors: { skin: '#c98b62', shirt: '#ffd36b', pants: '#1d1d1d', shoes: '#d93434', hair: '#111111', acc: '#111111', acc2: '#111111' } },
+  { hair: 'Hair_Bun', torso: 'Tee', acc: [],
+    colors: { skin: '#e0a67e', shirt: '#915bff', pants: '#c9b99a', shoes: '#f2f2f2', hair: '#2a1a10', acc: '#e7b93b', acc2: '#111111' } },
+  { hair: 'Hair_Messy', hat: 'Hat_Cap', torso: 'Over', longSleeves: true, acc: [],
+    colors: { skin: '#a8704a', shirt: '#3a8f7a', pants: '#2b2f38', shoes: '#f2f2f2', hair: '#111111', acc: '#d93434', acc2: '#111111' } },
+];
+
 export function appearanceFor(key: string): Appearance {
+  // "<base>~umb" / "~coat" / "~hood": the same person dressed for the rain
+  const tilde = key.indexOf('~');
+  if (tilde > 0) return rainGear(appearanceFor(key.slice(0, tilde)), key.slice(tilde + 1), key);
   if (key === 'staff_vy') return VY;
+  if (key === 'staff_tu') return TU;
+  if (key.startsWith('friend_')) return FRIENDS[Number(key.split('_')[1]) % FRIENDS.length];
+  if (key.startsWith('g:')) return guestAppearance(key.slice(2));
+  if (key.startsWith('ped_')) return walkinAppearance(Number(key.split('_')[1]) + 61);
   if (key.startsWith('walkin_')) return walkinAppearance(Number(key.split('_')[1]) + 1);
   if (key.startsWith('rider_')) {
     const a = walkinAppearance(Number(key.split('_')[1]) + 31);

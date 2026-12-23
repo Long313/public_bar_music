@@ -12,7 +12,7 @@ import { G, freshGame, initialSetup, setG, useGame } from '../stores/gameStore';
 import { resetSim, sim } from '../gameplay/sim';
 import { groundAt } from '../systems/StaffSystem';
 import { L, LoungeClient, setL, useLounge } from './loungeStore';
-import { SPOTS, clampToFloor, type LoungeAction, type PlayerState } from './protocol';
+import { LOUNGE_SEATS, SPOTS, WAITER_SPEED, clampToFloor, routeVia, type LoungeAction, type PlayerState } from './protocol';
 
 export interface Avatar extends CharacterDriver {
   id: string;
@@ -21,8 +21,15 @@ export interface Avatar extends CharacterDriver {
 }
 
 const WALK_SPEED = 1.5;
-const DOOR = { inside: { x: 0, z: -0.65 }, outside: { x: 0, z: 0.55 } };
-const isInside = (z: number) => z < -0.2;
+
+/** The DJ's friends: they hang out inside, by the DJ booth, and dance to whatever the room plays. */
+const FRIEND_SPOTS = [
+  { x: -1.35, z: -1.62, yaw: 0.15 },
+  { x: -2.0, z: -1.9, yaw: 0.35 },
+  { x: -2.6, z: -1.55, yaw: 0.55 },
+  { x: -1.7, z: -1.38, yaw: -0.3 },
+];
+const FRIEND_MOVES: ClipName[] = ['Dance', 'DanceB', 'Dance', 'Cheer', 'DanceB', 'Wave', 'Dance', 'DanceB'];
 
 export const lounge = {
   avatars: new Map<string, Avatar>(),
@@ -34,13 +41,14 @@ export const lounge = {
   pendingMix: null as MixState | null,
   servedFlash: 0,
   lastServedId: 0,
+  /** Tú, the waiter: follows the room's authoritative position */
+  waiter: { pos: { x: 1.25, z: -2.3 }, y: groundAt(1.25, -2.3), yaw: 0, clip: 'Idle' as ClipName, mood: 'happy' as const },
+  friends: FRIEND_SPOTS.map((f) => ({ pos: { x: f.x, z: f.z }, y: groundAt(f.x, f.z), yaw: f.yaw, clip: 'Dance' as ClipName, mood: 'happy' as const })),
+  /** players already in the room when we arrived are placed directly; later ones walk in from the street */
+  settled: false,
 };
 
-/** Route through the door when going between the shop and the sidewalk (the shop front is glass). */
-function route(from: { x: number; z: number }, to: { x: number; z: number }) {
-  if (isInside(from.z) === isInside(to.z)) return [to];
-  return isInside(from.z) ? [DOOR.inside, DOOR.outside, to] : [DOOR.outside, DOOR.inside, to];
-}
+const route = routeVia;
 
 function actionClip(a: LoungeAction, drink: boolean): ClipName {
   switch (a) {
@@ -48,6 +56,7 @@ function actionClip(a: LoungeAction, drink: boolean): ClipName {
     case 'danceB': return 'DanceB';
     case 'cheer': return 'Cheer';
     case 'wave': return 'Wave';
+    case 'sit': return 'Idle';
     default: return drink ? 'StandDrink' : 'Idle';
   }
 }
@@ -57,6 +66,7 @@ export const LoungeSystem = {
   enter() {
     resetSim();
     lounge.avatars.clear();
+    lounge.settled = false;
     lounge.lastTrack = '';
     lounge.lastMixRev = -1;
     setG({
@@ -71,6 +81,7 @@ export const LoungeSystem = {
   },
 
   leave() {
+    AudioEngine.setExternalMusic(false);
     LoungeClient.disconnect();
     lounge.avatars.clear();
   },
@@ -79,6 +90,8 @@ export const LoungeSystem = {
     const snap = L().snapshot;
     if (!snap) return;
     const m = snap.music;
+    // a YouTube request plays in the embedded player: the generated record goes quiet meanwhile
+    AudioEngine.setExternalMusic(!!m.yt);
     const changedTrack = m.track !== lounge.lastTrack;
     const changedMix = m.mixRev !== lounge.lastMixRev;
     if (!changedTrack && !changedMix) return;
@@ -117,12 +130,16 @@ export const LoungeSystem = {
       stepAvatar(a, p, dt);
     }
     for (const id of [...lounge.avatars.keys()]) if (!seen.has(id)) lounge.avatars.delete(id);
+    lounge.settled = true;
+    stepWaiter(snap.waiter, snap.players, dt);
+    stepFriends(st.offset);
     // bartender NPC
     const making = snap.orders.find((o) => o.state === 'making');
-    const lastServed = [...snap.orders].reverse().find((o) => o.state === 'served');
-    if (lastServed && lastServed.id !== lounge.lastServedId) {
-      if (lounge.lastServedId !== 0) lounge.servedFlash = 1.6;
-      lounge.lastServedId = lastServed.id;
+    // Vy waves Tú over when a drink is ready on the counter
+    const lastReady = [...snap.orders].reverse().find((o) => o.state !== 'queued' && o.state !== 'making');
+    if (lastReady && lastReady.id !== lounge.lastServedId) {
+      if (lounge.lastServedId !== 0 && lastReady.state === 'ready') lounge.servedFlash = 1.6;
+      lounge.lastServedId = lastReady.id;
     }
     lounge.servedFlash = Math.max(0, lounge.servedFlash - dt);
     const b = lounge.bartender;
@@ -148,10 +165,50 @@ export const LoungeSystem = {
 export function ensureAvatar(p: PlayerState): Avatar {
   let a = lounge.avatars.get(p.id);
   if (!a) {
-    a = { id: p.id, pos: { x: p.x, z: p.z }, y: groundAt(p.x, p.z), yaw: 0, clip: 'Idle', mood: 'happy', path: [], goal: { x: p.x, z: p.z } };
+    // a guest who joins while we are here walks in from the street, like everybody else
+    const start = lounge.settled ? { x: p.x + (p.x >= 0 ? 1.5 : -1.5), z: 3.7 } : { x: p.x, z: p.z };
+    a = { id: p.id, pos: start, y: groundAt(start.x, start.z), yaw: Math.PI, clip: 'Idle', mood: 'happy', path: [], goal: { x: start.x, z: start.z } };
     lounge.avatars.set(p.id, a);
   }
   return a;
+}
+
+function turnTo(d: { yaw: number }, want: number, dt: number) {
+  let diff = want - d.yaw;
+  while (diff > Math.PI) diff -= Math.PI * 2;
+  while (diff < -Math.PI) diff += Math.PI * 2;
+  d.yaw += diff * Math.min(1, dt * 6);
+}
+
+/** Tú follows the room's position (10 Hz) smoothly; tray in hand while carrying, a little bow when handing over. */
+function stepWaiter(target: { x: number; z: number; carrying: number | null; to: string | null } | undefined, players: PlayerState[], dt: number) {
+  if (!target) return;
+  const w = lounge.waiter;
+  const dx = target.x - w.pos.x;
+  const dz = target.z - w.pos.z;
+  const d = Math.hypot(dx, dz);
+  const moving = d > 0.04;
+  if (d > 3) w.pos = { x: target.x, z: target.z };
+  else if (moving) {
+    const step = Math.min(d, WAITER_SPEED * 1.25 * dt);
+    w.pos = { x: w.pos.x + (dx / d) * step, z: w.pos.z + (dz / d) * step };
+    turnTo(w, Math.atan2(dx, dz), dt);
+  }
+  const guest = target.to ? lounge.avatars.get(target.to) ?? players.find((p) => p.id === target.to) : null;
+  if (!moving && guest) {
+    const gp = 'pos' in guest ? guest.pos : { x: guest.x, z: guest.z };
+    turnTo(w, Math.atan2(gp.x - w.pos.x, gp.z - w.pos.z), dt);
+  } else if (!moving && !target.to) turnTo(w, Math.PI, dt); // waiting at the counter, facing the room
+  w.clip = target.carrying !== null ? (moving ? 'CarryTray' : 'HoldTray') : moving ? 'Walk' : 'Idle';
+  w.y = groundAt(w.pos.x, w.pos.z);
+}
+
+/** Friends change moves every few bars — the same on every screen (clock of the room). */
+function stepFriends(offset: number) {
+  const slot = Math.floor((Date.now() + offset) / 6000);
+  lounge.friends.forEach((f, i) => {
+    f.clip = FRIEND_MOVES[(slot * 3 + i * 5) % FRIEND_MOVES.length];
+  });
 }
 
 function stepAvatar(a: Avatar, p: PlayerState, dt: number) {
@@ -169,6 +226,11 @@ function stepAvatar(a: Avatar, p: PlayerState, dt: number) {
       a.yaw = Math.atan2(dx, dz);
     }
     a.clip = 'Walk';
+  } else if (p.seat >= 0 && LOUNGE_SEATS[p.seat]) {
+    const st = LOUNGE_SEATS[p.seat];
+    a.pos = { x: st.x, z: st.z };
+    a.yaw = st.yaw;
+    a.clip = p.drink ? 'DrinkCoffee' : 'SitIdle';
   } else {
     a.clip = actionClip(p.action, !!p.drink);
     // face the street (camera) when standing still, except at the bar where guests face the counter

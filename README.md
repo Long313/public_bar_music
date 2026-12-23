@@ -28,7 +28,10 @@ Bấm **🔗 mời bạn** để chép link `?room=ABCD` gửi bạn bè. Tối 
 
 - Đi lại: bấm/chạm lên sàn (trong quán, trước quầy, sàn nhảy vỉa hè) hoặc phím mũi tên/WASD; nút 📍 Quầy / 📍 Sàn nhảy.
 - Nhảy múa: 💃 Nhảy · 🕺 Quẩy · 🙌 Cổ vũ · 👋 Vẫy. Chat: Enter để gõ, bong bóng hiện trên đầu.
+- **Nhân vật**: mỗi người chơi là một vị khách riêng (bấm 🎲 để đổi), không trùng ai và không phải nhân viên quán. Có thể đi lại, ngồi ghế nhựa, nhảy, cổ vũ, vẫy tay, chat.
+- **Nhân viên & bạn DJ**: Vy pha chế sau quầy, Tú bưng nước tận chỗ bạn đứng/ngồi; 4 người bạn của DJ nhảy trong quán cạnh bàn DJ.
 - **Order nhạc**: mỗi người 1 yêu cầu đang chờ, bấm ▲ để vote; hết bài (150 s) bài nhiều vote nhất tự phát.
+- **Order nhạc từ YouTube**: dán link (youtube.com/watch, youtu.be, shorts, music.youtube.com…) vào ô *Bài trên YouTube*. Game kiểm tra tên + quyền nhúng qua oEmbed, bài vào hàng chờ như đĩa thường; DJ có thể *Phát ngay*. Khi phát, mỗi máy mở **trình phát nhúng chính thức của YouTube** (youtube-nocookie.com, luôn hiển thị ≥ 200×200 px), tua theo đồng hồ phòng (lệch < 3 s, người vào sau vào giữa bài); nhạc nền của game tự tắt (giữ tiếng đường phố). Máy DJ báo độ dài thật / hết bài / video chặn nhúng (tự bỏ qua). Video tối đa 10 phút. Mỗi người có thể *Tắt trên máy tôi*. Game không tải hay phát lại âm thanh YouTube — bản quyền nội dung thuộc chủ video và theo điều khoản YouTube.
   DJ (người tạo phòng, hoặc người vào sớm nhất còn lại) có thể *Phát ngay*, *Bỏ qua*, *Đặt* đĩa bất kỳ và chỉnh Mixer —
   mọi người nghe cùng bản trộn (nhạc là thủ tục nên chỉ đồng bộ thông số, không truyền âm thanh).
 - **Gọi đồ**: Vy — nhân viên pha chế — nhận order theo hàng đợi, pha từng ly (lắc/rót) rồi đưa tận tay; nhân vật cầm ly nhâm nhi.

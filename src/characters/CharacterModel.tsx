@@ -4,7 +4,7 @@ import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import { AnimationMixer, LoopOnce, LoopRepeat, type AnimationAction, type Group, type Object3D } from 'three';
 import { getTemplate, instantiate, partNodes } from './CharacterFactory';
-import { CLIP_INFO, expressionFor, FADE } from '../systems/AnimationSystem';
+import { CLIP_INFO, expressionFor, FADE, propShown } from '../systems/AnimationSystem';
 import { AudioEngine } from '../audio/AudioEngine';
 import type { ClipName, Expression } from '../types';
 import { useGame } from '../stores/gameStore';
@@ -91,7 +91,7 @@ export function CharacterModel({ appearanceKey, driver, yOffset = 0, onClick, ch
       current.current = clip;
       // props follow the clip
       const prop = CLIP_INFO[clip]?.prop;
-      for (const [name, node] of Object.entries(parts.props)) node.visible = name === prop;
+      for (const [name, node] of Object.entries(parts.props)) node.visible = propShown(name, prop);
     }
     const info = CLIP_INFO[clip];
     const act = actions[clip];

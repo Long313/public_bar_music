@@ -84,7 +84,44 @@ function Bartender() {
           setL({ panel: 'drinks' });
         }}
       />
+      <StaffTag driver={lounge.bartender} label="Vy · pha chế" />
     </Suspense>
+  );
+}
+
+/** Tú, the waiter: brings every drink from the counter to the guest who ordered it. */
+function Waiter() {
+  return (
+    <Suspense fallback={null}>
+      <CharacterModel appearanceKey="staff_tu" driver={lounge.waiter} probe="tu" onClick={() => {
+        AudioEngine.sfxPlay('click');
+        setL({ panel: 'drinks' });
+      }} />
+      <StaffTag driver={lounge.waiter} label="Tú · phục vụ" />
+    </Suspense>
+  );
+}
+
+/** The DJ's friends dancing inside the shop, next to the booth. */
+function Friends() {
+  return (
+    <Suspense fallback={null}>
+      {lounge.friends.map((f, i) => (
+        <CharacterModel key={i} appearanceKey={`friend_${i}`} driver={f} probe={`friend_${i}`} />
+      ))}
+    </Suspense>
+  );
+}
+
+function StaffTag({ driver, label }: { driver: { pos: { x: number; z: number }; y: number }; label: string }) {
+  const g = useRef<Group>(null);
+  useFrame(() => g.current?.position.set(driver.pos.x, driver.y + 1.42, driver.pos.z));
+  return (
+    <group ref={g}>
+      <Html center zIndexRange={[14, 0]} style={{ pointerEvents: 'none' }}>
+        <div className="whitespace-nowrap rounded-full bg-amber/85 px-2 py-0.5 text-[10px] font-semibold text-ink" data-testid={`staff-${label.split(' ')[0]}`}>{label}</div>
+      </Html>
+    </group>
   );
 }
 
@@ -97,6 +134,8 @@ export function LoungeScene() {
     <group>
       <WalkFloor />
       <Bartender />
+      <Waiter />
+      <Friends />
       {list.map((id) => (
         <group key={id}>
           <AvatarView id={id} />

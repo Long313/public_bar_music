@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { PROTOCOL_VERSION, type ClientMsg, type LookKey, type RoomSnapshot } from './protocol';
+import { PROTOCOL_VERSION, isLook, randomLook, type ClientMsg, type RoomSnapshot } from './protocol';
 import { openP2P, type Link, type LinkEvents } from './p2p';
 
 export type LoungeStatus = 'idle' | 'connecting' | 'online' | 'closed' | 'error';
@@ -24,16 +24,17 @@ export const L = useLounge.getState;
 export const setL = useLounge.setState;
 
 const PROFILE_KEY = 'pbm_lounge_profile';
-export function loadProfile(): { name: string; look: LookKey } {
+/** Name + the player's own guest character (kept between visits; older saves had a preset look → a new guest). */
+export function loadProfile(): { name: string; look: string } {
   try {
     const p = JSON.parse(localStorage.getItem(PROFILE_KEY) ?? 'null');
-    if (p && typeof p.name === 'string' && typeof p.look === 'string') return p;
+    if (p && typeof p.name === 'string') return { name: p.name, look: isLook(p.look) ? p.look : randomLook() };
   } catch {
     /* private mode / corrupted */
   }
-  return { name: '', look: 'linh' };
+  return { name: '', look: randomLook() };
 }
-export function saveProfile(p: { name: string; look: LookKey }) {
+export function saveProfile(p: { name: string; look: string }) {
   try {
     localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
   } catch {

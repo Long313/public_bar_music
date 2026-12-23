@@ -615,6 +615,77 @@ p = [sphere(f"mu_{sx}", 0.03, on_face(0.026 * sx, 0.925, -0.006), MS["hair"], C,
 join_parts("Acc_Mustache", p, "head")
 
 
+# --------------------------------------------------------------------------- rain gear + waiter tray (v0.5)
+# CH_Rain is recoloured per character at runtime (umbrella canopy, poncho, hood)
+MS["rain"] = mat("CH_Rain", "#4aa3e0", 0.35)
+
+
+def rod(name, a, b, r, m, verts=8):
+    a, b = Vector(a), Vector(b)
+    d = b - a
+    o = cyl(name, r, d.length, tuple((a + b) / 2), m, C, verts=verts)
+    o.rotation_mode = "QUATERNION"
+    o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d.normalized())
+    return o
+
+
+# umbrella held in the right hand (pose UMB_ARM below): built on the chest so it stays above the head while walking
+UMB_GRIP = Vector((-0.155, -0.2, 0.63))
+UMB_TOP = Vector((-0.05, -0.04, 1.63))
+_ax = (UMB_TOP - UMB_GRIP).normalized()
+_canopy = cyl("um_Canopy", 0.47, 0.19, tuple(UMB_TOP - _ax * 0.105), MS["rain"], C, verts=8, r2=0.03)
+_canopy.rotation_mode = "QUATERNION"
+_canopy.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(_ax)
+_tips = []
+for i in range(8):
+    a = (i + 0.5) / 8 * 2 * math.pi
+    _tips.append(sphere(f"um_Tip{i}", 0.012, (0, 0, 0), MS["black"], C, uv=(6, 4)))
+    off = Vector((0.462 * math.cos(a), 0.462 * math.sin(a), 0))
+    _tips[-1].location = tuple(UMB_TOP - _ax * 0.2 + _canopy.rotation_quaternion @ off)
+# (one material per node: the canopy takes the character's rain colour, the frame stays dark)
+join_parts("Prop_Umbrella", [_canopy], "chest")
+join_parts("Prop_UmbrellaFrame", [*_tips, rod("um_Shaft", UMB_GRIP - _ax * 0.06, UMB_TOP + _ax * 0.03, 0.009, MS["black"]),
+                                  sphere("um_Top", 0.02, tuple(UMB_TOP + _ax * 0.035), MS["black"], C, uv=(8, 6)),
+                                  rod("um_Grip", UMB_GRIP - _ax * 0.09, UMB_GRIP + _ax * 0.04, 0.017, MS["black"])], "chest")
+
+# poncho (áo mưa cánh dơi): a soft bell from the shoulders to the knees + rounded shoulders
+_bell = cyl("rc_Bell", 0.275, 0.45, (0, 0.0, 0.525), MS["rain"], C, verts=20, r2=0.165, smooth=True)
+_bell.scale = (1.0, 0.84, 1.0)
+join_parts("Acc_Raincoat", [_bell, blob("rc_Sh", (0, 0, 0.735), (0.172, 0.142, 0.075), MS["rain"]),
+                            blob("rc_Col", (0, 0, 0.775), (0.075, 0.07, 0.03), MS["rain"])], "chest")
+
+
+def hood(name):
+    import bmesh
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=14, radius=1.0)
+    c, r = Vector((0, 0.018, 1.045)), Vector((0.29, 0.275, 0.285))
+    for v in bm.verts:
+        v.co = Vector((v.co.x * r.x, v.co.y * r.y, v.co.z * r.z)) + c
+    cut = [v for v in bm.verts if (v.co.y < -0.1 and v.co.z < 1.24) or v.co.z < 0.86]
+    bmesh.ops.delete(bm, geom=cut, context="VERTS")
+    bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=0.012)
+    for f in bm.faces:
+        f.smooth = True
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(MS["rain"])
+    ob = bpy.data.objects.new(name, me)
+    C.objects.link(ob)
+    return attach(ob, "head")
+
+
+hood("Acc_RainHood")
+
+# waiter tray on the left hand (pose CARRY_ARM below): tray + a coffee and a glass of juice
+TRAY = Vector((0.152, -0.215, 0.655))
+join_parts("Prop_Tray", [cyl("tr_Disc", 0.13, 0.012, tuple(TRAY), MS["metal"], C, verts=20),
+                         torus("tr_Rim", 0.128, 0.007, tuple(TRAY + Vector((0, 0, 0.006))), MS["metal"], C, seg=20, rseg=5)], "chest")
+join_parts("Prop_TrayCups", [cyl("tr_Cup", 0.03, 0.075, tuple(TRAY + Vector((-0.045, 0.01, 0.044))), MS["cup"], C, verts=10, r2=0.035),
+                             cyl("tr_Glass", 0.026, 0.1, tuple(TRAY + Vector((0.05, -0.02, 0.056))), MS["cup"], C, verts=10, r2=0.03)], "chest")
+
+
 # --------------------------------------------------------------------------- animation authoring
 ALL = [b.name for b in arm_data.bones]
 REST = {b.name: b.matrix_local.to_3x3() for b in arm_data.bones}
@@ -812,6 +883,27 @@ make_action("SitAngry", [(1, merge(SIT, {"upper_arm.R": (-40, 0, 0), "forearm.R"
                          (20, merge(SIT, {"upper_arm.R": (-40, 0, 0), "forearm.R": (-60, 0, 0), "head": (5, 0, -12)})),
                          (31, merge(SIT, {"upper_arm.R": (-40, 0, 0), "forearm.R": (-60, 0, 0)}))])
 
+# --- rain gear / waiter (v0.5)
+UMB_ARM = {"upper_arm.R": (-30, 0, 0), "forearm.R": (-70, 0, 0), "hand.R": (0, 0, 0)}
+CARRY_ARM = {"upper_arm.L": (-20, 0, 0), "forearm.L": (-70, 0, 0), "hand.L": (20, 0, 0)}
+
+
+def with_arm(p, arm_):
+    q = dict(p)
+    q.update(arm_)
+    return q
+
+
+make_action("WalkUmbrella", [(1 + i * 3, with_arm(merge(walk_pose(i / 8), {"chest": (0, 0, 0)}), UMB_ARM)) for i in range(9)],
+            props="Prop_Umbrella")
+make_action("StandUmbrella", [(1, with_arm(STAND, UMB_ARM)), (25, with_arm(merge(STAND, {"head": (-3, 0, 6), "loc": (0, 0, -0.005)}), UMB_ARM)),
+                              (49, with_arm(STAND, UMB_ARM))], props="Prop_Umbrella")
+make_action("CarryTray", [(1 + i * 3, with_arm(walk_pose(i / 8), CARRY_ARM)) for i in range(9)], props="Prop_Tray")
+make_action("HoldTray", [(1, with_arm(STAND, CARRY_ARM)),
+                         (16, with_arm(merge(STAND, {"spine": (12, 0, 0), "head": (8, 0, 0), "upper_arm.R": (-35, 0, 0), "forearm.R": (-40, 0, 0)}), CARRY_ARM)),
+                         (32, with_arm(merge(STAND, {"spine": (12, 0, 0), "head": (8, 0, 0), "upper_arm.R": (-35, 0, 0), "forearm.R": (-40, 0, 0)}), CARRY_ARM)),
+                         (49, with_arm(STAND, CARRY_ARM))], props="Prop_Tray")
+
 # reset to rest & assign idle for export
 arm.animation_data.action = bpy.data.actions["Idle"]
 for pb in arm.pose.bones:
@@ -865,6 +957,26 @@ if "--render" in sys.argv:
     arm.animation_data.action = bpy.data.actions["Idle"]
     sc.frame_set(10)
     for look, keep, shirt, hair, acc in looks:
+        tint("shirt", shirt); tint("hair", hair); tint("acc", acc)
+        for o in C.objects:
+            if o.type == "MESH":
+                n = o.name
+                variant = n.startswith(("Hair_", "Hat_", "Acc_", "Prop_", "Torso_", "Arm_", "Mouth_", "Brow_"))
+                o.hide_render = variant and n not in keep
+        sc.render.filepath = os.path.join(ROOT, "docs", "screenshots", f"blender_character_{look}.png")
+        bpy.ops.render.render(write_still=True)
+    # rain gear + waiter previews (posed)
+    gear = [("umbrella", "WalkUmbrella", 7, common | {"Hair_Long", "Prop_Umbrella", "Prop_UmbrellaFrame"}, "#f2a7b8", "#5a3a2a", "#e8c35a"),
+            ("poncho", "Walk", 7, common | {"Hair_Short", "Acc_Raincoat", "Acc_RainHood"}, "#3c5a8a", "#2a1c16", "#6a4a8a"),
+            ("waiter", "HoldTray", 20, common | {"Hair_Short", "Acc_ApronUp", "Acc_ApronLow", "Acc_ApronPocket", "Prop_Tray", "Prop_TrayCups"},
+             "#f2f2f2", "#2a1c16", "#2b2b2b")]
+    rain_rgba = hex2lin("#5ab0ff")
+    MS["rain"].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = rain_rgba
+    cam.location = (0.55, -3.0, 0.95)
+    cam.rotation_euler = (R(84), 0, R(10))
+    for look, action, frame, keep, shirt, hair, acc in gear:
+        arm.animation_data.action = bpy.data.actions[action]
+        sc.frame_set(frame)
         tint("shirt", shirt); tint("hair", hair); tint("acc", acc)
         for o in C.objects:
             if o.type == "MESH":

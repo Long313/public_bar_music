@@ -9,6 +9,7 @@ import { G, useGame } from '../stores/gameStore';
 import { AudioEngine } from '../audio/AudioEngine';
 import { weekdayOf } from '../data/world';
 import { VEH_URL } from './Characters';
+import { sim } from '../gameplay/sim';
 
 export interface Bike {
   active: boolean;
@@ -34,6 +35,8 @@ const COLORS = ['#c43a3a', '#2d5aa0', '#e8e4da', '#1d1d1d', '#3b9a57', '#e7b93b'
 
 function BikeView({ bike, index }: { bike: Bike; index: number }) {
   const gltf = useGLTF(VEH_URL, DRACO);
+  // riders pull on a poncho (áo mưa) when it rains
+  const raining = useGame((s) => s.weather.rain > 0.22);
   const g = useRef<Group>(null);
   const glow = useRef<Mesh>(null);
   const wheels = useRef<Object3D[]>([]);
@@ -56,6 +59,7 @@ function BikeView({ bike, index }: { bike: Bike; index: number }) {
   }, [gltf, index, bike.patrol]);
   useFrame((_, dt) => {
     if (!g.current) return;
+    if (bike.active) sim.debug.riders[index] = `rider_${index}${raining && !bike.patrol ? '~coat' : ''}`;
     g.current.visible = bike.active;
     g.current.position.set(bike.x, 0, bike.z);
     g.current.rotation.y = bike.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
@@ -70,7 +74,7 @@ function BikeView({ bike, index }: { bike: Bike; index: number }) {
       </mesh>
       <Suspense fallback={null}>
         <group position={[0, 0.58, -0.3]}>
-          <CharacterModel appearanceKey={`rider_${index}`} driver={bike.driver} />
+          <CharacterModel appearanceKey={`rider_${index}${raining && !bike.patrol ? '~coat' : ''}`} driver={bike.driver} />
         </group>
       </Suspense>
     </group>

@@ -7,7 +7,7 @@ test.describe('Characters', () => {
     const errors = await boot(page);
     await newGameViaUI(page);
     const all = await dbg<string[]>(page, 'clips');
-    expect(all).toHaveLength(28);
+    expect(all).toHaveLength(32); // + WalkUmbrella, StandUmbrella, CarryTray, HoldTray (v0.7)
     const problems: string[] = [];
     for (const clip of all) {
       await dbg(page, 'playStaffClip', clip);

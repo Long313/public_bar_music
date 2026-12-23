@@ -82,6 +82,21 @@ Trạng thái: **v0.2.1 — đã qua QA tự động** (xem [QA_REPORT.md](QA_RE
   - Danh sách chuẩn bị có tiến độ x/6 và thu gọn được.
   - Nút HUD trên điện thoại không còn xuống dòng.
 
+## Order nhạc YouTube v0.6 (2026-12-23)
+- Online Lounge: người chơi dán link YouTube để order; hàng chờ/vote chung với thùng đĩa; DJ có *Phát ngay* và *Bỏ qua*.
+- Phát qua YouTube IFrame Player API (youtube-nocookie), mỗi client tự tải video từ YouTube, đồng bộ theo `startedAt` của phòng; máy DJ báo `host_yt` (độ dài, hết bài, lỗi nhúng). Phòng tự chuyển bài sau độ dài + 8 s kể cả khi máy DJ không báo; trần 600 s.
+- `AudioEngine.setExternalMusic` tắt các kênh nhạc (giữ traffic/rain) khi video đang phát.
+- Kiểm thử: unit (parse link, hàng chờ, độ dài, lỗi nhúng, trần thời gian), e2e `18-youtube.spec.ts` với YouTube giả lập; kiểm tra YouTube thật bằng `scripts/yt-live-check.mjs` (2 người, desktop + 390 px): phát được, lệch 0,04–0,14 s, độ dài 20 s nhận đúng, hết video quay về đĩa; video livestream chặn nhúng (lỗi 150) được bỏ qua đúng.
+- Giới hạn: cần internet + YouTube không bị chặn; video chặn nhúng/giới hạn tuổi không phát được; quảng cáo YouTube có thể làm lệch vài giây (tự tua lại); Mixer của DJ không tác động lên âm thanh YouTube; một số trình duyệt chặn tự phát có tiếng → hiện nhắc "bấm ▶ trên video".
+
+## Lounge sống động + đồ mưa v0.7 (2026-12-23)
+- **Nhân viên riêng**: Vy chỉ pha chế; **Tú** (áo sơ mi trắng, tạp dề đen) là phục vụ — phòng mô phỏng Tú cầm khay (`CarryTray`/`HoldTray`) đi qua cửa tới đúng chỗ khách đang đứng/ngồi (đuổi theo nếu khách đi chỗ khác), trao nước rồi về quầy; khách rời phòng giữa chừng thì Tú quay về. Trạng thái đơn: queued → making → ready → delivering → served.
+- **Hội bạn của DJ**: 4 NPC đứng trong quán cạnh bàn DJ, đổi điệu nhảy mỗi ~6 s theo đồng hồ phòng (mọi máy giống nhau).
+- **Mỗi người chơi là một khách mới**: nhân vật sinh từ seed (`g:<seed>`, tóc/màu/áo/phụ kiện), nút 🎲 đổi nhân vật + chân dung 2D ở màn tham gia; phòng đảm bảo không trùng; không bao giờ có tạp dề/đồng phục; người mới xuất hiện ngoài vỉa hè và (với người đã trong phòng) đi từ lòng đường vào.
+- **Tự do hành động**: thêm 🪑 Ngồi (phòng cấp ghế nhựa trống gần nhất, không ai ngồi chung), ngồi uống khi có nước; đi lại, nhảy, cổ vũ, vẫy như cũ.
+- **Mưa**: mô hình mới trong `build_characters.py` — `Prop_Umbrella` (+khung), `Acc_Raincoat` (áo mưa cánh dơi), `Acc_RainHood`, `Prop_Tray`; clip `WalkUmbrella`, `StandUmbrella`, `CarryTray`, `HoldTray`. Người đi đường (component `Pedestrians`, 2–4 người) che dù hoặc mặc áo mưa có mũ khi mưa ≥ 0.22, đi nhanh hơn; người đi xe máy (traffic + khách mua mang đi) mặc áo mưa; khách đi bộ ngoài mái hiên che dù, vào dưới mái thì cụp dù. Màu dù/áo mưa riêng từng người (vật liệu `CH_Rain`).
+- Kiểm thử: unit 41/41 (Tú giao nước kể cả khi khách di chuyển/rời phòng, nhân vật không trùng, ghế); e2e `15-online` (Tú bưng khay tới ghế, bạn DJ nhảy, nhân vật riêng), `19-rain` (người đi đường/xe máy/khách khi mưa và khi khô).
+
 ## Tính năng còn thiếu / giới hạn đã biết
 
 - **Blender MCP**: không khả dụng nên không thao tác viewport tương tác; mọi thứ qua script + render preview.

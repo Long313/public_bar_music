@@ -6,6 +6,7 @@ import { sim } from '../gameplay/sim';
 import { G, setG, clamp, hasUpgrade, logTonight, toast } from '../stores/gameStore';
 import { musicFit } from '../audio/mixMath';
 import { DialogueSystem } from './DialogueSystem';
+import { OUTDOOR_Z, rainClip } from './AnimationSystem';
 import { EconomySystem } from './EconomySystem';
 
 const WALK_SPEED = 0.9; // m/s, matches the Walk clip stride (no foot sliding)
@@ -138,6 +139,7 @@ export const CustomerSystem = {
   spawnTakeaway() {
     if (G().closing || G().phase !== 'playing') return;
     const c = this.makeCustomer('walkin', { onBike: true, state: 'takeaway' });
+    if (G().weather.rain > 0.22) c.appearanceKey += '~coat'; // riders pull on a poncho in the rain
     c.pos = { x: -16, z: 5.3 };
     c.y = 0;
     c.yaw = Math.PI / 2;
@@ -406,6 +408,8 @@ export const CustomerSystem = {
             c.clip = c.patience < 40 ? 'LookAround' : 'Idle';
           }
           if (c.onBike) c.clip = 'Ride';
+          // out on the open sidewalk / street in the rain: umbrella up (under the awning it is folded)
+          else c.clip = rainClip(c.clip, c.pos.z > OUTDOOR_Z, s.weather.rain);
           break;
         }
         case 'sittingDown':

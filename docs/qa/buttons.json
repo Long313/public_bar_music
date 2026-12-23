@@ -236,7 +236,7 @@
   },
   {
     "screen": "Pha chế",
-    "button": "Cà phê đen đá Chị áo cam",
+    "button": "Bạc xỉu Chị áo cam",
     "outcome": "already selected"
   },
   {
@@ -307,6 +307,16 @@
   {
     "screen": "Pha chế",
     "button": "🍹 Phục vụ",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Khách",
+    "button": "🔍 Xem",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Khách",
+    "button": "🔍 Xem",
     "outcome": "ok"
   },
   {

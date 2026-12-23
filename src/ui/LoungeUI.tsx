@@ -6,11 +6,14 @@ import { G, setG, useGame } from '../stores/gameStore';
 import { GameStateManager } from '../systems/GameStateManager';
 import { L, LoungeClient, TRANSPORT, loadProfile, me, saveProfile, setL, useLounge } from '../online/loungeStore';
 import { LoungeSystem } from '../online/LoungeSystem';
-import { LOOKS, LOUNGE_DRINKS, MAX_CHAT, MAX_NAME, TRACKS, TRACK_SECONDS, isRoomCode, type LookKey, type LoungeAction } from '../online/protocol';
-import { appearanceFor } from '../characters/CharacterFactory';
+import { LOUNGE_DRINKS, MAX_CHAT, MAX_NAME, TRACKS, isRoomCode, randomLook, type LoungeAction } from '../online/protocol';
+import { GuestPortrait, describeLook } from './GuestPortrait';
+import { YouTubeBox, YouTubeRequestForm } from './LoungeYouTube';
+import { ytThumb } from '../online/youtube';
 
 const cover = (id: string) => PRESETS.find((p) => p.id === id)?.cover ?? ['#222', '#555'];
 const trackName = (id: string) => TRACKS.find((t) => t.id === id)?.name ?? id;
+const drinkLabel = (id: string) => LOUNGE_DRINKS.find((d) => d.id === id)?.name ?? id;
 
 /** Room code from an invite link (?room=ABCD). */
 export function inviteCode(): string | null {
@@ -22,7 +25,7 @@ export function inviteCode(): string | null {
 export function LoungeJoin() {
   const prof = loadProfile();
   const [name, setName] = useState(prof.name);
-  const [look, setLook] = useState<LookKey>(prof.look);
+  const [look, setLook] = useState<string>(prof.look);
   const [code, setCode] = useState(inviteCode() ?? '');
   const status = useLounge((s) => s.status);
   const error = useLounge((s) => s.error);
@@ -45,7 +48,7 @@ export function LoungeJoin() {
   return (
     <div className="flex flex-col gap-3 text-xs" data-testid="lounge-join">
       <div className="text-[11px] leading-relaxed text-cream/60">
-        Vào quán cùng bạn bè: đi lại, nhảy ở sàn trước quầy, gọi đồ với Vy pha chế và <b>order nhạc</b> cho DJ. Người tạo phòng là DJ.
+        Vào quán như một vị khách: đi lại, ngồi ghế, nhảy cùng hội bạn của DJ, gọi đồ (Vy pha, Tú bưng ra tận nơi) và <b>order nhạc</b>. Người tạo phòng là DJ.
       </div>
       <label className="flex flex-col gap-1">
         <span className="panel-title">Tên hiển thị</span>
@@ -53,19 +56,14 @@ export function LoungeJoin() {
           value={name} onChange={(e) => setName(e.target.value)} placeholder="vd. Mây" data-testid="lounge-name" />
       </label>
       <div>
-        <div className="panel-title mb-1">Nhân vật</div>
-        <div className="grid grid-cols-4 gap-1.5">
-          {LOOKS.map((l) => {
-            const a = appearanceFor(l.key);
-            return (
-              <button key={l.key} className={`btn flex flex-col items-center gap-1 !px-1 !py-1.5 ${look === l.key ? '!border-neon/70 !text-neon' : ''}`} onClick={() => setLook(l.key)} title={l.label}>
-                <span className="flex h-6 w-6 items-end justify-center overflow-hidden rounded-full" style={{ background: a.colors.skin }}>
-                  <span className="block h-2.5 w-6" style={{ background: a.colors.shirt }} />
-                </span>
-                <span className="text-[10px] leading-tight">{l.label}</span>
-              </button>
-            );
-          })}
+        <div className="panel-title mb-1">Nhân vật của bạn</div>
+        <div className="flex items-center gap-3 rounded-lg border border-white/10 bg-black/30 p-2">
+          <GuestPortrait look={look} className="h-20 w-16 shrink-0" />
+          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+            <div className="text-[11px] font-semibold capitalize text-cream" data-testid="guest-desc">{describeLook(look)}</div>
+            <div className="text-[10px] leading-snug text-cream/55">Mỗi người vào quán là một vị khách riêng — không trùng ai, không phải nhân viên quán.</div>
+            <button className="btn self-start !px-2.5 !py-1 text-[11px]" onClick={() => setLook(randomLook())} data-testid="lounge-reroll">🎲 Đổi nhân vật</button>
+          </div>
         </div>
       </div>
       <button className="btn-neon !py-2.5 text-sm" disabled={busy || !name.trim()} onClick={() => go(null)}>
@@ -100,13 +98,17 @@ function NowPlaying() {
   const el = Math.max(0, (Date.now() + offset - music.startedAt) / 1000);
   const c = cover(music.track);
   return (
-    <div className="panel pointer-events-auto flex items-center gap-2 px-2.5 py-1.5" data-testid="now-playing">
-      <div className="h-8 w-8 shrink-0 rounded-full border border-white/20" style={{ background: `radial-gradient(circle, ${c[1]} 0 22%, #111 23% 30%, ${c[0]} 31%)` }} />
+    <div className="panel pointer-events-auto flex max-w-[min(360px,calc(100vw-16px))] items-center gap-2 px-2.5 py-1.5" data-testid="now-playing">
+      {music.yt ? (
+        <img src={ytThumb(music.yt.id)} alt="" className="h-8 w-12 shrink-0 rounded object-cover" />
+      ) : (
+        <div className="h-8 w-8 shrink-0 rounded-full border border-white/20" style={{ background: `radial-gradient(circle, ${c[1]} 0 22%, #111 23% 30%, ${c[0]} 31%)` }} />
+      )}
       <div className="min-w-0">
-        <div className="truncate text-xs font-semibold text-cream">{trackName(music.track)}</div>
+        <div className="truncate text-xs font-semibold text-cream">{music.yt ? music.yt.title : trackName(music.track)}</div>
         <div className="truncate text-[10px] text-cream/55">{music.requestedBy ? `yêu cầu của ${music.requestedBy}` : `DJ ${host}`}</div>
         <div className="mt-0.5 h-1 w-32 overflow-hidden rounded bg-white/10">
-          <div className="h-full bg-neon" style={{ width: `${Math.min(100, (el / TRACK_SECONDS) * 100)}%` }} />
+          <div className="h-full bg-neon" style={{ width: `${Math.min(100, (el / music.seconds) * 100)}%` }} />
         </div>
       </div>
     </div>
@@ -133,6 +135,7 @@ const EMOTES: { a: LoungeAction; icon: string; label: string }[] = [
   { a: 'danceB', icon: '🕺', label: 'Quẩy' },
   { a: 'cheer', icon: '🙌', label: 'Cổ vũ' },
   { a: 'wave', icon: '👋', label: 'Vẫy' },
+  { a: 'sit', icon: '🪑', label: 'Ngồi' },
   { a: 'idle', icon: '⏹', label: 'Đứng' },
 ];
 
@@ -186,6 +189,7 @@ export function LoungeHUD() {
         <span className="chip" data-testid="lounge-count">👥 {count}/16</span>
       </div>
       <div className="absolute left-1/2 top-12 -translate-x-1/2 sm:top-3"><NowPlaying /></div>
+      <div className="absolute left-2 top-[108px] sm:left-3 sm:top-14"><YouTubeBox /></div>
       <div className="absolute right-2 top-2 hidden sm:right-3 sm:top-3 sm:block"><ChatLog /></div>
       {(status === 'closed' || status === 'error') && (
         <div className="pointer-events-auto absolute left-1/2 top-28 -translate-x-1/2 rounded-xl border border-speaker/60 bg-black/80 px-3 py-2 text-xs text-speaker">
@@ -233,14 +237,14 @@ function MusicPanel() {
       <div className="flex flex-col gap-3 text-xs" data-testid="music-panel">
         <div>
           <div className="panel-title mb-1">Hàng chờ ({queue.length})</div>
-          {queue.length === 0 && <div className="text-cream/45">Chưa có yêu cầu nào. Chọn một đĩa bên dưới — bài nhiều vote nhất sẽ phát khi bài hiện tại hết.</div>}
+          {queue.length === 0 && <div className="text-cream/45">Chưa có yêu cầu nào. Dán link YouTube hoặc chọn một đĩa bên dưới — bài nhiều vote nhất sẽ phát khi bài hiện tại hết.</div>}
           <div className="flex flex-col gap-1">
             {queue.map((q, i) => {
               const voted = !!you && q.votes.includes(you);
               return (
                 <div key={q.id} className="flex items-center gap-2 rounded-lg border border-white/10 bg-black/30 px-2 py-1" data-testid="queue-item">
                   <span className="w-4 text-cream/40">{i + 1}</span>
-                  <span className="min-w-0 flex-1 truncate"><b className="text-cream">{trackName(q.track)}</b> <span className="text-cream/50">· {q.byName}</span></span>
+                  <span className="min-w-0 flex-1 truncate">{q.yt && <span className="mr-1 text-[#ff4e45]">▶</span>}<b className="text-cream">{q.yt ? q.yt.title : trackName(q.track ?? '')}</b> <span className="text-cream/50">· {q.byName}</span></span>
                   <button className={`btn !px-2 !py-0.5 text-[11px] ${voted ? '!border-neon/70 !text-neon' : ''}`} onClick={() => LoungeClient.send({ t: 'vote', id: q.id })}>▲ {q.votes.length}</button>
                   {host && <button className="btn-neon !px-2 !py-0.5 text-[11px]" onClick={() => LoungeClient.send({ t: 'host_play', id: q.id })}>Phát ngay</button>}
                 </div>
@@ -250,11 +254,16 @@ function MusicPanel() {
           {host && <button className="btn mt-1.5 w-full !py-1 text-[11px]" onClick={() => LoungeClient.send({ t: 'host_skip' })}>⏭ Bỏ qua bài đang phát</button>}
         </div>
         <div>
+          <div className="panel-title mb-1">Bài trên YouTube</div>
+          <YouTubeRequestForm disabled={!!mine} />
+          <div className="mt-1 text-[10px] leading-snug text-cream/45">Phát bằng trình phát chính thức của YouTube trên máy mỗi người (không tải nhạc về). Video tối đa 10 phút; video chặn nhúng sẽ bị bỏ qua.</div>
+        </div>
+        <div>
           <div className="panel-title mb-1">Thùng đĩa {mine ? '· bạn đã yêu cầu 1 bài' : ''}</div>
           <div className="grid grid-cols-2 gap-1.5">
             {TRACKS.map((t) => {
               const c = cover(t.id);
-              const playing = music?.track === t.id;
+              const playing = music?.track === t.id && !music.yt;
               return (
                 <div key={t.id} className="flex items-center gap-2 rounded-lg border border-white/10 bg-black/30 p-1.5">
                   <div className="h-7 w-7 shrink-0 rounded" style={{ background: `linear-gradient(135deg, ${c[0]}, ${c[1]})` }} />
@@ -289,19 +298,21 @@ function DrinksPanel() {
       <div className="flex flex-col gap-2 text-xs" data-testid="drinks-panel">
         <div className="text-cream/60">
           {open
-            ? open.state === 'making' ? `Vy đang pha ${LOUNGE_DRINKS.find((d) => d.id === open.drink)?.name} cho bạn…` : `Đã gọi — còn ${ahead} ly trước bạn.`
-            : holding ? `Bạn đang cầm ${LOUNGE_DRINKS.find((d) => d.id === holding)?.name}. Gọi ly khác?` : 'Gọi một ly, Vy pha xong sẽ đưa tận tay. (Không tính tiền ở chế độ online.)'}
+            ? open.state === 'making' ? `Vy đang pha ${drinkLabel(open.drink)} cho bạn…`
+              : open.state === 'ready' ? `${drinkLabel(open.drink)} xong rồi — Tú sắp mang ra.`
+                : open.state === 'delivering' ? `Tú đang bưng ${drinkLabel(open.drink)} tới chỗ bạn…` : `Đã gọi — còn ${ahead} ly trước bạn.`
+            : holding ? `Bạn đang cầm ${drinkLabel(holding)}. Gọi ly khác?` : 'Gọi một ly: Vy pha, Tú bưng ra tận chỗ bạn đứng hay ngồi. (Không tính tiền ở chế độ online.)'}
         </div>
         <div className="grid grid-cols-2 gap-1.5">
           {LOUNGE_DRINKS.map((d) => (
-            <button key={d.id} className="btn !py-1.5 text-left text-[11px]" disabled={!!open} onClick={() => { LoungeClient.send({ t: 'order', drink: d.id }); LoungeSystem.goSpot('bar'); }}>
+            <button key={d.id} className="btn !py-1.5 text-left text-[11px]" disabled={!!open} onClick={() => LoungeClient.send({ t: 'order', drink: d.id })}>
               {d.name}
             </button>
           ))}
         </div>
         {orders.filter((o) => o.state !== 'served').length > 0 && (
           <div className="text-[10px] text-cream/45">
-            Đang chờ: {orders.filter((o) => o.state !== 'served').map((o) => `${o.byName}${o.state === 'making' ? ' (đang pha)' : ''}`).join(', ')}
+            Đang chờ: {orders.filter((o) => o.state !== 'served').map((o) => `${o.byName}${o.state === 'making' ? ' (đang pha)' : o.state === 'delivering' ? ' (Tú đang mang)' : o.state === 'ready' ? ' (xong)' : ''}`).join(', ')}
           </div>
         )}
       </div>

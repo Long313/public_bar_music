@@ -1,0 +1,22 @@
+// Screenshot of the Online Lounge with one player (staff, DJ friends, waiter delivering). Needs the QA server on :8788.
+import { chromium } from '@playwright/test';
+const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--headless=new', '--use-angle=metal', '--ignore-gpu-blocklist'] });
+const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+await page.goto('http://localhost:8788/');
+await page.waitForFunction(() => !!window.__pbm?.debug, null, { timeout: 60_000 });
+await page.getByText('Đang lên đèn…').waitFor({ state: 'detached', timeout: 60_000 });
+await page.getByRole('button', { name: '🌐 Online · Lounge' }).click();
+await page.screenshot({ path: 'docs/screenshots/lounge_join.png' });
+await page.getByTestId('lounge-name').fill('Mây');
+await page.getByRole('button', { name: /Tạo phòng mới/ }).click();
+await page.getByTestId('lounge-room-code').waitFor();
+await page.waitForTimeout(3000);
+await page.screenshot({ path: 'docs/screenshots/lounge_staff_friends.png' });
+await page.getByRole('button', { name: 'Ngồi', exact: true }).click();
+await page.getByRole('button', { name: '🥤 Gọi đồ' }).click();
+await page.getByRole('button', { name: 'Bạc xỉu' }).click();
+await page.getByRole('button', { name: '🥤 Gọi đồ' }).click();
+await page.waitForFunction(() => window.__pbm.sim.debug.anim.tu?.clip === 'CarryTray', null, { timeout: 20_000 });
+await page.waitForTimeout(1200);
+await page.screenshot({ path: 'docs/screenshots/lounge_waiter.png' });
+await browser.close();

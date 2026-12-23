@@ -30,9 +30,27 @@ export const CLIP_INFO: Record<ClipName, { loop: boolean; prop?: string; bpmSync
   DanceB: { loop: true, bpmSync: true },
   Cheer: { loop: true },
   StandDrink: { loop: true, prop: 'Prop_Cup' },
+  WalkUmbrella: { loop: true, prop: 'Prop_Umbrella' },
+  StandUmbrella: { loop: true, prop: 'Prop_Umbrella' },
+  CarryTray: { loop: true, prop: 'Prop_Tray' },
+  HoldTray: { loop: true, prop: 'Prop_Tray' },
 };
 
-export const PROP_NODES = ['Prop_Cup', 'Prop_Phone', 'Prop_Shaker', 'Prop_Rag', 'Prop_Pitcher', 'Prop_Guitar'];
+export const PROP_NODES = ['Prop_Cup', 'Prop_Phone', 'Prop_Shaker', 'Prop_Rag', 'Prop_Pitcher', 'Prop_Guitar', 'Prop_Umbrella',
+  'Prop_UmbrellaFrame', 'Prop_Tray', 'Prop_TrayCups'];
+/** a prop can be split in several nodes (one per material): Prop_Umbrella + Prop_UmbrellaFrame */
+export const propShown = (node: string, prop: string | undefined) => !!prop && node.startsWith(prop);
+
+/** z beyond which the sidewalk is no longer covered by the shop awning */
+export const OUTDOOR_Z = 0.9;
+
+/** Outdoors in the rain, walking / waiting characters open an umbrella. */
+export function rainClip(clip: ClipName, outdoors: boolean, rain: number): ClipName {
+  if (!outdoors || rain < 0.22) return clip;
+  if (clip === 'Walk' || clip === 'Leave') return 'WalkUmbrella';
+  if (clip === 'Idle' || clip === 'LookAround') return 'StandUmbrella';
+  return clip;
+}
 
 export const EXPRESSION_NODES: Record<Expression, { mouth: string; brow: string }> = {
   happy: { mouth: 'Mouth_Happy', brow: 'Brow_Neutral' },

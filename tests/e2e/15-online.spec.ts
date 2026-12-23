@@ -40,12 +40,27 @@ test('online lounge: two players meet, dance, chat, request & play music, order 
   const A = await openGame(browser);
   await A.page.getByRole('button', { name: '🌐 Online · Lounge' }).click();
   await A.page.getByTestId('lounge-name').fill('Mây');
-  await A.page.getByRole('button', { name: 'Tóc búi' }).click();
+  // own guest character: reroll changes the portrait, and that exact look is what the room gets
+  const look0 = await A.page.getByTestId('guest-portrait').getAttribute('data-look');
+  await A.page.getByTestId('lounge-reroll').click();
+  const look1 = await A.page.getByTestId('guest-portrait').getAttribute('data-look');
+  expect(look1).toMatch(/^g:[a-z0-9]+$/);
+  expect(look1).not.toBe(look0);
   await A.page.getByRole('button', { name: /Tạo phòng mới/ }).click();
   await expect.poll(async () => (await lounge(A.page)).phase).toBe('online');
   const a0 = await lounge(A.page);
   expect(a0.code).toMatch(/^[A-Z]{4}$/);
-  expect(a0.players[0]).toMatchObject({ name: 'Mây', look: 'an', host: true });
+  expect(a0.players[0]).toMatchObject({ name: 'Mây', look: look1, host: true, seat: -1 });
+  expect(a0.players[0].z).toBeGreaterThan(0.5); // arrives on the sidewalk like a guest, not from behind the counter
+  // staff + the DJ's friends are there: Vy at the bar, Tú the waiter, 4 friends dancing inside by the booth
+  await expect(A.page.getByTestId('staff-Vy')).toBeVisible();
+  await expect(A.page.getByTestId('staff-Tú')).toBeVisible();
+  await expect.poll(() => A.page.evaluate(() => {
+    const anim = (window as any).__pbm.sim.debug.anim;
+    return [0, 1, 2, 3].map((i) => anim[`friend_${i}`]?.clip ?? '-').join(',');
+  })).toMatch(/^(Dance|DanceB|Cheer|Wave)(,(Dance|DanceB|Cheer|Wave)){3}$/);
+  const friends = await A.page.evaluate(() => (window as any).__pbm.lounge.friends.map((f: any) => f.pos));
+  expect(friends.every((f: any) => f.z < -1.25 && f.x < -1.2)).toBe(true); // inside, in front of / next to the DJ booth
   await expect(A.page.getByTestId('lounge-room-code')).toContainText(a0.code);
   await expect(A.page.getByRole('button', { name: '🎚️ Mixer' })).toBeVisible(); // the creator is the DJ
 
@@ -57,6 +72,8 @@ test('online lounge: two players meet, dance, chat, request & play music, order 
   await expect.poll(async () => (await lounge(B.page)).phase).toBe('online');
   await expect(A.page.getByTestId('lounge-count')).toContainText('2/16');
   await expect(B.page.getByRole('button', { name: '🎚️ Mixer' })).toHaveCount(0); // listeners have no mixer
+  const bLook = (await lounge(B.page)).players.find((p: any) => p.name === 'Bin').look;
+  expect(bLook).not.toBe(look1); // every player is a different character
   const bId = (await lounge(B.page)).you;
   await expect(A.page.getByTestId('tag-Bin')).toBeVisible();
   await expect(B.page.getByTestId('tag-Mây')).toBeVisible();
@@ -88,7 +105,7 @@ test('online lounge: two players meet, dance, chat, request & play music, order 
   await expect(A.page.getByTestId('queue-item')).toContainText('Underground Bass');
   await A.page.getByTestId('queue-item').getByRole('button', { name: /▲/ }).click();
   await expect(A.page.getByTestId('queue-item').getByRole('button', { name: /▲ 2/ })).toBeVisible();
-  await A.page.getByRole('button', { name: 'Phát ngay' }).click();
+  await A.page.getByTestId('queue-item').getByRole('button', { name: 'Phát ngay' }).click();
   await expect.poll(async () => (await lounge(B.page)).record).toBe('underground_bass');
   await expect.poll(async () => (await lounge(A.page)).record).toBe('underground_bass');
   await expect(B.page.getByTestId('now-playing')).toContainText('Underground Bass');
@@ -100,13 +117,24 @@ test('online lounge: two players meet, dance, chat, request & play music, order 
   // audio really plays on both sides
   for (const p of [A.page, B.page]) expect(await p.evaluate(() => (window as any).__pbm.debug.audio().state)).toBe('running');
 
-  // ---- drinks: Vy makes B's drink, B ends up holding it
+  // ---- B sits down on a stool, orders: Vy makes it, Tú carries it on a tray to B's stool
+  await B.page.getByRole('button', { name: 'Ngồi', exact: true }).click();
+  await expect.poll(async () => (await lounge(A.page)).players.find((p: any) => p.id === bId)?.seat ?? -1).toBeGreaterThanOrEqual(0);
+  await expect.poll(async () => (await avatar(A.page, bId))?.clip, { timeout: 15_000 }).toBe('SitIdle');
   await B.page.getByRole('button', { name: '🥤 Gọi đồ' }).click();
   await B.page.getByRole('button', { name: 'Trà đào' }).click();
   await expect.poll(async () => (await A.page.evaluate(() => (window as any).__pbm.sim.debug.anim.vy?.clip)), { timeout: 5000 }).toMatch(/ShakeDrink|PourDrink/);
-  await expect.poll(async () => (await lounge(A.page)).players.find((p: any) => p.id === bId)?.drink, { timeout: 15_000 }).toBe('tra_dao');
+  await expect.poll(async () => (await A.page.evaluate(() => (window as any).__pbm.sim.debug.anim.tu?.clip)), { timeout: 15_000 }).toBe('CarryTray');
+  expect((await lounge(A.page)).players.find((p: any) => p.id === bId)?.drink).toBeNull(); // still on the tray
+  await expect(B.page.getByTestId('drinks-panel')).toContainText('Tú đang bưng');
+  await expect.poll(async () => (await lounge(A.page)).players.find((p: any) => p.id === bId)?.drink, { timeout: 20_000 }).toBe('tra_dao');
+  const tu = await A.page.evaluate(() => (window as any).__pbm.lounge.waiter.pos);
+  const bSeat = (await lounge(A.page)).players.find((p: any) => p.id === bId);
+  expect(Math.hypot(tu.x - bSeat.x, tu.z - bSeat.z)).toBeLessThan(1.2); // handed over at the stool
+  await expect.poll(async () => (await avatar(A.page, bId))?.clip, { timeout: 15_000 }).toBe('DrinkCoffee');
   await B.page.getByRole('button', { name: 'Đứng', exact: true }).click();
   await expect.poll(async () => (await avatar(A.page, bId))?.clip, { timeout: 15_000 }).toBe('StandDrink');
+  await expect.poll(async () => (await A.page.evaluate(() => (window as any).__pbm.sim.debug.anim.tu?.clip)), { timeout: 20_000 }).toBe('Idle'); // back at the counter
 
   // ---- the host leaves: B becomes DJ
   await A.page.getByRole('button', { name: '← Rời quán' }).click();
@@ -145,7 +173,7 @@ test('online lounge: 8 players in one room stay smooth', async ({ browser }) => 
     for (let i = 0; i < 7; i++) {
       const ws = new WebSocket(`ws://${location.host}/ws`);
       await new Promise((r) => (ws.onopen = r));
-      ws.send(JSON.stringify({ t: 'join', v: 1, name: `Bot${i + 1}`, look: ['linh', 'nam', 'an', 'minh', 'thao', 'huy', 'walkin_2'][i], room: c }));
+      ws.send(JSON.stringify({ t: 'join', v: 1, name: `Bot${i + 1}`, look: `g:bot${i}`, room: c }));
       bots.push(ws);
     }
     (window as any).__bots = bots;

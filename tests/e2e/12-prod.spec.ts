@@ -47,7 +47,7 @@ test('production build: online lounge through the real server (no debug tools)',
   await guest.getByRole('button', { name: '🎵 Order nhạc' }).click();
   await guest.getByRole('button', { name: 'Yêu cầu Friday Night' }).click();
   await page.getByRole('button', { name: '🎵 Order nhạc' }).click();
-  await page.getByRole('button', { name: 'Phát ngay' }).click();
+  await page.getByTestId('queue-item').getByRole('button', { name: 'Phát ngay' }).click();
   await expect(guest.getByTestId('now-playing')).toContainText('Friday Night');
   await expect(page.getByTestId('lounge-log')).toContainText('Khách yêu cầu: Friday Night.');
   expect(errors).toEqual([]);

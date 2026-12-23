@@ -52,6 +52,7 @@ class Engine {
   private distDry!: GainNode;
   private distWet!: GainNode;
   private shaper!: WaveShaperNode;
+  private externalMusic = false;
   private masterGain!: GainNode;
   private backup!: BiquadFilterNode;
   private comp!: DynamicsCompressorNode;
@@ -341,7 +342,9 @@ class Engine {
     const c = this.mix.channels[id];
     const anySolo = CHANNEL_IDS.some((k) => this.mix.channels[k].solo);
     const audible = !c.mute && (!anySolo || c.solo);
-    const v = audible ? c.volume * c.volume : 0; // perceptual curve
+    // while an external song plays, only the street ambience (traffic, rain) stays audible
+    const ext = this.externalMusic && id !== 'traffic' && id !== 'rain' ? 0 : 1;
+    const v = audible ? c.volume * c.volume * ext : 0; // perceptual curve
     this.ramp(s.fader.gain, v, t);
     this.ramp(s.pan.pan, c.pan, t);
     this.ramp(s.lpf.frequency, logMap(c.lpf, 200, 20000), t);
@@ -429,6 +432,16 @@ class Engine {
   setUserVolume(v: number) {
     this.userVolume = v;
     this.applyMaster();
+  }
+
+  /** Silences the generated music while something else plays (a YouTube request in the Online Lounge). */
+  setExternalMusic(on: boolean) {
+    if (this.externalMusic === on) return;
+    this.externalMusic = on;
+    if (this.ctx) for (const k of CHANNEL_IDS) this.applyStrip(k, 0.6);
+  }
+  get externalMusicOn() {
+    return this.externalMusic;
   }
 
   // ------------------------------------------------------------------ sequencer
