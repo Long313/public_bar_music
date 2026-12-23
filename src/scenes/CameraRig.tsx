@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { OrthographicCamera, Vector3 } from 'three';
 import { G, useGame } from '../stores/gameStore';
 import { sim } from '../gameplay/sim';
+import { TV, tvFocusHeight } from './tvGeometry';
 
 const PITCH = (10 * Math.PI) / 180; // looking down ~10° (keeps the DJ visible under the awning)
 const DIST = 42;
@@ -22,6 +23,8 @@ function focusView(): View {
     case 'bar': return s.panel === 'bar' ? { target: new Vector3(2.5, 0.35, -3.0), height: 4.4 } : { target: new Vector3(2.5, 1.6, -3.0), height: 3.6 };
     case 'door': return { target: new Vector3(0, 1.6, 0.4), height: 5 };
     case 'street': return { target: new Vector3(0, 1.2, 5.5), height: 8 };
+    // the wall TV: height is fitted to the screen size in the frame loop
+    case 'tv': return { target: new Vector3(TV.x, TV.y - 0.12, TV.z), height: 3 };
     case 'customer': {
       const c = sim.customers.find((x) => x.uid === f.uid);
       if (c) return { target: new Vector3(c.pos.x, c.y + (s.activeDialogue ? 0.15 : 0.75), c.pos.z), height: s.activeDialogue ? 3.6 : 3.1 };
@@ -108,6 +111,7 @@ export function CameraRig() {
     const aspect = size.width / size.height;
     let h = v.height;
     if (G().focus.kind === 'overview' && aspect < 1.45) h = Math.max(h, (aspect < 0.8 ? 11.5 : 17.5) / aspect);
+    if (G().focus.kind === 'tv') h = tvFocusHeight(size.width, size.height);
     if (sim.cutscene) h *= 0.82;
     const k = 1 - Math.exp(-dt * 3.2);
     target.current.lerp(v.target.clone().add(pan.current), k);

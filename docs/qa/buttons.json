@@ -236,7 +236,7 @@
   },
   {
     "screen": "Pha chế",
-    "button": "Bạc xỉu Chị áo cam",
+    "button": "Cold Brew Chị áo cam",
     "outcome": "already selected"
   },
   {
@@ -307,16 +307,6 @@
   {
     "screen": "Pha chế",
     "button": "🍹 Phục vụ",
-    "outcome": "ok"
-  },
-  {
-    "screen": "Khách",
-    "button": "🔍 Xem",
-    "outcome": "ok"
-  },
-  {
-    "screen": "Khách",
-    "button": "🔍 Xem",
     "outcome": "ok"
   },
   {

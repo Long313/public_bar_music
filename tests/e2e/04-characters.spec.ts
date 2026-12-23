@@ -7,7 +7,7 @@ test.describe('Characters', () => {
     const errors = await boot(page);
     await newGameViaUI(page);
     const all = await dbg<string[]>(page, 'clips');
-    expect(all).toHaveLength(32); // + WalkUmbrella, StandUmbrella, CarryTray, HoldTray (v0.7)
+    expect(all).toHaveLength(38); // + umbrella/tray clips (v0.7) + 6 dance moves (v0.8)
     const problems: string[] = [];
     for (const clip of all) {
       await dbg(page, 'playStaffClip', clip);
@@ -57,9 +57,9 @@ test.describe('Characters', () => {
     // make them leave: they stand up, walk away and are removed from the scene
     await page.evaluate((u) => { const P = (window as any).__pbm; const c = P.sim.customers.find((x: any) => x.uid === u); P.CustomerSystem.leave(c, 'test'); }, uid);
     await expect.poll(async () => (await dbg(page, 'anim', `c${uid}`))?.clip).toMatch(/StandUp|Walk|Leave/);
+    // cup left on the table (checked as they get up: under load the staff may already have cleared it by the time they're gone)
+    expect((await state(page)).dirty).toBeGreaterThan(0);
     await expect.poll(async () => await cust(), { timeout: 60_000 }).toBeUndefined();
-    const s = await state(page);
-    expect(s.dirty).toBeGreaterThan(0); // cup left on the table
     expect(errors).toEqual([]);
   });
 

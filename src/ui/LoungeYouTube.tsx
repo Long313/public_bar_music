@@ -3,7 +3,11 @@
  * shows while a requested video plays. Playback goes through the official embed player only.
  */
 import { useEffect, useRef, useState } from 'react';
-import { useGame } from '../stores/gameStore';
+import { G, setG, useGame } from '../stores/gameStore';
+import { setYtView, useYtView, ytView } from '../online/ytView';
+import { TV_MIN_PX, tvView } from '../scenes/tvGeometry';
+
+type YtStatus = 'loading' | 'playing' | 'blocked' | 'error';
 import { L, LoungeClient, me, useLounge } from '../online/loungeStore';
 import { parseYouTubeId, type YtSong } from '../online/protocol';
 import { YT_ERRORS, YT_STATE, loadYouTubeApi, lookupYouTube, type YtPlayer } from '../online/youtube';
@@ -55,25 +59,91 @@ export function YouTubeRequestForm({ disabled }: { disabled: boolean }) {
 }
 
 /**
- * The visible YouTube player (≥ 200×200 px as the YouTube API terms require). Every client seeks to the room clock;
- * the host's player also tells the room the real length and when the video ended or cannot be embedded.
+ * Header of the YouTube request (title, TV / off buttons) and the dock the player sits in when it is not on the wall TV.
+ * The player itself is YouTubeStage: one iframe that moves between the dock and the TV without reloading.
  */
 export function YouTubeBox() {
   const yt = useLounge((s) => s.snapshot?.music.yt ?? null);
-  const [off, setOff] = useState(false);
+  const { off, onTv, status, err } = useYtView();
+  const watching = useGame((s) => s.focus.kind === 'tv');
   if (!yt) return null;
   return (
-    <div className="panel pointer-events-auto flex w-[min(356px,calc(100vw-16px))] flex-col gap-1 p-1.5" data-testid="yt-box">
+    <div className="panel pointer-events-auto flex w-[min(356px,calc(100vw-16px))] flex-col gap-1 p-1.5" data-testid="yt-box" data-on-tv={onTv && !off ? '1' : '0'}>
       <div className="flex items-center gap-1.5 px-0.5 text-[10px] text-cream/60">
         <span className="font-semibold text-[#ff4e45]">▶ YouTube</span>
         <span className="min-w-0 flex-1 truncate" title={yt.title}>{yt.title}</span>
-        <button className="btn !px-1.5 !py-0 text-[10px]" onClick={() => setOff((o) => !o)} data-testid="yt-toggle">{off ? 'Bật trên máy tôi' : 'Tắt trên máy tôi'}</button>
+        {!off && (
+          <button className="btn !px-1.5 !py-0 text-[10px]" data-testid="yt-tv"
+            onClick={() => setG({ panel: null, focus: watching ? { kind: 'overview' } : { kind: 'tv' } })}>
+            {watching ? '↩ Toàn cảnh' : '📺 Xem TV'}
+          </button>
+        )}
+        <button className="btn !px-1.5 !py-0 text-[10px]" onClick={() => setYtView({ off: !off })} data-testid="yt-toggle">{off ? 'Bật trên máy tôi' : 'Tắt trên máy tôi'}</button>
       </div>
       {off ? (
         <div className="px-1 pb-1 text-[10px] text-cream/50">Bạn đã tắt video trên máy này; cả phòng vẫn đang nghe.</div>
+      ) : onTv ? (
+        <div className="px-1 pb-0.5 text-[10px] text-neon" data-testid="yt-on-tv">📺 Đang chiếu trên TV trong quán</div>
       ) : (
-        <Player song={yt} />
+        <div data-yt-dock className="h-[200px] w-full rounded-md bg-black" />
       )}
+      {!off && status === 'blocked' && <div className="px-1 text-[10px] text-amber">Trình duyệt chưa cho tự phát — bấm ▶ trên video để nghe cùng phòng.</div>}
+      {!off && status === 'error' && <div className="px-1 text-[10px] text-amber" data-testid="yt-error">{err}</div>}
+    </div>
+  );
+}
+
+/**
+ * The single YouTube iframe (≥ 200×200 px on screen, as the YouTube API terms require). It is laid exactly over the wall
+ * TV when the TV is at least that big on screen and nothing covers it; otherwise it sits in the YouTubeBox dock.
+ */
+export function YouTubeStage() {
+  const yt = useLounge((s) => s.snapshot?.music.yt ?? null);
+  const off = useYtView((s) => s.off);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!yt || off) {
+      setYtView({ onTv: false });
+      return;
+    }
+    let raf = 0;
+    const place = () => {
+      raf = requestAnimationFrame(place);
+      const el = box.current;
+      if (!el) return;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const tvFits = tvView.visible && tvView.width >= TV_MIN_PX && tvView.height >= TV_MIN_PX
+        && tvView.left >= 0 && tvView.top >= 0 && tvView.left + tvView.width <= vw && tvView.top + tvView.height <= vh
+        && !G().panel && !L().panel;
+      let r: { left: number; top: number; width: number; height: number } | null = null;
+      if (tvFits) r = tvView;
+      else {
+        const dock = document.querySelector('[data-yt-dock]');
+        if (dock) {
+          const d = dock.getBoundingClientRect();
+          r = { left: d.left, top: d.top, width: d.width, height: d.height };
+        }
+      }
+      if (ytView().onTv !== tvFits) setYtView({ onTv: tvFits });
+      if (!r) {
+        el.style.visibility = 'hidden';
+        return;
+      }
+      el.style.visibility = 'visible';
+      el.style.transform = `translate(${Math.round(r.left)}px, ${Math.round(r.top)}px)`;
+      el.style.width = `${Math.round(r.width)}px`;
+      el.style.height = `${Math.round(r.height)}px`;
+      el.style.zIndex = tvFits ? '0' : '1';
+      el.style.borderRadius = tvFits ? '0' : '6px';
+    };
+    place();
+    return () => cancelAnimationFrame(raf);
+  }, [yt?.id, off]);
+  if (!yt || off) return null;
+  return (
+    <div ref={box} className="pointer-events-auto fixed left-0 top-0 overflow-hidden bg-black" style={{ visibility: 'hidden', width: 356, height: 200 }} data-testid="yt-stage">
+      <Player song={yt} />
     </div>
   );
 }
@@ -84,8 +154,8 @@ function Player({ song }: { song: YtSong }) {
   const ready = useRef(false);
   const current = useRef('');
   const reported = useRef('');
-  const [status, setStatus] = useState<'loading' | 'playing' | 'blocked' | 'error'>('loading');
-  const [err, setErr] = useState('');
+  const setStatus = (f: YtStatus | ((s: YtStatus) => YtStatus)) => setYtView({ status: typeof f === 'function' ? f(ytView().status) : f });
+  const setErr = (err: string) => setYtView({ err });
   const volume = useGame((s) => s.settings.masterVolume);
 
   const elapsed = () => {
@@ -199,11 +269,5 @@ function Player({ song }: { song: YtSong }) {
     return () => clearInterval(iv);
   }, []);
 
-  return (
-    <div className="flex flex-col gap-1">
-      <div ref={holder} className="relative h-[200px] w-full overflow-hidden rounded-md bg-black [&>iframe]:h-full [&>iframe]:w-full" data-testid="yt-player" />
-      {status === 'blocked' && <div className="px-1 text-[10px] text-amber">Trình duyệt chưa cho tự phát — bấm ▶ trên video để nghe cùng phòng.</div>}
-      {status === 'error' && <div className="px-1 text-[10px] text-amber" data-testid="yt-error">{err}</div>}
-    </div>
-  );
+  return <div ref={holder} className="relative h-full w-full bg-black [&>iframe]:h-full [&>iframe]:w-full" data-testid="yt-player" />;
 }

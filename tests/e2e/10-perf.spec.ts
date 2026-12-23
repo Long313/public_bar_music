@@ -65,7 +65,10 @@ test.describe('Performance & memory', () => {
     expect(last.heapMB, 'JS heap growth after 3 more nights').toBeLessThan(first.heapMB * 1.2 + 5);
     expect(last.geometries - first.geometries, 'GPU geometries').toBeLessThanOrEqual(20);
     expect(last.textures - first.textures, 'GPU textures').toBeLessThanOrEqual(4);
-    expect(last.sceneObjects - first.sceneObjects, 'scene graph objects').toBeLessThanOrEqual(60);
+    // pedestrians / riders on the street at the moment of measuring swing the count by one character (±42 objects):
+    // a leak shows as a rising floor, so compare the floor of the last 3 cycles
+    const objFloor = Math.min(...rows.slice(-3).map((r) => r.sceneObjects));
+    expect(objFloor - first.sceneObjects, 'scene graph objects').toBeLessThanOrEqual(60);
     expect(last.dom - first.dom, 'DOM nodes').toBeLessThanOrEqual(80);
     // CDP's listener count swings with listeners awaiting GC (e.g. 2035 ↔ 3083): compare the floor of the last 3 cycles
     const floor = Math.min(...rows.slice(-3).map((r) => r.listeners));

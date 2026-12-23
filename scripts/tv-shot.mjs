@@ -1,0 +1,12 @@
+import { chromium } from '@playwright/test';
+const browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
+const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+await page.goto('http://localhost:4174/');
+await page.waitForFunction(() => !!window.__pbm?.debug, null, { timeout: 60_000 });
+await page.getByText('Đang lên đèn…').waitFor({ state: 'detached', timeout: 60_000 });
+await page.evaluate(async () => { const P = window.__pbm; await P.GameStateManager.newGame(0, 7); P.debug.autoplayStep(); });
+await page.waitForTimeout(1500);
+await page.evaluate(() => window.__pbm.setG({ panel: null, focus: { kind: 'tv' } }));
+await page.waitForTimeout(3000);
+await page.screenshot({ path: process.argv[2] });
+await browser.close();

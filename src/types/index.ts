@@ -22,7 +22,8 @@ export type ClipName =
   | 'Idle' | 'Walk' | 'SitDown' | 'SitIdle' | 'StandUp' | 'DrinkCoffee' | 'Talk' | 'Laugh' | 'LookAround'
   | 'CheckPhone' | 'HeadBob' | 'Dance' | 'DJMix' | 'DJTurnKnob' | 'DJHeadphone' | 'PourDrink' | 'ShakeDrink'
   | 'CleanTable' | 'Wave' | 'Leave' | 'Angry' | 'Sleepy' | 'Ride' | 'PlayGuitar' | 'SitAngry'
-  | 'DanceB' | 'Cheer' | 'StandDrink' | 'WalkUmbrella' | 'StandUmbrella' | 'CarryTray' | 'HoldTray';
+  | 'DanceB' | 'Cheer' | 'StandDrink' | 'WalkUmbrella' | 'StandUmbrella' | 'CarryTray' | 'HoldTray'
+  | 'DanceSway' | 'DanceTwist' | 'DancePoint' | 'DanceRobot' | 'DanceClap' | 'DanceRun';
 
 export interface Appearance {
   hair: string | null; // node name e.g. Hair_Short

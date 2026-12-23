@@ -587,6 +587,18 @@ def build_interior():
         box(f"Frame{i}", (0.42, 0.03, 0.42), (x, 4.95, z), M["wood_dark"], INT, bevel=0.01, rot=(0, R(random.uniform(-3, 3)), 0))
         box(f"Cover{i}", (0.36, 0.01, 0.36), (x, 4.93, z), m, INT, bevel=0)
         cyl(f"CoverDisc{i}", 0.1, 0.004, (x, 4.92, z), M["rubber"], INT, verts=14, rot=X90)
+    # TV (v0.8) hung from the ceiling just inside the shopfront, left of the DJ, facing the street. It sits low enough to
+    # be seen under the awning by the street camera and above everyone's head. The lounge shows the YouTube request on
+    # it, otherwise the station screen. TV_Screen is a dark glass panel the runtime covers with its own picture.
+    tvx, tvy, tvz, tvw, tvh = -1.75, 0.45, 1.97, 1.12, 0.63
+    box("TV_Frame", (tvw + 0.05, 0.045, tvh + 0.05), (tvx, tvy + 0.022, tvz), M["black"], INT, bevel=0.01)
+    box("TV_Back", (tvw * 0.6, 0.05, tvh * 0.6), (tvx, tvy + 0.065, tvz), M["black"], INT, bevel=0.01)
+    box("TV_Chin", (0.14, 0.01, 0.02), (tvx, tvy - 0.002, tvz - tvh / 2 - 0.012), M["chrome"], INT, bevel=0.003)
+    box("TV_PowerLED", (0.01, 0.006, 0.008), (tvx + tvw / 2 - 0.04, tvy - 0.002, tvz - tvh / 2 - 0.014), M["led_r"], INT, bevel=0)
+    for k in (-1, 1):
+        tube_path(f"TV_Rod{k}", [(tvx + k * 0.3, tvy + 0.07, tvz + tvh * 0.3), (tvx + k * 0.3, tvy + 0.07, 4.45)], 0.012, M["iron"], INT, sides=6)
+    tv_screen = box("TV_Screen", (tvw, 0.004, tvh), (tvx, tvy - 0.002, tvz), mat("SCREEN_TV", "#05070a", 0.15), INT, bevel=0)
+    tv_screen["dyn"] = 1
     # wall clock (hands animated by game time)
     cyl("ClockFace", 0.22, 0.03, (0.4, 4.94, 3.35), M["cream"], INT, verts=24, rot=X90)
     torus("ClockRim", 0.22, 0.02, (0.4, 4.92, 3.35), M["wood_dark"], INT, seg=24, rseg=6, rot=X90)

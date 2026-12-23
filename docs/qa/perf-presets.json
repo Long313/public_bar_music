@@ -2,28 +2,28 @@
   "high": {
     "fpsAvg": 60,
     "fpsMin": 60,
-    "drawCalls": 621,
-    "triangles": 809750,
-    "geometries": 301,
-    "textures": 83,
-    "guests": 10
+    "drawCalls": 643,
+    "triangles": 908784,
+    "geometries": 310,
+    "textures": 86,
+    "guests": 11
   },
   "medium": {
     "fpsAvg": 60,
     "fpsMin": 60,
-    "drawCalls": 535,
-    "triangles": 592445,
-    "geometries": 310,
-    "textures": 80,
-    "guests": 10
+    "drawCalls": 544,
+    "triangles": 590764,
+    "geometries": 314,
+    "textures": 81,
+    "guests": 11
   },
   "low": {
     "fpsAvg": 60,
     "fpsMin": 60,
-    "drawCalls": 316,
-    "triangles": 300405,
-    "geometries": 312,
-    "textures": 64,
-    "guests": 10
+    "drawCalls": 326,
+    "triangles": 322020,
+    "geometries": 316,
+    "textures": 66,
+    "guests": 11
   }
 }

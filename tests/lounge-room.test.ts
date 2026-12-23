@@ -166,6 +166,10 @@ describe('Lounge room', () => {
     expect(p.x).toBeLessThanOrEqual(4.2);
     expect(r.handle('a', { t: 'action', action: 'hack' as never }, T0)).toBe('bad_msg');
     expect(r.handle('a', { t: 'action', action: 'dance' }, T0)).toBeNull();
+    for (const action of ['sway', 'twist', 'point', 'robot', 'clap', 'run'] as const) {
+      expect(r.handle('a', { t: 'action', action }, T0)).toBeNull();
+      expect(r.snapshot(T0).players.find((q) => q.id === 'a')!.action).toBe(action);
+    }
     expect(r.handle('a', { t: 'chat', text: '  xin\u0000chào   cả nhà  ' }, T0)).toBeNull();
     expect(r.snapshot(T0).players.find((q) => q.id === 'a')!.chat!.text).toBe('xin chào cả nhà');
     expect(r.handle('a', { t: 'chat', text: 'spam' }, T0 + 100)).toBe('rate');

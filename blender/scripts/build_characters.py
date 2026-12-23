@@ -726,8 +726,14 @@ DJ_ARMS = {"upper_arm.L": (-45, 10, 0), "upper_arm.R": (-45, -10, 0), "forearm.L
 ACTIONS = []
 
 
-def make_action(name, keys, loop=True, props=None):
-    """keys: list of (frame, pose_dict). Every bone is keyed on every key so clips blend cleanly."""
+ARM_BONES = {"upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R"}
+
+
+def make_action(name, keys, loop=True, props=None, side_arms=False):
+    """keys: list of (frame, pose_dict). Every bone is keyed on every key so clips blend cleanly.
+    side_arms: the chibi arms hang straight down, so a Z (vertical axis) rotation only twists them. For raised / spread arms
+    the pose is written with Z meaning "lift sideways" (+ = left arm outward-up, - = right arm), converted here to the
+    armature Y axis that really abducts the arm."""
     act = bpy.data.actions.new(name)
     act.use_fake_user = True
     if arm.animation_data is None:
@@ -738,6 +744,8 @@ def make_action(name, keys, loop=True, props=None):
         for bn in ALL:
             pb = arm.pose.bones[bn]
             e = pose.get(bn, (0, 0, 0))
+            if side_arms and bn in ARM_BONES:
+                e = (e[0], e[1] - e[2], 0)
             q = q_from_world(bn, e)
             if bn in prev and prev[bn].dot(q) < 0:
                 q.negate()
@@ -783,7 +791,7 @@ def leave_pose(t):
     p = walk_pose(t)
     p.update({"head": (0, 0, 35), "chest": (0, 0, 10), "upper_arm.R": (-30, -10, -150), "forearm.R": (0, 0, 20 * math.sin(t * 4 * math.pi))})
     return p
-make_action("Leave", [(1 + i * 3, leave_pose(i / 8)) for i in range(9)])
+make_action("Leave", [(1 + i * 3, leave_pose(i / 8)) for i in range(9)], side_arms=True)
 # SitDown / StandUp (24f, one-shot)
 HALF = merge({"loc": (0, -0.03, -0.05), "thigh.L": (-55, 0, -2), "thigh.R": (-55, 0, 2), "shin.L": (60, 0, 0), "shin.R": (60, 0, 0),
               "spine": (25, 0, 0), "upper_arm.L": (-35, 5, 0), "upper_arm.R": (-35, -5, 0)})
@@ -820,19 +828,64 @@ D1 = {"loc": (0.02, 0, -0.03), "thigh.L": (-15, 0, 0), "shin.L": (30, 0, 0), "th
       "head": (10, 0, 8), "chest": (0, 6, 8)}
 D2 = {"loc": (-0.02, 0, 0.0), "upper_arm.L": (-60, 0, 40), "upper_arm.R": (-40, 0, -60), "forearm.L": (-50, 0, 0),
       "forearm.R": (-60, 0, 0), "head": (-5, 0, -8), "chest": (0, -6, -8)}
-make_action("Dance", [(1, D1), (7, D2), (13, merge(D1, {"loc": (-0.04, 0, 0)})), (19, D2), (25, D1)])
+make_action("Dance", [(1, D1), (7, D2), (13, merge(D1, {"loc": (-0.04, 0, 0)})), (19, D2), (25, D1)], side_arms=True)
 # DanceB (stand, 24f): bounce with both arms pumping overhead — online lounge dance floor
 DB1 = {"loc": (0, 0, -0.035), "thigh.L": (-18, 0, -6), "thigh.R": (-18, 0, 6), "shin.L": (34, 0, 0), "shin.R": (34, 0, 0),
        "upper_arm.L": (0, 0, 150), "upper_arm.R": (0, 0, -150), "forearm.L": (0, 0, 20), "forearm.R": (0, 0, -20),
        "head": (12, 0, 0), "chest": (4, 0, 0)}
 DB2 = {"loc": (0, 0, 0.02), "upper_arm.L": (0, 0, 120), "upper_arm.R": (0, 0, -120), "forearm.L": (0, 0, 40), "forearm.R": (0, 0, -40),
        "head": (-8, 0, 0), "chest": (-4, 0, 0)}
-make_action("DanceB", [(1, DB1), (7, DB2), (13, merge(DB1, {"head": (12, 0, 10), "chest": (4, 0, 8)})), (19, DB2), (25, DB1)])
+make_action("DanceB", [(1, DB1), (7, DB2), (13, merge(DB1, {"head": (-8, 0, 10), "chest": (0, 0, 8)})), (19, DB2), (25, DB1)], side_arms=True)
+# --- v0.8 dance pack: all 24f (2 beats @120bpm), bpm-synced, loop back to the first pose ---
+KNEE = {"thigh.L": (-16, 0, 0), "thigh.R": (-16, 0, 0), "shin.L": (32, 0, 0), "shin.R": (32, 0, 0)}
+# DanceSway: side step, hips swaying, loose arms swinging low
+SW1 = merge(KNEE, {"loc": (0.05, 0, -0.03), "spine": (0, 8, 0), "chest": (0, -10, 6), "head": (4, 6, 6),
+                   "thigh.R": (-10, 0, 14), "upper_arm.L": (-25, 0, 35), "upper_arm.R": (20, 0, -25),
+                   "forearm.L": (-50, 0, 0), "forearm.R": (-30, 0, 0)})
+SW2 = merge(KNEE, {"loc": (-0.05, 0, -0.03), "spine": (0, -8, 0), "chest": (0, 10, -6), "head": (4, -6, -6),
+                   "thigh.L": (-10, 0, -14), "upper_arm.L": (20, 0, 25), "upper_arm.R": (-25, 0, -35),
+                   "forearm.L": (-30, 0, 0), "forearm.R": (-50, 0, 0)})
+SWM = {"loc": (0, 0, 0.0), "upper_arm.L": (-5, 0, 15), "upper_arm.R": (-5, 0, -15), "head": (-3, 0, 0)}
+make_action("DanceSway", [(1, SW1), (7, SWM), (13, SW2), (19, SWM), (25, SW1)], side_arms=True)
+# DanceTwist: knees bent, hips and chest twisting against each other, elbows out
+TW_ARMS = {"upper_arm.L": (-45, 0, 45), "upper_arm.R": (-45, 0, -45), "forearm.L": (-80, 0, 0), "forearm.R": (-80, 0, 0)}
+TW1 = merge(KNEE, TW_ARMS, {"loc": (0, 0, -0.05), "thigh.L": (-8, 0, 0), "hips": (0, 0, 22), "chest": (0, 0, -30), "head": (6, 0, -6)})
+TW2 = merge(KNEE, TW_ARMS, {"loc": (0, 0, -0.03), "thigh.R": (-8, 0, 0), "hips": (0, 0, -22), "chest": (0, 0, 30), "head": (6, 0, 6)})
+make_action("DanceTwist", [(1, TW1), (7, TW2), (13, merge(TW1, {"loc": (0, 0, -0.07)})), (19, TW2), (25, TW1)])
+# DancePoint: disco point — right finger up to the sky, then down across the hips
+PT_UP = {"loc": (0.02, 0, 0.0), "upper_arm.R": (0, 0, -155), "forearm.R": (0, 0, -5), "upper_arm.L": (10, 0, 25), "forearm.L": (-60, 0, -40),
+         "chest": (0, 8, -8), "head": (-14, 0, -12), "thigh.L": (-8, 0, -8), "shin.L": (16, 0, 0)}
+PT_DN = merge(KNEE, {"loc": (-0.02, 0, -0.04), "upper_arm.R": (-30, 0, 30), "forearm.R": (-10, 0, 20), "upper_arm.L": (10, 0, 25),
+                     "forearm.L": (-60, 0, -40), "chest": (0, -6, 10), "head": (14, 0, 10)})
+make_action("DancePoint", [(1, PT_UP), (7, PT_DN), (13, PT_UP), (19, PT_DN), (25, PT_UP)], side_arms=True)
+# DanceRobot: stiff, sharp 90° arms alternating up / down, head snapping
+RB1 = {"upper_arm.L": (0, 0, 85), "forearm.L": (0, 0, 90), "upper_arm.R": (0, 0, -85), "forearm.R": (0, 0, -90),
+       "head": (0, 0, 20), "chest": (0, 0, 8)}
+RB2 = {"upper_arm.L": (0, 0, 85), "forearm.L": (0, 0, -90), "upper_arm.R": (0, 0, -85), "forearm.R": (0, 0, 90),
+       "head": (0, 0, -20), "chest": (0, 0, -8), "loc": (0, 0, -0.015)}
+make_action("DanceRobot", [(1, RB1), (5, RB1), (7, RB2), (11, RB2), (13, merge(RB1, {"head": (10, 0, 0)})), (17, merge(RB1, {"head": (10, 0, 0)})),
+                           (19, RB2), (23, RB2), (25, RB1)], side_arms=True)
+# DanceClap: bounce and clap overhead on every beat
+CP_OPEN = merge(KNEE, {"loc": (0, 0, -0.04), "upper_arm.L": (0, 0, 135), "upper_arm.R": (0, 0, -135), "forearm.L": (0, 0, 35),
+                       "forearm.R": (0, 0, -35), "head": (-12, 0, 0)})
+CP_CLAP = {"loc": (0, 0, 0.015), "upper_arm.L": (-20, 0, 160), "upper_arm.R": (-20, 0, -160), "forearm.L": (0, 0, 20),
+           "forearm.R": (0, 0, -20), "head": (-18, 0, 0), "chest": (-4, 0, 0)}
+make_action("DanceClap", [(1, CP_OPEN), (7, CP_CLAP), (13, merge(CP_OPEN, {"head": (-12, 0, 10)})), (19, CP_CLAP), (25, CP_OPEN)], side_arms=True)
+# DanceRun: "running man" — knees lifting in turn, arms pumping like a jog
+RN1 = {"loc": (0, 0, 0.01), "thigh.L": (-60, 0, 0), "shin.L": (75, 0, 0), "thigh.R": (8, 0, 0), "shin.R": (10, 0, 0),
+       "upper_arm.L": (35, 0, 10), "upper_arm.R": (-55, 0, -10), "forearm.L": (-70, 0, 0), "forearm.R": (-80, 0, 0),
+       "spine": (6, 0, 0), "head": (8, 0, 0)}
+RN2 = {"loc": (0, 0, 0.01), "thigh.R": (-60, 0, 0), "shin.R": (75, 0, 0), "thigh.L": (8, 0, 0), "shin.L": (10, 0, 0),
+       "upper_arm.R": (35, 0, -10), "upper_arm.L": (-55, 0, 10), "forearm.L": (-80, 0, 0), "forearm.R": (-70, 0, 0),
+       "spine": (6, 0, 0), "head": (8, 0, 0)}
+RNM = merge(KNEE, {"loc": (0, 0, -0.035), "upper_arm.L": (-10, 0, 10), "upper_arm.R": (-10, 0, -10), "forearm.L": (-75, 0, 0),
+                   "forearm.R": (-75, 0, 0), "spine": (6, 0, 0), "head": (14, 0, 0)})
+make_action("DanceRun", [(1, RN1), (7, RNM), (13, RN2), (19, RNM), (25, RN1)])
 # Cheer (stand, 32f): jump with a fist in the air
 CH1 = {"upper_arm.R": (0, 0, -165), "forearm.R": (0, 0, -10), "upper_arm.L": (-20, 0, 30), "forearm.L": (-80, 0, -30), "head": (-10, 0, 0)}
 CH2 = merge(CH1, {"loc": (0, 0, 0.07), "thigh.L": (-20, 0, 0), "thigh.R": (-20, 0, 0), "shin.L": (40, 0, 0), "shin.R": (40, 0, 0),
                   "upper_arm.R": (0, 0, 10)})
-make_action("Cheer", [(1, CH1), (8, CH2), (14, CH1), (20, merge(CH1, {"loc": (0, 0, -0.02)})), (26, CH2), (33, CH1)])
+make_action("Cheer", [(1, CH1), (8, CH2), (14, CH1), (20, merge(CH1, {"loc": (0, 0, -0.02)})), (26, CH2), (33, CH1)], side_arms=True)
 # StandDrink (stand, 72f): holding a glass at the bar, sipping now and then
 SD_HOLD = merge(STAND, {"upper_arm.R": (-10, 0, 0), "forearm.R": (-70, 0, 12), "head": (0, 0, 4)})
 SD_SIP = merge(STAND, {"upper_arm.R": (-40, 0, 0), "forearm.R": (-105, 0, 20), "head": (-14, 0, 0)})
@@ -864,7 +917,7 @@ make_action("CleanTable", [(1, CL), (12, merge(CL, {"upper_arm.R": (0, 0, -30)})
                            (36, merge(CL, {"upper_arm.R": (0, 0, 30)})), (49, CL)], props="Prop_Rag")
 WV = {"upper_arm.R": (0, -20, -150), "forearm.R": (0, 0, 0), "head": (0, 0, -5)}
 make_action("Wave", [(1, STAND), (8, WV), (14, merge(WV, {"forearm.R": (0, 0, 30)})), (20, merge(WV, {"forearm.R": (0, 0, -20)})),
-                     (26, merge(WV, {"forearm.R": (0, 0, 30)})), (32, WV), (40, STAND)])
+                     (26, merge(WV, {"forearm.R": (0, 0, 30)})), (32, WV), (40, STAND)], side_arms=True)
 AN = {"upper_arm.L": (10, 0, 35), "forearm.L": (-90, 0, -60), "upper_arm.R": (10, 0, -35), "forearm.R": (-90, 0, 60),
       "spine": (5, 0, 0), "head": (8, 0, 0)}
 make_action("Angry", [(1, AN), (8, merge(AN, {"head": (8, 0, 15)})), (16, merge(AN, {"head": (8, 0, -15)})),
@@ -985,3 +1038,22 @@ if "--render" in sys.argv:
                 o.hide_render = variant and n not in keep
         sc.render.filepath = os.path.join(ROOT, "docs", "screenshots", f"blender_character_{look}.png")
         bpy.ops.render.render(write_still=True)
+    # v0.8 dance pack: two key poses of every dance (stitched into a contact sheet by scripts/dance-sheet)
+    tint("shirt", "#5fc9a8"); tint("hair", "#e8c35a"); tint("acc", "#2a3140")
+    for o in C.objects:
+        if o.type == "MESH":
+            n = o.name
+            variant = n.startswith(("Hair_", "Hat_", "Acc_", "Prop_", "Torso_", "Arm_", "Mouth_", "Brow_"))
+            o.hide_render = variant and n not in (common | {"Hair_Spiky"})
+    sc.render.resolution_x = 320
+    sc.render.resolution_y = 400
+    cam.location = (0.0, -3.1, 0.78)
+    cam.rotation_euler = (R(86), 0, 0)
+    dance_dir = os.path.join(ROOT, "docs", "screenshots", "dances")
+    os.makedirs(dance_dir, exist_ok=True)
+    for name in ["Dance", "DanceB", "DanceSway", "DanceTwist", "DancePoint", "DanceRobot", "DanceClap", "DanceRun", "Cheer", "Wave"]:
+        arm.animation_data.action = bpy.data.actions[name]
+        for fr in (1, 7, 13):
+            sc.frame_set(fr)
+            sc.render.filepath = os.path.join(dance_dir, f"{name}_{fr:02d}.png")
+            bpy.ops.render.render(write_still=True)

@@ -9,7 +9,7 @@ import { presetToMix, PRESET_MAP, type MixState } from '../audio/presets';
 /** 8/16/32 are only reachable from the debug panel (dev / QA builds). */
 export type GameSpeed = 0 | 1 | 2 | 4 | 8 | 16 | 32;
 
-export type FocusTarget = { kind: 'overview' } | { kind: 'dj' } | { kind: 'bar' } | { kind: 'customer'; uid: number } | { kind: 'street' } | { kind: 'door' };
+export type FocusTarget = { kind: 'overview' } | { kind: 'dj' } | { kind: 'bar' } | { kind: 'customer'; uid: number } | { kind: 'street' } | { kind: 'door' } | { kind: 'tv' };
 
 export interface OrderTicket {
   uid: number; // customer uid

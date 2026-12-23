@@ -12,6 +12,7 @@ import { Lighting } from './Lighting';
 import { CameraRig } from './CameraRig';
 import { Characters } from './Characters';
 import { LoungeScene } from './LoungeScene';
+import { WallTV } from './WallTV';
 import { Traffic } from './Traffic';
 import { Rain, Splashes } from './Weather';
 import { Effects } from './Effects';
@@ -99,6 +100,7 @@ export function GameCanvas() {
       <Suspense fallback={null}>
         <Lighting />
         <EnvironmentModel />
+        <WallTV />
         <Characters />
         <LoungeScene />
         <Traffic />

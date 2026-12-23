@@ -8,7 +8,7 @@ import { L, LoungeClient, TRANSPORT, loadProfile, me, saveProfile, setL, useLoun
 import { LoungeSystem } from '../online/LoungeSystem';
 import { LOUNGE_DRINKS, MAX_CHAT, MAX_NAME, TRACKS, isRoomCode, randomLook, type LoungeAction } from '../online/protocol';
 import { GuestPortrait, describeLook } from './GuestPortrait';
-import { YouTubeBox, YouTubeRequestForm } from './LoungeYouTube';
+import { YouTubeBox, YouTubeRequestForm, YouTubeStage } from './LoungeYouTube';
 import { ytThumb } from '../online/youtube';
 
 const cover = (id: string) => PRESETS.find((p) => p.id === id)?.cover ?? ['#222', '#555'];
@@ -139,6 +139,40 @@ const EMOTES: { a: LoungeAction; icon: string; label: string }[] = [
   { a: 'idle', icon: '⏹', label: 'Đứng' },
 ];
 
+/** pick one move instead of freestyling */
+const MOVES: { a: LoungeAction; icon: string; label: string }[] = [
+  { a: 'sway', icon: '〰️', label: 'Lắc hông' },
+  { a: 'twist', icon: '🌀', label: 'Twist' },
+  { a: 'point', icon: '☝️', label: 'Chỉ trời' },
+  { a: 'robot', icon: '🤖', label: 'Robot' },
+  { a: 'clap', icon: '👏', label: 'Vỗ tay' },
+  { a: 'run', icon: '🏃', label: 'Chạy tại chỗ' },
+];
+
+function MovePicker({ myAction }: { myAction: LoungeAction }) {
+  const [open, setOpen] = useState(false);
+  const picked = MOVES.find((m) => m.a === myAction);
+  return (
+    <div className="relative">
+      <button className={`btn !px-2 !py-1 text-xs ${picked || open ? '!border-neon/70 !text-neon' : ''}`} onClick={() => setOpen((o) => !o)}
+        aria-expanded={open} aria-label="Chọn điệu nhảy" title="Chọn điệu nhảy" data-testid="move-picker">
+        {picked ? picked.icon : '🎶'}<span className="ml-1 hidden md:inline">{picked ? picked.label : 'Điệu'}</span> ▾
+      </button>
+      {open && (
+        <div className="panel absolute bottom-full left-0 z-10 mb-1 grid w-max grid-cols-2 gap-1 p-1.5" data-testid="move-list">
+          {MOVES.map((m) => (
+            <button key={m.a} className={`btn !px-2 !py-1 text-left text-xs ${myAction === m.a ? '!border-neon/70 !text-neon' : ''}`}
+              onClick={() => { LoungeSystem.act(m.a); setOpen(false); }} data-move={m.a}>
+              {m.icon} {m.label}
+            </button>
+          ))}
+          <div className="col-span-2 px-1 pt-0.5 text-[10px] text-cream/60">💃 Nhảy / 🕺 Quẩy = tự đổi điệu theo nhạc</div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function ChatInput() {
   const [text, setText] = useState('');
   const send = () => {
@@ -181,6 +215,8 @@ export function LoungeHUD() {
   };
   return (
     <>
+      {/* first: the YouTube iframe paints under every other HUD element */}
+      <YouTubeStage />
       <div className="pointer-events-auto absolute left-2 top-2 flex flex-wrap items-center gap-1.5 sm:left-3 sm:top-3">
         <button className="btn text-xs" onClick={leave}>← Rời quán</button>
         <button className="btn font-mono text-xs" onClick={copy} title="Sao chép link mời" data-testid="lounge-room-code">
@@ -209,6 +245,7 @@ export function LoungeHUD() {
               {e.icon}<span className="ml-1 hidden md:inline">{e.label}</span>
             </button>
           ))}
+          <MovePicker myAction={myAction} />
           <button className="btn !px-2 !py-1 text-xs" onClick={() => LoungeSystem.goSpot('bar')}>📍 Quầy</button>
           <button className="btn !px-2 !py-1 text-xs" onClick={() => LoungeSystem.goSpot('dance')}>📍 Sàn nhảy</button>
         </div>

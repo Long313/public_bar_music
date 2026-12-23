@@ -24,6 +24,8 @@ import { RECIPE_MAP, GLASSES, INGREDIENTS, GARNISHES } from '../data/menu';
 import { LIGHT_PRESETS, weekdayOf, CLOSE_AT } from '../data/world';
 import { CLIP_INFO } from '../systems/AnimationSystem';
 import type { ClipName, Weekday } from '../types';
+import { tvView } from '../scenes/tvGeometry';
+import { ytView } from '../online/ytView';
 
 let three: RootState | null = null;
 /** Called from the render loop (debug builds only). */
@@ -319,7 +321,7 @@ export type DebugToolsType = typeof DebugTools;
 export function installWindowApi() {
   (window as unknown as { __pbm: unknown }).__pbm = {
     G, setG, useGame, sim, GameStateManager, SaveSystem, Actions, BarSystem, EventSystem, DialogueSystem, MixerController,
-    CustomerSystem, StaffSystem, UpgradeSystem, AudioEngine, DIALOGUES, debug: DebugTools, lounge, L: useLounge.getState,
+    CustomerSystem, StaffSystem, UpgradeSystem, AudioEngine, DIALOGUES, debug: DebugTools, lounge, L: useLounge.getState, tvView, ytView,
     data: { RECIPE_MAP, GLASSES, INGREDIENTS, GARNISHES },
   };
 }

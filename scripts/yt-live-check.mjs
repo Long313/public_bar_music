@@ -66,7 +66,21 @@ for (let i = 0; i < 40; i++) {
 console.log('log:', JSON.stringify(await A.page.evaluate(() => window.__pbm.L().snapshot.log.slice(-6).map((l) => l.text))));
 console.log('A', await ytState(A));
 console.log('B', await ytState(B));
-await A.page.screenshot({ path: 'docs/screenshots/yt_lounge_host.png' });
+// wall TV: the same iframe laid over the TV screen once the camera turned to it
+const tvCheck = (p) => p.page.evaluate(() => {
+  const f = document.querySelector('[data-testid="yt-player"] iframe')?.getBoundingClientRect();
+  const v = window.__pbm.tvView;
+  return { onTv: window.__pbm.ytView().onTv, iframe: f && [f.left, f.top, f.width, f.height].map(Math.round), tv: [v.left, v.top, v.width, v.height].map(Math.round) };
+});
+await A.page.waitForTimeout(1500);
+const tvA = await tvCheck(A);
+console.log('TV (host):', JSON.stringify(tvA));
+ok = ok && tvA.onTv && tvA.iframe[3] >= 200;
+await A.page.screenshot({ path: `docs/screenshots/yt_tv${process.env.MOBILE ? '_mobile' : ''}.png` });
+await A.page.getByTestId('yt-tv').click();
+await A.page.waitForTimeout(1500);
+console.log('overview (host):', JSON.stringify(await tvCheck(A)));
+await A.page.screenshot({ path: `docs/screenshots/yt_lounge_host${process.env.MOBILE ? '_mobile' : ''}.png` });
 await B.page.getByRole('button', { name: '🎵 Order nhạc' }).click().catch(() => {});
 await B.page.screenshot({ path: `docs/screenshots/yt_lounge_guest${process.env.MOBILE ? '_mobile' : ''}.png` });
 const len = (await ytState(B)).music.seconds;

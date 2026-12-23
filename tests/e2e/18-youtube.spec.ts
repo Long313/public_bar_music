@@ -76,7 +76,7 @@ const music = (page: Page) => page.evaluate(() => {
 });
 
 test('YouTube request: link → queue → host plays → everyone hears the embed in sync → back to the record', async ({ browser }) => {
-  test.setTimeout(150_000);
+  test.setTimeout(240_000);
   const A = await openGame(browser);
   await A.page.getByRole('button', { name: '🌐 Online · Lounge' }).click();
   await A.page.getByTestId('lounge-name').fill('DJ Mây');
@@ -126,6 +126,41 @@ test('YouTube request: link → queue → host plays → everyone hears the embe
   // the host's player reported the real length
   await expect.poll(async () => (await music(B.page)).music.seconds).toBe(42);
 
+  // ---- wall TV: the camera turns to the TV and the same player is laid exactly over its screen
+  const tvRect = (page: Page) => page.evaluate(() => {
+    const v = (window as any).__pbm.tvView;
+    return { visible: v.visible, x: v.left, y: v.top, w: v.width, h: v.height, focus: (window as any).__pbm.G().focus.kind };
+  });
+  for (const P of [A, B]) {
+    await expect.poll(async () => (await tvRect(P.page)).focus).toBe('tv');
+    await expect(P.page.getByTestId('yt-box')).toHaveAttribute('data-on-tv', '1', { timeout: 10_000 });
+    await expect(P.page.getByTestId('yt-on-tv')).toBeVisible();
+    await P.page.waitForTimeout(1500); // camera settles
+    const tv = await tvRect(P.page);
+    const box = (await P.page.getByTestId('yt-player').boundingBox())!;
+    expect(Math.abs(box.x - tv.x)).toBeLessThanOrEqual(2);
+    expect(Math.abs(box.y - tv.y)).toBeLessThanOrEqual(2);
+    expect(Math.abs(box.width - tv.w)).toBeLessThanOrEqual(2);
+    expect(box.width).toBeGreaterThanOrEqual(200);
+    expect(box.height).toBeGreaterThanOrEqual(200);
+    expect((await music(P.page)).loads.length).toBe(1); // moved onto the TV without reloading the video
+  }
+  await A.page.screenshot({ path: 'test-results/yt-tv.png' });
+  // overview: the TV is too small on screen → the player goes back to the box, still ≥ 200 px, same iframe
+  await B.page.getByTestId('yt-tv').click();
+  await expect(B.page.getByTestId('yt-box')).toHaveAttribute('data-on-tv', '0', { timeout: 10_000 });
+  await B.page.waitForTimeout(300);
+  const docked = (await B.page.getByTestId('yt-player').boundingBox())!;
+  expect(docked.height).toBeGreaterThanOrEqual(200);
+  expect(docked.width).toBeGreaterThanOrEqual(200);
+  expect((await music(B.page)).loads.length).toBe(1);
+  await B.page.getByTestId('yt-tv').click();
+  await expect(B.page.getByTestId('yt-box')).toHaveAttribute('data-on-tv', '1', { timeout: 10_000 });
+  // a panel over the scene → the player never stays under it
+  await B.page.getByRole('button', { name: '🥤 Gọi đồ' }).click();
+  await expect(B.page.getByTestId('yt-box')).toHaveAttribute('data-on-tv', '0');
+  await B.page.getByRole('button', { name: '🥤 Gọi đồ' }).click();
+
   // ---- late joiner starts mid-song (seeks to the room clock)
   await A.page.waitForTimeout(2500);
   const C = await openGame(browser, `?room=${code}`);
@@ -148,10 +183,19 @@ test('YouTube request: link → queue → host plays → everyone hears the embe
   }
   expect((await music(A.page)).music).toMatchObject({ yt: null, track: 'midnight_lofi' });
 
+  // the camera left the TV with the video
+  await expect.poll(() => A.page.evaluate(() => (window as any).__pbm.G().focus.kind)).toBe('overview');
+
   // ---- DJ plays a link directly; it cannot be embedded → skipped for everyone
+  // (the music panel closed itself when the first video started, to show the TV)
+  await expect(A.page.getByTestId('yt-input')).toHaveCount(0);
+  await A.page.getByRole('button', { name: '🎵 Order nhạc' }).click();
+  const loadsBefore = (await music(A.page)).loads.length;
   await A.page.getByTestId('yt-input').fill(VID);
   await A.page.getByTestId('yt-form').getByRole('button', { name: 'Phát ngay' }).click();
   await expect(B.page.getByTestId('yt-box')).toBeVisible();
+  // the host's (new) player has loaded the video before YouTube reports the embed error
+  await expect.poll(async () => (await music(A.page)).loads.length).toBeGreaterThan(loadsBefore);
   await A.page.evaluate(() => (window as any).__ytFake.error(150));
   await expect(B.page.getByTestId('yt-box')).toHaveCount(0);
   await expect(B.page.getByTestId('lounge-log')).toContainText('không cho phát nhúng');

@@ -86,155 +86,60 @@
   },
   "suites": [
     {
-      "title": "17-p2p.spec.ts",
-      "file": "17-p2p.spec.ts",
+      "title": "04-characters.spec.ts",
+      "file": "04-characters.spec.ts",
       "column": 0,
       "line": 0,
-      "specs": [
+      "specs": [],
+      "suites": [
         {
-          "title": "P2P lounge: host browser runs the room, guest joins by link, music request + drink + host leaving",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "qa-desktop",
-              "projectName": "qa-desktop",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "status": "passed",
-                  "duration": 17925,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-23T08:23:29.908Z",
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "fafac4bf658247d1f4c2-c98026a0ccf275b03273",
-          "file": "17-p2p.spec.ts",
-          "line": 28,
-          "column": 1
-        },
-        {
-          "title": "P2P lounge: unknown room and a host tab that vanishes are both reported",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "qa-desktop",
-              "projectName": "qa-desktop",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "status": "passed",
-                  "duration": 18163,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-23T08:23:48.173Z",
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "fafac4bf658247d1f4c2-0ce6bfe42639010d9fce",
-          "file": "17-p2p.spec.ts",
-          "line": 72,
-          "column": 1
-        }
-      ]
-    },
-    {
-      "title": "12-prod.spec.ts",
-      "file": "12-prod.spec.ts",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "production build ships without debug tools and is playable",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "prod",
-              "projectName": "prod",
-              "results": [
-                {
-                  "workerIndex": 1,
-                  "status": "passed",
-                  "duration": 8559,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-23T08:24:06.864Z",
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "5c48ad761861acae4d46-b25190c9ddfee723b391",
-          "file": "12-prod.spec.ts",
+          "title": "Characters",
+          "file": "04-characters.spec.ts",
           "line": 4,
-          "column": 1
-        },
-        {
-          "title": "production build: online lounge through the real server (no debug tools)",
-          "ok": true,
-          "tags": [],
-          "tests": [
+          "column": 6,
+          "specs": [
             {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "prod",
-              "projectName": "prod",
-              "results": [
+              "title": "customers walk in, sit, order, drink and leave with matching animations",
+              "ok": true,
+              "tags": [],
+              "tests": [
                 {
-                  "workerIndex": 1,
-                  "status": "passed",
-                  "duration": 5796,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-23T08:24:15.780Z",
-                  "attachments": []
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "qa-desktop",
+                  "projectName": "qa-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 14740,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T11:36:56.959Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
                 }
               ],
-              "status": "expected"
+              "id": "7224d705879fbef01dc6-177e0cf7e9ede602d7d5",
+              "file": "04-characters.spec.ts",
+              "line": 33,
+              "column": 3
             }
-          ],
-          "id": "5c48ad761861acae4d46-603b7fceb2b54e2ec098",
-          "file": "12-prod.spec.ts",
-          "line": 29,
-          "column": 1
+          ]
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-23T08:23:25.102Z",
-    "duration": 56620.654,
-    "expected": 4,
+    "startTime": "2026-12-23T11:36:51.623Z",
+    "duration": 20512.198,
+    "expected": 1,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

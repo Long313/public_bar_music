@@ -12,6 +12,8 @@ import { G, freshGame, initialSetup, setG, useGame } from '../stores/gameStore';
 import { resetSim, sim } from '../gameplay/sim';
 import { groundAt } from '../systems/StaffSystem';
 import { L, LoungeClient, setL, useLounge } from './loungeStore';
+import { ytView } from './ytView';
+import { DANCE_CLIPS, HYPE_CLIPS, freestyle } from '../data/dances';
 import { LOUNGE_SEATS, SPOTS, WAITER_SPEED, clampToFloor, routeVia, type LoungeAction, type PlayerState } from './protocol';
 
 export interface Avatar extends CharacterDriver {
@@ -29,12 +31,14 @@ const FRIEND_SPOTS = [
   { x: -2.6, z: -1.55, yaw: 0.55 },
   { x: -1.7, z: -1.38, yaw: -0.3 },
 ];
-const FRIEND_MOVES: ClipName[] = ['Dance', 'DanceB', 'Dance', 'Cheer', 'DanceB', 'Wave', 'Dance', 'DanceB'];
+/** friends freestyle through every dance move, with the odd cheer / wave thrown in */
+const FRIEND_MOVES: readonly ClipName[] = [...DANCE_CLIPS, 'Cheer', 'Wave'];
 
 export const lounge = {
   avatars: new Map<string, Avatar>(),
   bartender: { pos: { x: 2.6, z: -3.6 }, y: groundAt(2.6, -3.6), yaw: 0, clip: 'Idle' as ClipName, mood: 'happy' as const },
   lastTrack: '',
+  lastYt: '',
   lastMixRev: -1,
   applyingRemote: false,
   lastSentMix: 0,
@@ -50,10 +54,18 @@ export const lounge = {
 
 const route = routeVia;
 
-function actionClip(a: LoungeAction, drink: boolean): ClipName {
+/** single-move actions → clip */
+export const MOVE_CLIPS: Partial<Record<LoungeAction, ClipName>> = {
+  sway: 'DanceSway', twist: 'DanceTwist', point: 'DancePoint', robot: 'DanceRobot', clap: 'DanceClap', run: 'DanceRun',
+};
+
+/** `now` is the room clock: freestylers switch move on the same beat on every screen. */
+export function actionClip(a: LoungeAction, drink: boolean, seed = '', now = 0): ClipName {
+  const move = MOVE_CLIPS[a];
+  if (move) return move;
   switch (a) {
-    case 'dance': return 'Dance';
-    case 'danceB': return 'DanceB';
+    case 'dance': return freestyle(seed, now);
+    case 'danceB': return freestyle(seed, now, HYPE_CLIPS);
     case 'cheer': return 'Cheer';
     case 'wave': return 'Wave';
     case 'sit': return 'Idle';
@@ -68,6 +80,7 @@ export const LoungeSystem = {
     lounge.avatars.clear();
     lounge.settled = false;
     lounge.lastTrack = '';
+    lounge.lastYt = '';
     lounge.lastMixRev = -1;
     setG({
       ...freshGame(7), // no upgrades / rain / economy from a single-player save leak into the shared room
@@ -92,6 +105,16 @@ export const LoungeSystem = {
     const m = snap.music;
     // a YouTube request plays in the embedded player: the generated record goes quiet meanwhile
     AudioEngine.setExternalMusic(!!m.yt);
+    // a new YouTube request: turn to the wall TV (once per video; the player can go back with "Toàn cảnh" / Esc)
+    const ytId = m.yt?.id ?? '';
+    if (ytId !== lounge.lastYt) {
+      if (ytId && !ytView().off && !G().panel) {
+        setG({ focus: { kind: 'tv' } });
+        if (L().panel === 'music') setL({ panel: null }); // the request was just sent from there
+      }
+      else if (!ytId && G().focus.kind === 'tv') setG({ focus: { kind: 'overview' } });
+      lounge.lastYt = ytId;
+    }
     const changedTrack = m.track !== lounge.lastTrack;
     const changedMix = m.mixRev !== lounge.lastMixRev;
     if (!changedTrack && !changedMix) return;
@@ -127,7 +150,7 @@ export const LoungeSystem = {
         a.goal = { x: p.x, z: p.z };
         a.path = route(a.pos, a.goal);
       }
-      stepAvatar(a, p, dt);
+      stepAvatar(a, p, dt, Date.now() + st.offset);
     }
     for (const id of [...lounge.avatars.keys()]) if (!seen.has(id)) lounge.avatars.delete(id);
     lounge.settled = true;
@@ -205,13 +228,13 @@ function stepWaiter(target: { x: number; z: number; carrying: number | null; to:
 
 /** Friends change moves every few bars — the same on every screen (clock of the room). */
 function stepFriends(offset: number) {
-  const slot = Math.floor((Date.now() + offset) / 6000);
+  const now = Date.now() + offset;
   lounge.friends.forEach((f, i) => {
-    f.clip = FRIEND_MOVES[(slot * 3 + i * 5) % FRIEND_MOVES.length];
+    f.clip = freestyle(`friend${i}`, now + i * 1000, FRIEND_MOVES);
   });
 }
 
-function stepAvatar(a: Avatar, p: PlayerState, dt: number) {
+function stepAvatar(a: Avatar, p: PlayerState, dt: number, now: number) {
   const next = a.path[0];
   if (next) {
     const dx = next.x - a.pos.x;
@@ -232,7 +255,7 @@ function stepAvatar(a: Avatar, p: PlayerState, dt: number) {
     a.yaw = st.yaw;
     a.clip = p.drink ? 'DrinkCoffee' : 'SitIdle';
   } else {
-    a.clip = actionClip(p.action, !!p.drink);
+    a.clip = actionClip(p.action, !!p.drink, p.id, now);
     // face the street (camera) when standing still, except at the bar where guests face the counter
     const atBar = a.pos.z < -1.3;
     const want = atBar ? Math.PI : 0;

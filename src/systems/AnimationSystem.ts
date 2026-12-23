@@ -34,6 +34,12 @@ export const CLIP_INFO: Record<ClipName, { loop: boolean; prop?: string; bpmSync
   StandUmbrella: { loop: true, prop: 'Prop_Umbrella' },
   CarryTray: { loop: true, prop: 'Prop_Tray' },
   HoldTray: { loop: true, prop: 'Prop_Tray' },
+  DanceSway: { loop: true, bpmSync: true },
+  DanceTwist: { loop: true, bpmSync: true },
+  DancePoint: { loop: true, bpmSync: true },
+  DanceRobot: { loop: true, bpmSync: true },
+  DanceClap: { loop: true, bpmSync: true },
+  DanceRun: { loop: true, bpmSync: true },
 };
 
 export const PROP_NODES = ['Prop_Cup', 'Prop_Phone', 'Prop_Shaker', 'Prop_Rag', 'Prop_Pitcher', 'Prop_Guitar', 'Prop_Umbrella',

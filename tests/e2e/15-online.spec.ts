@@ -58,7 +58,7 @@ test('online lounge: two players meet, dance, chat, request & play music, order 
   await expect.poll(() => A.page.evaluate(() => {
     const anim = (window as any).__pbm.sim.debug.anim;
     return [0, 1, 2, 3].map((i) => anim[`friend_${i}`]?.clip ?? '-').join(',');
-  })).toMatch(/^(Dance|DanceB|Cheer|Wave)(,(Dance|DanceB|Cheer|Wave)){3}$/);
+  })).toMatch(/^(Dance\w*|Cheer|Wave)(,(Dance\w*|Cheer|Wave)){3}$/);
   const friends = await A.page.evaluate(() => (window as any).__pbm.lounge.friends.map((f: any) => f.pos));
   expect(friends.every((f: any) => f.z < -1.25 && f.x < -1.2)).toBe(true); // inside, in front of / next to the DJ booth
   await expect(A.page.getByTestId('lounge-room-code')).toContainText(a0.code);
@@ -82,9 +82,30 @@ test('online lounge: two players meet, dance, chat, request & play music, order 
   await B.page.getByRole('button', { name: '📍 Sàn nhảy' }).click();
   await expect.poll(async () => (await avatar(A.page, bId))?.z ?? -9, { timeout: 15_000 }).toBeGreaterThan(0.3);
   await B.page.getByRole('button', { name: 'Nhảy', exact: true }).click();
-  await expect.poll(async () => (await avatar(A.page, bId))?.clip).toBe('Dance');
+  // freestyle: B changes move every 4 s (room clock) and both screens agree on which move it is
+  const DANCES = ['Dance', 'DanceB', 'DanceSway', 'DanceTwist', 'DancePoint', 'DanceRobot', 'DanceClap', 'DanceRun'];
+  const seen = new Set<string>();
+  for (let i = 0; i < 18 && seen.size < 3; i++) {
+    const clip = (await avatar(A.page, bId))?.clip;
+    if (DANCES.includes(clip)) seen.add(clip);
+    await A.page.waitForTimeout(500);
+  }
+  expect(seen.size).toBeGreaterThanOrEqual(3);
+  await expect.poll(async () => {
+    const [ca, cb] = [(await avatar(A.page, bId))?.clip, (await avatar(B.page, bId))?.clip];
+    return ca === cb && DANCES.includes(ca);
+  }).toBe(true);
   await B.page.getByRole('button', { name: 'Quẩy', exact: true }).click();
-  await expect.poll(async () => (await avatar(A.page, bId))?.clip).toBe('DanceB');
+  await expect.poll(async () => ['DanceB', 'DanceClap', 'DanceRun', 'DancePoint', 'DanceRobot'].includes((await avatar(A.page, bId))?.clip)).toBe(true);
+  // pick one move from the picker: it sticks
+  await B.page.getByTestId('move-picker').click();
+  await B.page.locator('[data-move="robot"]').click();
+  await expect(B.page.getByTestId('move-list')).toHaveCount(0);
+  await expect.poll(async () => (await avatar(A.page, bId))?.clip).toBe('DanceRobot');
+  await B.page.waitForTimeout(4500);
+  expect((await avatar(A.page, bId))?.clip).toBe('DanceRobot');
+  // the DJ's friends don't all do the same move
+  await expect.poll(async () => new Set(await A.page.evaluate(() => (window as any).__pbm.lounge.friends.map((f: any) => f.clip))).size).toBeGreaterThan(1);
 
   // ---- click on the 3D floor (inside, in front of the bar) moves A
   const aId = (await lounge(A.page)).you;

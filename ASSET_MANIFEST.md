@@ -102,3 +102,8 @@ Kích thước `characters.glb`: khoảng 490 KB, nén Draco. Toàn bộ là hì
 
 ## Đồ mưa, khay phục vụ (v0.7, 2026-12-23)
 - `Prop_Umbrella`, `Prop_UmbrellaFrame`, `Acc_Raincoat`, `Acc_RainHood`, `Prop_Tray`, `Prop_TrayCups` + 4 clip (`WalkUmbrella`, `StandUmbrella`, `CarryTray`, `HoldTray`) — tự dựng bằng bpy trong `blender/scripts/build_characters.py`, không dùng asset ngoài. Ảnh xem trước: `docs/screenshots/blender_character_{umbrella,poncho,waiter}.png`. Bản trước được lưu ở `blender/versions/v0.3_chibi/*_v04cute.*`.
+
+## Điệu nhảy + TV (v0.8, 2026-12-23)
+- 6 animation nhảy mới trong `characters.glb`: keyframe viết tay trong `blender/scripts/build_characters.py` (tự làm, không dùng mocap bên ngoài).
+- TV treo trần: hình khối Blender trong `blender/scripts/build_environment.py` (tự làm). Nội dung màn hình: chữ + phổ âm thanh vẽ bằng canvas lúc chạy;
+  ảnh thu nhỏ video lấy từ i.ytimg.com của chính video đang được yêu cầu (hiển thị kèm tên video, theo trình phát chính thức YouTube).

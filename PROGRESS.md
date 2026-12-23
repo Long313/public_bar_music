@@ -97,6 +97,18 @@ Trạng thái: **v0.2.1 — đã qua QA tự động** (xem [QA_REPORT.md](QA_RE
 - **Mưa**: mô hình mới trong `build_characters.py` — `Prop_Umbrella` (+khung), `Acc_Raincoat` (áo mưa cánh dơi), `Acc_RainHood`, `Prop_Tray`; clip `WalkUmbrella`, `StandUmbrella`, `CarryTray`, `HoldTray`. Người đi đường (component `Pedestrians`, 2–4 người) che dù hoặc mặc áo mưa có mũ khi mưa ≥ 0.22, đi nhanh hơn; người đi xe máy (traffic + khách mua mang đi) mặc áo mưa; khách đi bộ ngoài mái hiên che dù, vào dưới mái thì cụp dù. Màu dù/áo mưa riêng từng người (vật liệu `CH_Rain`).
 - Kiểm thử: unit 41/41 (Tú giao nước kể cả khi khách di chuyển/rời phòng, nhân vật không trùng, ghế); e2e `15-online` (Tú bưng khay tới ghế, bạn DJ nhảy, nhân vật riêng), `19-rain` (người đi đường/xe máy/khách khi mưa và khi khô).
 
+## v0.8 (2026-12-23) — thêm điệu nhảy, TV chiếu YouTube
+- 6 điệu nhảy mới làm trong Blender (DanceSway, DanceTwist, DancePoint, DanceRobot, DanceClap, DanceRun; 24 frame, theo BPM).
+  Ảnh: `docs/screenshots/blender_dances.png`.
+- Sửa lỗi cũ: tay rig chibi buông thẳng nên xoay trục Z chỉ vặn tay — Dance, DanceB, Cheer, Wave, Leave trước đây không giơ tay
+  lên được. `make_action(..., side_arms=True)` đổi sang trục dang tay thật.
+- `src/data/dances.ts`: freestyle theo đồng hồ phòng, mỗi nhân vật một trình tự xáo riêng, đổi điệu mỗi 4 s. Online: Nhảy /
+  Quẩy = tự do; bảng 🎶 Điệu chọn 1 điệu (action mới sway/twist/point/robot/clap/run). 4 bạn DJ nhảy tự do (+ cổ vũ, vẫy).
+- TV treo trần trong quán (`TV_*` trong build_environment.py), `src/scenes/WallTV.tsx` vẽ màn hình đài (CanvasTexture) hoặc ảnh
+  thu nhỏ YouTube; `YouTubeStage` (LoungeYouTube.tsx) là 1 iframe duy nhất, đặt khít lên TV mỗi frame khi TV ≥ 200 px, ngược lại
+  về khung dock — không tải lại video. Camera focus mới `tv` (`tvFocusHeight`). Kiểm tra YouTube thật: desktop TV 451×250, lệch
+  0,16 s; điện thoại 390×844 TV 367×203, lệch 0,00 s.
+
 ## Tính năng còn thiếu / giới hạn đã biết
 
 - **Blender MCP**: không khả dụng nên không thao tác viewport tương tác; mọi thứ qua script + render preview.

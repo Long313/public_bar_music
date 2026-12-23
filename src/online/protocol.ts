@@ -56,7 +56,8 @@ export function randomLook(): string {
   return `g:${Math.random().toString(36).slice(2, 8)}`;
 }
 
-export const ACTIONS = ['idle', 'dance', 'danceB', 'cheer', 'wave', 'sit'] as const;
+/** 'dance' = freestyle (each guest cycles through every move), 'danceB' = hype freestyle; the rest pick one move. */
+export const ACTIONS = ['idle', 'dance', 'danceB', 'cheer', 'wave', 'sit', 'sway', 'twist', 'point', 'robot', 'clap', 'run'] as const;
 export type LoungeAction = (typeof ACTIONS)[number];
 
 /** Walkable floor (world x/z rectangles) and named spots. */
