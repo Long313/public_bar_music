@@ -1,0 +1,577 @@
+[
+  {
+    "screen": "Mixer",
+    "button": "Vietnamese Coffee 84 BPM",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Rainy Sidewalk 72 BPM",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Midnight Lo-fi 78 BPM",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Underground Bass 124 BPM",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Friday Night 122 BPM",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Broken Radio 92 BPM",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Silent Frequency 60 BPM",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Frequency Zero 70 BPM",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "M",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "S",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "M",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "S",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "M",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "S",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "M",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "S",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "M",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "S",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "M",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "S",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "M",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "S",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "M",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "S",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "−",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "+",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Lo-fi",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "4/4",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Gãy",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Chổi",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Tắt",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Ấm",
+    "outcome": "already selected"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Sub",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Walk",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Tắt",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Rải",
+    "outcome": "already selected"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Quạt",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Thưa",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Tắt",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Pad",
+    "outcome": "already selected"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Drone",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Tắt",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Cà phê",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Nửa đêm",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Tối",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Zero",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Mixer",
+    "button": "Mưa",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Pha chế",
+    "button": "Cà phê đen đá Chị áo cam",
+    "outcome": "already selected"
+  },
+  {
+    "screen": "Pha chế",
+    "button": "⚡ Pha nhanh",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Pha chế",
+    "button": "⚡ Pha nhanh",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Pha chế",
+    "button": "⚡ Pha nhanh",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Pha chế",
+    "button": "⚡ Pha nhanh",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Pha chế",
+    "button": "Pha sẵn phin (6 cà phê)",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Pha chế",
+    "button": "1. Ly",
+    "outcome": "already selected"
+  },
+  {
+    "screen": "Pha chế",
+    "button": "2. Nguyên liệu",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Pha chế",
+    "button": "3. Đá",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Pha chế",
+    "button": "4. Đường",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Pha chế",
+    "button": "5. Rót",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Pha chế",
+    "button": "6. Khuấy / Lắc",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Pha chế",
+    "button": "7. Trang trí",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Pha chế",
+    "button": "8. Phục vụ",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Pha chế",
+    "button": "🍹 Phục vụ",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Khách",
+    "button": "🔍 Xem",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Khách",
+    "button": "🔍 Xem",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Khách",
+    "button": "🔍 Xem",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Khách",
+    "button": "🔍 Xem",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Khách",
+    "button": "🔍 Xem",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nhật ký",
+    "button": "Đêm nay",
+    "outcome": "already selected"
+  },
+  {
+    "screen": "Nhật ký",
+    "button": "Khách quen",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nhật ký",
+    "button": "Lịch tuần",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nhật ký",
+    "button": "Sự kiện",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nhật ký",
+    "button": "Thống kê",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nâng cấp",
+    "button": "Mua",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nâng cấp",
+    "button": "Mua",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nâng cấp",
+    "button": "Mua",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nâng cấp",
+    "button": "Mua",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nâng cấp",
+    "button": "Mua",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nâng cấp",
+    "button": "Mua",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nhập hàng",
+    "button": "+1 gói",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nhập hàng",
+    "button": "+1 gói",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nhập hàng",
+    "button": "+1 gói",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nhập hàng",
+    "button": "+1 gói",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nhập hàng",
+    "button": "+1 gói",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nhập hàng",
+    "button": "+1 gói",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nhập hàng",
+    "button": "+1 gói",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nhập hàng",
+    "button": "+1 gói",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Nhập hàng",
+    "button": "Nhập theo đề xuất",
+    "outcome": "disabled"
+  },
+  {
+    "screen": "Thùng đĩa",
+    "button": "VIETNAMESE COFFEE Vietnamese Coffee Guit",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Thùng đĩa",
+    "button": "RAINY SIDEWALK Rainy Sidewalk Mưa, pad ấ",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Thùng đĩa",
+    "button": "MIDNIGHT LO-FI Midnight Lo-fi Boom-bap l",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Thùng đĩa",
+    "button": "UNDERGROUND BASS Underground Bass Kick b",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Thùng đĩa",
+    "button": "FRIDAY NIGHT Friday Night Sáng, đầy, bắt",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Thùng đĩa",
+    "button": "BROKEN RADIO Broken Radio Nhịp gãy, radi",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Thùng đĩa",
+    "button": "SILENT FREQUENCY Silent Frequency Gần nh",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Thùng đĩa",
+    "button": "FREQUENCY ZERO Frequency Zero 00:30. Pad",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Tạm dừng",
+    "button": "▶ Tiếp tục chơi",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Tạm dừng",
+    "button": "💾 Lưu nhanh (ô 1)",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Tạm dừng",
+    "button": "Lưu / tải / xuất nhập",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Tạm dừng",
+    "button": "Lưu",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Tạm dừng",
+    "button": "Tải",
+    "outcome": "ok"
+  },
+  {
+    "screen": "HUD",
+    "button": "X1",
+    "outcome": "ok"
+  },
+  {
+    "screen": "HUD",
+    "button": "X2",
+    "outcome": "ok"
+  },
+  {
+    "screen": "HUD",
+    "button": "X4",
+    "outcome": "ok"
+  },
+  {
+    "screen": "HUD",
+    "button": "Tạm dừng",
+    "outcome": "ok"
+  },
+  {
+    "screen": "HUD",
+    "button": "Menu",
+    "outcome": "ok"
+  },
+  {
+    "screen": "HUD",
+    "button": "Thu gọn danh sách chuẩn bị",
+    "outcome": "ok"
+  },
+  {
+    "screen": "HUD",
+    "button": "🎚️ MIXER",
+    "outcome": "ok"
+  },
+  {
+    "screen": "HUD",
+    "button": "☕ PHA CHẾ",
+    "outcome": "ok"
+  },
+  {
+    "screen": "HUD",
+    "button": "👥 KHÁCH",
+    "outcome": "ok"
+  },
+  {
+    "screen": "HUD",
+    "button": "📓 NHẬT KÝ",
+    "outcome": "ok"
+  },
+  {
+    "screen": "HUD",
+    "button": "🛠️ NÂNG CẤP",
+    "outcome": "ok"
+  },
+  {
+    "screen": "HUD",
+    "button": "👁 ẨN",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Đóng cửa",
+    "button": "Dọn bàn",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Đóng cửa",
+    "button": "Tắt hết",
+    "outcome": "ok"
+  },
+  {
+    "screen": "Đóng cửa",
+    "button": "Đóng cửa sớm",
+    "outcome": "ok"
+  }
+]

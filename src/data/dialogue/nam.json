@@ -1,0 +1,79 @@
+[
+  {
+    "id": "nam_01", "character": "nam", "title": "Như cũ", "arc": "nam", "arcStep": 1,
+    "conditions": { "minDay": 1 },
+    "expression": "neutral",
+    "lines": [
+      "*Nam gõ ngón tay lên mặt bàn inox, đúng nhịp kick.",
+      "Hôm nay cho anh ly đen đá như cũ.",
+      "Mở bass lớn hơn hôm qua một chút được không?"
+    ],
+    "choices": {
+      "ask": { "text": "Anh thích bass tới cỡ nào?", "reply": ["Tới mức ly cà phê rung nhẹ là vừa.", "Không cần to. Cần sâu.", "L:Sâu với to khác nhau hả?", "Khác chứ. To thì hàng xóm nghe. Sâu thì chỉ ngực mình nghe."], "effects": { "affinity": 6, "memory": "Nam: “To thì hàng xóm nghe. Sâu thì chỉ ngực mình nghe.”" } },
+      "music": { "text": "Vặn Bass EQ lên +3dB.", "reply": ["*Woofer đỏ nhún nhảy rõ hơn.", "…Ừ. Vậy đó."], "effects": { "affinity": 8, "heat": 5, "flags": ["nam_bass"] } },
+      "treat": { "text": "Ly này anh mời, đen đá không đường.", "reply": ["Không đường. Đúng rồi.", "*Nam gật đầu, lần đầu tiên nhìn thẳng vào bạn."], "effects": { "affinity": 6, "treat": true } },
+      "topic": { "text": "Bass to quá hàng xóm la đó anh.", "reply": ["Ừ. Biết rồi.", "*Anh quay lại gõ nhịp, chậm hơn một chút."], "effects": { "affinity": -2, "heat": -2 } }
+    }
+  },
+  {
+    "id": "nam_02", "character": "nam", "title": "Loa trái ngược pha", "arc": "nam", "arcStep": 2,
+    "conditions": { "minDay": 2, "seen": ["nam_01"] },
+    "expression": "neutral",
+    "lines": [
+      "Loa bên trái của em bị ngược pha.",
+      "Bass bị triệt tiêu ở giữa vỉa hè. Ngồi bàn giữa nghe như ai bóp mũi bản nhạc."
+    ],
+    "choices": {
+      "ask": { "text": "Sao anh biết hay vậy?", "reply": ["Anh làm kỹ thuật âm thanh mười năm. Cho một ban nhạc rock, rồi cho đủ thứ sân khấu.", "Giờ thì… nghỉ rồi.", "L:Sao nghỉ vậy anh?", "Chuyện dài. Để bữa khác."], "effects": { "affinity": 7, "flags": ["nam_engineer"], "memory": "Nam từng là kỹ sư âm thanh cho một ban nhạc rock." } },
+      "music": { "text": "Nhờ anh ấy chỉnh thử ngay.", "reply": ["*Nam cúi xuống sau loa, đổi hai sợi dây.", "Thử lại đi.", "*Bass dày hẳn lên mà không cần vặn to hơn."], "effects": { "affinity": 8, "flags": ["nam_engineer", "speaker_phase_fixed"], "vibe": 6 } },
+      "treat": { "text": "Cảm ơn bằng một ly đen đá nữa.", "reply": ["Ly thứ hai thì đường một muỗng nha."], "effects": { "affinity": 5, "treat": true, "flags": ["nam_engineer"] } },
+      "topic": { "text": "Chắc tại loa cũ thôi anh.", "reply": ["Loa cũ không có lỗi. Người đấu dây mới có lỗi."], "effects": { "affinity": -2, "flags": ["nam_engineer"] } }
+    }
+  },
+  {
+    "id": "nam_03", "character": "nam", "title": "Nghe bằng ngực", "arc": "nam", "arcStep": 3,
+    "conditions": { "minDay": 3, "flags": ["nam_engineer"], "minAffinity": 10 },
+    "expression": "sad",
+    "lines": [
+      "Tai trái anh nghe còn chừng ba mươi phần trăm.",
+      "Đêm diễn cuối, monitor hú. Anh đứng ngay đó. Sau đêm đó ban nhạc tan, anh cũng thôi làm.",
+      "Bây giờ anh nghe nhạc bằng ngực. Bass là thứ duy nhất còn nguyên vẹn."
+    ],
+    "choices": {
+      "ask": { "text": "Anh có nhớ nghề không?", "reply": ["Nhớ. Nhưng sợ nhiều hơn nhớ.", "Ở đây thì không sợ. Loa nhỏ, phố nhỏ, người ta nghe nhau."], "effects": { "affinity": 9, "flags": ["nam_hearing"], "memory": "Tai trái Nam chỉ còn nghe 30%. Anh 'nghe bằng ngực'." } },
+      "music": { "text": "Chuyển sang Underground Bass, nhưng giữ master vừa phải.", "reply": ["*Sub bass lan qua mặt bàn.", "Em hiểu ý anh rồi đó. Sâu, không to."], "effects": { "affinity": 9, "flags": ["nam_hearing"], "preset": "underground_bass" } },
+      "treat": { "text": "Ngồi xuống uống chung một ly.", "reply": ["Lâu rồi mới có người ngồi uống với anh mà không hỏi sao tóc vàng."], "effects": { "affinity": 7, "treat": true, "flags": ["nam_hearing"] } },
+      "topic": { "text": "Vậy anh nên bớt nghe nhạc lớn đi.", "reply": ["Ai cũng nói vậy.", "*Nam đeo lại một bên tai nghe."], "effects": { "affinity": -4 } }
+    }
+  },
+  {
+    "id": "nam_04", "character": "nam", "title": "Ban nhạc cũ", "arc": "nam", "arcStep": 4,
+    "conditions": { "minDay": 8, "flags": ["nam_hearing"], "minAffinity": 18 },
+    "expression": "neutral",
+    "lines": [
+      "Thằng ca sĩ cũ nhắn anh. Tụi nó muốn tái hợp, chơi một show nhỏ.",
+      "Nó hỏi anh có đứng mixer nữa không."
+    ],
+    "choices": {
+      "ask": { "text": "Anh muốn trả lời sao?", "reply": ["Anh muốn nói có. Nhưng không phải ở sân khấu lớn.", "Ở đây được không? Một đêm acoustic, loa thùng đỏ của em."], "effects": { "affinity": 8, "flags": ["nam_band_show"], "memory": "Ban nhạc cũ của Nam muốn tái hợp ở quán." } },
+      "music": { "text": "Mở thử một bản rock cũ bằng guitar lo-fi.", "reply": ["*Nam gõ ngón tay theo, rồi bật cười.", "Tụi nó chơi dở hơn vầy nhiều."], "effects": { "affinity": 7, "flags": ["nam_band_show"] } },
+      "treat": { "text": "Mời cả ban nhạc nước miễn phí nếu tới.", "reply": ["Em chịu chơi vậy là tụi nó tới liền."], "effects": { "affinity": 9, "treat": true, "flags": ["nam_band_show"], "money": -100000 } },
+      "topic": { "text": "Show nhỏ thì không đáng đâu anh.", "reply": ["Ừ… chắc vậy."], "effects": { "affinity": -6 } }
+    }
+  },
+  {
+    "id": "nam_05", "character": "nam", "title": "Người đứng sau loa", "arc": "nam", "arcStep": 5,
+    "conditions": { "minDay": 10, "flags": ["nam_band_show"], "minAffinity": 25 },
+    "expression": "happy",
+    "lines": [
+      "Anh tính rồi. Tối thứ Năm anh đứng âm thanh cho quán, không lấy tiền.",
+      "Đổi lại, mỗi tối cho anh một ly đen đá. Và cho anh chỉnh cái loa trái."
+    ],
+    "choices": {
+      "ask": { "text": "Anh chắc chứ? Tai anh thì sao?", "reply": ["Ở mức này thì không sao. Em canh volume, anh canh độ sâu.", "Mình làm một quán nghe được bằng ngực."], "effects": { "affinity": 8, "flags": ["nam_resolved"], "reputation": 4 } },
+      "music": { "text": "Bắt tay. Đưa anh ấy tai nghe DJ.", "reply": ["*Nam đeo tai nghe vào tai phải, gật đầu.", "Deal."], "effects": { "affinity": 8, "flags": ["nam_resolved"], "vibe": 8 } },
+      "treat": { "text": "Ly đen đá đầu tiên của hợp đồng.", "reply": ["Không đường. Nhớ đó."], "effects": { "affinity": 8, "treat": true, "flags": ["nam_resolved"] } },
+      "topic": { "text": "Để em suy nghĩ đã.", "reply": ["Không gấp. Anh vẫn tới."], "effects": { "affinity": 1 } }
+    }
+  }
+]

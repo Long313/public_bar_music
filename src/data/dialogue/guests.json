@@ -1,0 +1,165 @@
+[
+  {
+    "id": "kai_01", "character": "kai", "title": "Cho nó bùng nổ đi anh", "arc": "kai", "arcStep": 1,
+    "conditions": { "weekdays": [4] },
+    "expression": "happy",
+    "lines": [
+      "Anh Long, cái vỉa hè này mà chơi Friday Night full volume là đông gấp đôi.",
+      "Mấy bạn follow em quay TikTok cái là viral liền. Anh tin em đi."
+    ],
+    "choices": {
+      "ask": { "text": "Viral xong rồi sao nữa?", "reply": ["Thì đông khách, nhiều tiền. Có gì mà không thích?", "L:Rồi khách quen ngồi đâu?", "…Thì ngồi chung với khách mới. Vỉa hè rộng mà."], "effects": { "affinity": 3 } },
+      "music": { "text": "Cứ chơi theo ý em, Friday Night.", "reply": ["Đó! Anh chịu chơi!", "*Kai kéo master lên, dàn đèn bừng sáng."], "effects": { "affinity": 8, "flags": ["kai_commercial"], "preset": "friday_night", "heat": 8 } },
+      "treat": { "text": "Mời em ly Frequency Zero, mình bàn chậm thôi.", "reply": ["Ly signature hả? Ok, em uống, nhưng em vẫn muốn quẩy."], "effects": { "affinity": 5, "treat": true } },
+      "topic": { "text": "Giữ chất quán. Underground, không chạy trend.", "reply": ["Underground thì ít tiền đó anh.", "Mà thôi, anh chủ thì anh quyết. Em chơi Underground Bass."], "effects": { "affinity": -2, "flags": ["kai_underground"], "preset": "underground_bass" } }
+    }
+  },
+  {
+    "id": "kai_02", "character": "kai", "title": "Nhà tài trợ", "arc": "kai", "arcStep": 2,
+    "conditions": { "minDay": 11, "weekdays": [4], "seen": ["kai_01"] },
+    "expression": "happy",
+    "lines": [
+      "Có một hãng nước tăng lực muốn tài trợ quán. Ba triệu một tháng.",
+      "Điều kiện: treo băng rôn của họ, mỗi tối thứ Sáu chơi playlist của họ."
+    ],
+    "choices": {
+      "ask": { "text": "Playlist của họ là nhạc gì?", "reply": ["Top trending. Bài nào cũng nghe rồi, nên ai cũng hát theo được.", "Hơi nhạt, nhưng ba triệu là ba triệu."], "effects": { "affinity": 2 } },
+      "music": { "text": "Nhận tài trợ.", "reply": ["Chốt! Tháng này anh dư tiền thay loa luôn."], "effects": { "affinity": 6, "flags": ["sponsor"], "money": 3000000, "reputation": -6 } },
+      "treat": { "text": "Mời Kai một ly, hỏi em thật lòng muốn chơi nhạc gì.", "reply": ["Thật lòng hả… em thích chơi mấy bản dub cũ hơn.", "Nhưng không ai trả tiền cho dub cả."], "effects": { "affinity": 7, "treat": true, "flags": ["kai_truth"] } },
+      "topic": { "text": "Từ chối. Băng rôn đó che mất biển neon.", "reply": ["Anh cứng đầu ghê. Mà… chắc em hiểu."], "effects": { "affinity": -3, "flags": ["sponsor_refused"], "reputation": 4 } }
+    }
+  },
+  {
+    "id": "kai_03", "character": "kai", "title": "Bản dub cũ", "arc": "kai", "arcStep": 3,
+    "conditions": { "minDay": 18, "weekdays": [4], "flags": ["kai_truth"] },
+    "expression": "happy",
+    "lines": [
+      "Tối nay em chơi một set dub. Không trending, không TikTok.",
+      "Nếu vắng khách thì anh đừng trừ cát-sê em nha."
+    ],
+    "choices": {
+      "ask": { "text": "Vì sao em đổi ý?", "reply": ["Vì em thấy ông tóc vàng ngồi nhắm mắt nghe set Underground tuần rồi.", "Một người nghe thật vẫn hơn trăm người quay video."], "effects": { "affinity": 9, "flags": ["kai_resolved"], "reputation": 3 } },
+      "music": { "text": "Broken Radio, delay mở hết cỡ.", "reply": ["*Tiếng snare vang vọng dọc con phố.", "Đây mới là em."], "effects": { "affinity": 9, "flags": ["kai_resolved"], "preset": "broken_radio" } },
+      "treat": { "text": "Cát-sê đêm nay quán trả thêm 100k.", "reply": ["Anh làm em cảm động quá trời."], "effects": { "affinity": 9, "money": -100000, "flags": ["kai_resolved"] } },
+      "topic": { "text": "Ừ, chơi gì cũng được.", "reply": ["Ok anh."], "effects": { "affinity": 1 } }
+    }
+  },
+  {
+    "id": "phong_01", "character": "phong", "title": "Khách cũ của ba", "secret": false,
+    "conditions": {},
+    "expression": "happy",
+    "lines": [
+      "Trời đất, thằng Long đó hả? Hồi chú đi, mày mới cao tới cái quầy.",
+      "Ba mày bán cho chú cái radio đầu tiên. Chạy xe ôm mà nghe cải lương suốt."
+    ],
+    "choices": {
+      "ask": { "text": "Ba con hồi đó ra sao chú?", "reply": ["Ổng mở nhạc to, nói chuyện nhỏ. Ai có chuyện buồn cũng ghé.", "Quán giờ khác, mà cái mùi cà phê y chang."], "effects": { "affinity": 6, "reputation": 2, "memory": "Chú Phong kể về ba Long: 'mở nhạc to, nói chuyện nhỏ'." } },
+      "music": { "text": "Mở Vietnamese Coffee cho chú.", "reply": ["Ờ ờ, đúng cái không khí này."], "effects": { "affinity": 6, "preset": "vietnamese_coffee" } },
+      "treat": { "text": "Ly sữa đá quán mời chú.", "reply": ["Thằng nhỏ giống ba nó dữ."], "effects": { "affinity": 7, "treat": true } },
+      "topic": { "text": "Dạo này chú chạy xe ôm công nghệ hả?", "reply": ["Ừ, cái app bắt chú cười năm sao hoài, mệt."], "effects": { "affinity": 2 } }
+    }
+  },
+  {
+    "id": "may_01", "character": "may", "title": "Người nổi tiếng giấu mặt",
+    "conditions": {},
+    "expression": "neutral",
+    "lines": [
+      "*Cô gái kéo khẩu trang xuống một chút. Cả bàn bên cạnh nín thở.",
+      "Suỵt. Em chỉ muốn ngồi uống một ly như người bình thường thôi."
+    ],
+    "choices": {
+      "ask": { "text": "Em hay ngồi quán vỉa hè vậy hả?", "reply": ["Hồi chưa ai biết em, em ngồi suốt. Giờ thì phải lén.", "Quán anh là chỗ duy nhất không ai bật nhạc của em."], "effects": { "affinity": 6, "reputation": 4 } },
+      "music": { "text": "Giữ nguyên nhạc của quán, không bật bài hit của cô.", "reply": ["Cảm ơn anh. Thật đó."], "effects": { "affinity": 8, "reputation": 6, "vibe": 5 } },
+      "treat": { "text": "Ly Frequency Zero, không chụp hình, không xin chữ ký.", "reply": ["Anh là người tử tế nhất tối nay."], "effects": { "affinity": 8, "treat": true, "reputation": 5 } },
+      "topic": { "text": "Cho anh xin tấm hình đăng fanpage quán nha.", "reply": ["…Thôi, em về đây."], "effects": { "affinity": -10, "reputation": 2, "flags": ["may_photo"] } }
+    }
+  },
+  {
+    "id": "walkin_01", "character": "walkin", "title": "Hỏi đường",
+    "conditions": {},
+    "lines": ["Anh ơi cho hỏi đường ra chợ Bàn Cờ đi hướng nào?", "Mà quán anh mở nhạc gì nghe dễ chịu ghê."],
+    "choices": {
+      "ask": { "text": "Chỉ đường, rồi hỏi bạn có muốn ngồi lại không.", "reply": ["Dạ thôi, em ngồi thêm mười phút rồi đi."], "effects": { "satisfaction": 8, "reputation": 1 } },
+      "music": { "text": "Mở to hơn một chút cho bạn nghe.", "reply": ["Bài gì vậy anh? Em Shazam không ra!"], "effects": { "satisfaction": 6, "heat": 2 } },
+      "treat": { "text": "Tặng ly trà đá.", "reply": ["Ủa thiệt hả? Sài Gòn dễ thương quá!"], "effects": { "satisfaction": 15, "reputation": 2, "money": -5000 } },
+      "topic": { "text": "Quẹo phải đầu hẻm là tới.", "reply": ["Dạ cảm ơn anh."], "effects": {} }
+    }
+  },
+  {
+    "id": "walkin_02", "character": "walkin", "title": "Shipper nghỉ chân",
+    "conditions": {},
+    "lines": ["*Anh shipper tháo nón bảo hiểm, thở phào.", "Chạy từ chiều tới giờ, ngồi chút nghe nhạc cho tỉnh."],
+    "choices": {
+      "ask": { "text": "Hôm nay chạy được nhiều đơn không anh?", "reply": ["Ba mươi mốt đơn. Đơn cuối giao cho quán bar trên phố Tây, nhạc ở đó điếc tai luôn.", "Ở đây êm hơn nhiều."], "effects": { "satisfaction": 10 } },
+      "music": { "text": "Chuyển sang nhạc nhẹ cho anh nghỉ.", "reply": ["*Anh shipper nhắm mắt, gác chân lên ghế."], "effects": { "satisfaction": 12, "preset": "rainy_sidewalk" } },
+      "treat": { "text": "Thêm đá cho anh, quán không tính.", "reply": ["Cảm ơn ông chủ!"], "effects": { "satisfaction": 14, "reputation": 1 } },
+      "topic": { "text": "Mưa tới nơi rồi đó anh.", "reply": ["Kệ, có áo mưa."], "effects": {} }
+    }
+  },
+  {
+    "id": "walkin_03", "character": "walkin", "title": "Cặp đôi giận nhau",
+    "conditions": { "after": 120 },
+    "lines": ["*Hai người ngồi đối diện, mỗi người nhìn một hướng.", "Anh chủ ơi, mở bài gì vui vui đi. Không khí bàn này căng quá."],
+    "choices": {
+      "ask": { "text": "Hỏi nhỏ: có cần anh giúp gì không?", "reply": ["Không sao đâu anh. Tụi em cãi chuyện… đặt tên con mèo."], "effects": { "satisfaction": 10, "vibe": 3 } },
+      "music": { "text": "Chuyển sang Friday Night cho vui.", "reply": ["*Cả hai cùng bật cười khi nhạc đổi đột ngột."], "effects": { "satisfaction": 12, "preset": "friday_night", "heat": 4 } },
+      "treat": { "text": "Mời hai ly trà đào “làm hòa”.", "reply": ["Thôi được. Đặt tên nó là Trà Đào luôn."], "effects": { "satisfaction": 18, "money": -20000, "reputation": 2 } },
+      "topic": { "text": "Để hai bạn tự giải quyết.", "reply": ["…"], "effects": { "satisfaction": -3 } }
+    }
+  },
+  {
+    "id": "walkin_04", "character": "walkin", "title": "Khách du lịch",
+    "conditions": {},
+    "lines": ["Hello! Ơ… xin chào! Đây có phải chỗ “Freq Zero” trên Google Maps không?", "Bạn mình nói phải ngồi ghế nhựa mới hiểu Sài Gòn."],
+    "choices": {
+      "ask": { "text": "Hỏi bạn biết quán qua đâu.", "reply": ["Qua một bài review ghi: “quán mở nhạc như đang kể chuyện”.", "Mình sẽ để 5 sao."], "effects": { "reputation": 3, "satisfaction": 10 } },
+      "music": { "text": "Giới thiệu preset Vietnamese Coffee.", "reply": ["Wow, cái này là… Vietnamese lo-fi? Mình thích!"], "effects": { "reputation": 2, "satisfaction": 12, "preset": "vietnamese_coffee" } },
+      "treat": { "text": "Chỉ cách uống cà phê sữa đá đúng kiểu.", "reply": ["Khuấy đều… đợi đá tan… ồ! Ngọt quá nhưng ngon!"], "effects": { "reputation": 3, "satisfaction": 14 } },
+      "topic": { "text": "Ngồi đâu cũng được nha.", "reply": ["Okay!"], "effects": {} }
+    }
+  },
+  {
+    "id": "walkin_05", "character": "walkin", "title": "Xin đổi bài",
+    "conditions": { "after": 90 },
+    "lines": ["Anh ơi, mở nhạc Top Trending đi, bài đang hot đó!", "Nhạc này nghe như nhạc ru ngủ."],
+    "choices": {
+      "ask": { "text": "Bạn thường nghe nhạc gì?", "reply": ["Nhạc gì có nhịp để quay video ấy anh.", "Mà công nhận… nghe một hồi cũng thấm."], "effects": { "satisfaction": 6 } },
+      "music": { "text": "Chiều khách: Friday Night.", "reply": ["Đó đó! Vậy mới quẩy chứ!"], "effects": { "satisfaction": 15, "preset": "friday_night", "heat": 6 } },
+      "treat": { "text": "Mời ly soda, giữ nguyên nhạc.", "reply": ["Thôi được… soda ngon thì nhạc gì cũng được."], "effects": { "satisfaction": 8, "money": -15000 } },
+      "topic": { "text": "Quán anh không mở nhạc trend.", "reply": ["Vậy hả… thôi em uống xong em đi."], "effects": { "satisfaction": -8 } }
+    }
+  },
+  {
+    "id": "walkin_06", "character": "walkin", "title": "Cô bán vé số",
+    "conditions": {},
+    "lines": ["Mua giùm cô tờ vé số đi con. Hôm nay còn mười tờ.", "Quán con mở nhạc nghe nhớ hồi xưa ghê."],
+    "choices": {
+      "ask": { "text": "Cô đi bán tới mấy giờ?", "reply": ["Bán hết thì về. Tối nay chắc mười hai giờ.", "Ngồi đây nghe nhạc đỡ mỏi chân."], "effects": { "satisfaction": 8 } },
+      "music": { "text": "Mở một bản guitar mộc cho cô.", "reply": ["*Cô ngồi xuống ghế nhựa, khẽ nhịp chân."], "effects": { "satisfaction": 12, "preset": "vietnamese_coffee" } },
+      "treat": { "text": "Mua hai tờ, mời cô ly trà đá.", "reply": ["Trúng là nhớ chia cô nha con."], "effects": { "satisfaction": 15, "money": -30000, "reputation": 2 } },
+      "topic": { "text": "Dạ con không mua đâu cô.", "reply": ["Ừ, không sao."], "effects": {} }
+    }
+  },
+  {
+    "id": "walkin_07", "character": "walkin", "title": "Sinh viên ôn thi",
+    "conditions": {},
+    "lines": ["Anh ơi quán có wifi không ạ? Mai em thi cuối kỳ.", "Ở ký túc xá ồn quá, em ra đây học."],
+    "choices": {
+      "ask": { "text": "Thi môn gì mà căng vậy em?", "reply": ["Kinh tế vĩ mô. Em nghe lo-fi mới học vô."], "effects": { "satisfaction": 8 } },
+      "music": { "text": "Midnight Lo-fi cho em tập trung.", "reply": ["Đúng nhạc học bài luôn anh ơi!"], "effects": { "satisfaction": 14, "preset": "midnight_lofi" } },
+      "treat": { "text": "Cà phê đen thêm shot, chúc em thi tốt.", "reply": ["Em hứa thi xong quay lại khoe điểm!"], "effects": { "satisfaction": 14, "reputation": 1 } },
+      "topic": { "text": "Wifi tên PUBLIC_MUSIC, pass là freq0000.", "reply": ["Dạ cảm ơn anh!"], "effects": { "satisfaction": 5 } }
+    }
+  },
+  {
+    "id": "walkin_08", "character": "walkin", "title": "Người lạ cô đơn",
+    "conditions": { "after": 240 },
+    "lines": ["*Một người đàn ông ngồi một mình, ly cà phê đã nguội.", "Quán anh mở tới mấy giờ? Tôi… chưa muốn về nhà."],
+    "choices": {
+      "ask": { "text": "Có chuyện gì sao anh?", "reply": ["Hôm nay là giỗ đầu mẹ tôi. Nhà đông người mà tôi thấy trống.", "Ngồi đây nghe nhạc, thấy đỡ hơn."], "effects": { "satisfaction": 15, "reputation": 2 } },
+      "music": { "text": "Mở Frequency Zero, thật nhẹ.", "reply": ["*Người đàn ông nhắm mắt.", "…Cảm ơn."], "effects": { "satisfaction": 18, "preset": "frequency_zero" } },
+      "treat": { "text": "Đổi ly cà phê mới, nóng.", "reply": ["Anh tốt quá."], "effects": { "satisfaction": 16, "money": -25000 } },
+      "topic": { "text": "Tới một giờ anh.", "reply": ["Vậy tôi ngồi tới một giờ."], "effects": { "satisfaction": 4 } }
+    }
+  }
+]

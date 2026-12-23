@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #101418;
+  --moss: #12261c;
+  --neon: #a8ff60;
+  --amber: #ffc857;
+  --speaker: #d93434;
+  --wood: #75452e;
+  --cream: #f5ebd8;
+  --night: #19243a;
+  --violet: #915bff;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #0b0f1a;
+  color: var(--cream);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-white/10 shadow-panel;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 40%),
+      radial-gradient(120% 80% at 0% 0%, rgba(168, 255, 96, 0.05), transparent 60%),
+      rgba(13, 17, 22, 0.92);
+    backdrop-filter: blur(10px);
+  }
+  .panel-title {
+    @apply font-display uppercase tracking-[0.18em] text-[11px] text-cream/60;
+  }
+  .lcd {
+    @apply font-mono tabular-nums;
+    color: var(--neon);
+    text-shadow: 0 0 8px rgba(168, 255, 96, 0.55);
+  }
+  .lcd-amber {
+    @apply font-mono tabular-nums;
+    color: var(--amber);
+    text-shadow: 0 0 8px rgba(255, 200, 87, 0.45);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition
+      border border-white/10 bg-white/5 hover:bg-white/10 active:scale-[0.97] disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-neon {
+    @apply btn border-neon/40 text-ink font-semibold;
+    background: linear-gradient(180deg, #c4ff8a, #a8ff60);
+    box-shadow: 0 0 18px rgba(168, 255, 96, 0.35);
+  }
+  .btn-neon:hover {
+    background: linear-gradient(180deg, #d4ffa4, #b6ff76);
+  }
+  .btn-red {
+    @apply btn border-speaker/50 text-cream;
+    background: linear-gradient(180deg, #e04a4a, #b02626);
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] border border-white/10 bg-white/5;
+  }
+  .hud-btn {
+    @apply flex flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-xl border border-white/10 bg-ink/80 px-1 py-1.5
+      text-[11px] normal-case tracking-normal text-cream/70 transition hover:text-cream hover:border-neon/40 active:scale-95 sm:px-2.5 sm:text-[10px] sm:uppercase sm:tracking-wider;
+  }
+  @media (min-width: 640px) {
+    .hud-btn {
+      min-width: 58px;
+    }
+  }
+  .hud-btn[data-active='true'] {
+    @apply border-neon/60 text-neon;
+    box-shadow: 0 0 14px rgba(168, 255, 96, 0.25);
+  }
+  .scroll-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: rgba(245, 235, 216, 0.15);
+    border-radius: 6px;
+  }
+}
+
+.pbm-bubble {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  background: rgba(16, 20, 24, 0.85);
+  border: 1px solid rgba(245, 235, 216, 0.25);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  animation: bob 1.6s ease-in-out infinite;
+}
+.pbm-bubble[data-kind='talk'] {
+  border-color: rgba(168, 255, 96, 0.8);
+  box-shadow: 0 0 14px rgba(168, 255, 96, 0.45);
+}
+.pbm-bubble[data-kind='angry'] {
+  border-color: rgba(217, 52, 52, 0.9);
+}
+.pbm-bubble[data-kind='clean'] {
+  border-color: rgba(255, 200, 87, 0.8);
+}
+.pbm-bubble > span {
+  position: relative;
+  z-index: 2;
+}
+.pbm-bubble-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  -webkit-mask: radial-gradient(circle, transparent 17px, #000 18px);
+  mask: radial-gradient(circle, transparent 17px, #000 18px);
+}
+.pbm-tip {
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #101418;
+  background: #a8ff60;
+  box-shadow: 0 0 14px rgba(168, 255, 96, 0.5);
+  font-weight: 600;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes flicker {
+  0%,
+  19%,
+  21%,
+  23%,
+  55%,
+  57%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  22%,
+  56% {
+    opacity: 0.55;
+  }
+}
+.neon-title {
+  font-family: 'Space Grotesk', sans-serif;
+  color: #e9ffd6;
+  text-shadow:
+    0 0 4px #a8ff60,
+    0 0 14px #a8ff60,
+    0 0 34px rgba(168, 255, 96, 0.65),
+    0 0 60px rgba(168, 255, 96, 0.35);
+  animation: flicker 6s infinite;
+}
+.neon-sub {
+  color: #e7dcff;
+  text-shadow:
+    0 0 4px #915bff,
+    0 0 16px rgba(145, 91, 255, 0.8);
+}
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  border-radius: inherit;
+}
+.vinyl-spin {
+  animation: spin 3.2s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.fade-in {
+  animation: fadeIn 0.35s ease-out both;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.credits-roll {
+  animation: roll 38s linear forwards;
+}
+@keyframes roll {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(-110%);
+  }
+}
+input[type='range'] {
+  accent-color: #a8ff60;
+}
+
+/* keyboard users get a clear focus ring; mouse/touch clicks don't */
+:focus-visible {
+  outline: 2px solid #a8ff60;
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+html {
+  touch-action: manipulation; /* no double-tap zoom on UI buttons (pinch zoom stays available for accessibility) */
+}
+@media (prefers-reduced-motion: reduce) {
+  .neon-title,
+  .vinyl-spin,
+  .fade-in {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

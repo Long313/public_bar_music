@@ -1,0 +1,154 @@
+{
+  "days": [
+    {
+      "day": 1,
+      "revenue": 1059000,
+      "expenses": 500000,
+      "customers": 24,
+      "satisfaction": 72,
+      "identity": 72,
+      "heat": 1,
+      "money": 5509000,
+      "reputation": 34,
+      "identityScore": 72,
+      "dialoguesTotal": 3,
+      "events": [
+        "speaker",
+        "fan",
+        "guitar",
+        "power",
+        "ice",
+        "phone"
+      ]
+    },
+    {
+      "day": 2,
+      "revenue": 1357000,
+      "expenses": 1206000,
+      "customers": 32,
+      "satisfaction": 61,
+      "identity": 80,
+      "heat": 0,
+      "money": 5660000,
+      "reputation": 40,
+      "identityScore": 80,
+      "dialoguesTotal": 7,
+      "events": [
+        "old_friend",
+        "guitar",
+        "ice",
+        "phone",
+        "rain",
+        "stuck_rain"
+      ]
+    },
+    {
+      "day": 3,
+      "revenue": 1292000,
+      "expenses": 896000,
+      "customers": 38,
+      "satisfaction": 67,
+      "identity": 86,
+      "heat": 10,
+      "money": 6056000,
+      "reputation": 42,
+      "identityScore": 86,
+      "dialoguesTotal": 9,
+      "events": [
+        "rain",
+        "speaker",
+        "phone",
+        "crowd",
+        "guitar",
+        "ice"
+      ]
+    },
+    {
+      "day": 4,
+      "revenue": 1462000,
+      "expenses": 880000,
+      "customers": 32,
+      "satisfaction": 67,
+      "identity": 90,
+      "heat": 24,
+      "money": 6588000,
+      "reputation": 43,
+      "identityScore": 90,
+      "dialoguesTotal": 9,
+      "events": [
+        "fan",
+        "rain",
+        "ice",
+        "phone",
+        "guitar"
+      ]
+    },
+    {
+      "day": 5,
+      "revenue": 1389000,
+      "expenses": 1646000,
+      "customers": 33,
+      "satisfaction": 54,
+      "identity": 90,
+      "heat": 70,
+      "money": 6331000,
+      "reputation": 41,
+      "identityScore": 90,
+      "dialoguesTotal": 9,
+      "events": [
+        "dj_late",
+        "complaint",
+        "power",
+        "phone",
+        "rain",
+        "guitar",
+        "ice"
+      ]
+    },
+    {
+      "day": 6,
+      "revenue": 1335000,
+      "expenses": 710000,
+      "customers": 26,
+      "satisfaction": 27,
+      "identity": 92,
+      "heat": 71,
+      "money": 6956000,
+      "reputation": 32,
+      "identityScore": 92,
+      "dialoguesTotal": 11,
+      "events": [
+        "rain",
+        "guitar",
+        "speaker",
+        "celebrity",
+        "phone",
+        "crowd",
+        "ice"
+      ]
+    },
+    {
+      "day": 7,
+      "revenue": 1076000,
+      "expenses": 1086000,
+      "customers": 28,
+      "satisfaction": 63,
+      "identity": 94,
+      "heat": 1,
+      "money": 6896000,
+      "reputation": 31,
+      "identityScore": 94,
+      "dialoguesTotal": 14,
+      "events": [
+        "fan",
+        "rain",
+        "friends",
+        "guitar",
+        "ice",
+        "phone"
+      ]
+    }
+  ],
+  "ending": "hoa_tan",
+  "errors": []
+}

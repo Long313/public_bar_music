@@ -1,0 +1,77 @@
+[
+  {
+    "id": "tu_01", "character": "bac_tu", "title": "Ông hàng xóm khó tính", "arc": "tu", "arcStep": 1,
+    "conditions": { "minDay": 1 },
+    "expression": "angry",
+    "lines": [
+      "Cậu là con thằng Thành hả? Cái quán radio hồi xưa đó.",
+      "Tôi nói trước: ở đây có người già, có con nít. Mười một giờ là phải nhỏ lại cho tôi."
+    ],
+    "choices": {
+      "ask": { "text": "Bác biết ba con hả bác?", "reply": ["Biết chứ. Tôi sửa radio, ba cậu bán radio. Hai tiệm sát vách bốn chục năm.", "Ba cậu mở nhạc cũng to. Nhưng ổng biết lúc nào phải nhỏ."], "effects": { "affinity": 6, "memory": "Bác Tư sửa radio, tiệm sát vách tiệm radio của ba Long." } },
+      "music": { "text": "Dạ, con giảm volume liền.", "reply": ["*Bạn kéo master xuống một nấc.", "Ừ. Biết điều đó."], "effects": { "affinity": 6, "heat": -8 } },
+      "treat": { "text": "Mời bác ly trà chanh, ít đá.", "reply": ["Ít đá thôi nha, răng tôi yếu.", "…Được. Pha cũng được đó."], "effects": { "affinity": 6, "treat": true } },
+      "topic": { "text": "Dạ quán con có giấy phép đàng hoàng.", "reply": ["Giấy phép không ru được cháu tôi ngủ.", "*Bác Tư hừ một tiếng."], "effects": { "affinity": -6, "heat": 3 } }
+    }
+  },
+  {
+    "id": "tu_02", "character": "bac_tu", "title": "Bà nhà và cải lương", "arc": "tu", "arcStep": 2,
+    "conditions": { "minDay": 6, "seen": ["tu_01"], "minAffinity": 4 },
+    "expression": "sad",
+    "lines": [
+      "Bà nhà tôi hồi xưa thích nhảy lắm. Tối nào ba cậu mở nhạc, bả cũng kéo tôi ra vỉa hè.",
+      "Cải lương, bolero, có khi cả nhạc Tây. Bả mất năm năm rồi."
+    ],
+    "choices": {
+      "ask": { "text": "Bác với bác gái hay nhảy bài gì?", "reply": ["Bài “Tình anh bán chiếu”… mà nhảy cải lương thì nhảy kiểu gì, chỉ đung đưa thôi.", "Từ hồi bả đi, tôi ghét tiếng nhạc. Nghe là nhớ."], "effects": { "affinity": 8, "flags": ["tu_wife"], "memory": "Vợ Bác Tư từng kéo bác ra vỉa hè nhảy mỗi tối." } },
+      "music": { "text": "Bật guitar acoustic nhẹ nhàng, nhịp chậm.", "reply": ["*Bác Tư nhắm mắt, ngón tay gõ lên đầu gối.", "…Cái này nghe được."], "effects": { "affinity": 8, "flags": ["tu_wife"], "preset": "vietnamese_coffee" } },
+      "treat": { "text": "Mời bác thêm ly trà.", "reply": ["Cậu tốt bụng hơn ba cậu đó. Ổng toàn bắt tôi trả tiền."], "effects": { "affinity": 6, "treat": true, "flags": ["tu_wife"] } },
+      "topic": { "text": "Bác có muốn con mở nhỏ thêm không?", "reply": ["Không cần. Nay vậy là được rồi."], "effects": { "affinity": 2, "heat": -3 } }
+    }
+  },
+  {
+    "id": "tu_03", "character": "bac_tu", "title": "Chiếc đĩa của bà", "arc": "tu", "arcStep": 3,
+    "conditions": { "minDay": 7, "flags": ["tu_wife"], "minAffinity": 10 },
+    "expression": "neutral",
+    "lines": [
+      "*Bác Tư đặt lên bàn một bao đĩa than đã ố vàng.",
+      "Của bả. Nhà tôi không còn máy hát. Cậu… có cái máy nào chạy được không?"
+    ],
+    "choices": {
+      "ask": { "text": "Bác muốn nghe lúc nào ạ?", "reply": ["Lúc vắng khách. Tôi không muốn ai thấy ông già khóc.", "L:Dạ, để con canh giờ."], "effects": { "affinity": 8, "flags": ["tu_record"], "memory": "Bác Tư mang chiếc đĩa than của vợ tới quán." } },
+      "music": { "text": "Đặt đĩa lên turntable ngay, kéo vinyl crackle lên.", "reply": ["*Tiếng kim chạm đĩa, rè rè, rồi tiếng đàn kìm.", "*Bác Tư ngồi im, tay vịn ly trà."], "effects": { "affinity": 10, "flags": ["tu_record"], "preset": "vietnamese_coffee", "heat": -5 } },
+      "treat": { "text": "Hứa sẽ mua một đầu đĩa vinyl cổ cho quán.", "reply": ["Cậu nói thì nhớ đó."], "effects": { "affinity": 7, "flags": ["tu_record", "promise_vinyl"] } },
+      "topic": { "text": "Đĩa cũ vậy chắc trầy rồi bác.", "reply": ["Trầy thì trầy. Người còn trầy hơn."], "effects": { "affinity": -3, "flags": ["tu_record"] } }
+    }
+  },
+  {
+    "id": "tu_04", "character": "bac_tu", "title": "Cái máy phát trên cột điện", "arc": "tu", "arcStep": 4,
+    "conditions": { "minDay": 13, "flags": ["tu_record"], "minAffinity": 18 },
+    "expression": "neutral",
+    "lines": [
+      "Con nhỏ đội mũ hay ngồi ghế đỏ đó… nó là con thằng Hải phải không?",
+      "Thằng Hải làm đài lậu. Cái máy phát đó… là tôi ráp cho nó."
+    ],
+    "choices": {
+      "ask": { "text": "Bác ráp máy phát cho đài Tần Số 0?", "reply": ["Ừ. Đèn tím xanh, công suất bé xíu, phủ được đúng ba con hẻm.", "Đêm cuối nó phát, tôi ngồi sửa radio nghe tới sáng."], "effects": { "affinity": 9, "flags": ["tu_linh_link"], "memory": "Bác Tư là người ráp máy phát cho đài Tần Số 0." } },
+      "music": { "text": "Bật radio noise thật nhỏ ở nền.", "reply": ["*Bác Tư bật cười.", "Y chang. Cái tiếng rè đó là do tôi hàn dở."], "effects": { "affinity": 9, "flags": ["tu_linh_link"] } },
+      "treat": { "text": "Mời bác qua bàn Linh ngồi chung.", "reply": ["Để từ từ. Tôi chưa biết nói gì với nó."], "effects": { "affinity": 6, "flags": ["tu_linh_link"] } },
+      "topic": { "text": "Chắc bác nhớ nhầm người rồi.", "reply": ["Tôi già chứ chưa lẫn."], "effects": { "affinity": -5 } }
+    }
+  },
+  {
+    "id": "tu_05", "character": "bac_tu", "title": "Radio ra vỉa hè", "arc": "tu", "arcStep": 5,
+    "conditions": { "minDay": 14, "flags": ["tu_linh_link"], "minAffinity": 25 },
+    "expression": "happy",
+    "lines": [
+      "*Bác Tư khệ nệ ôm ra một chiếc radio gỗ, đặt cạnh loa đỏ.",
+      "Tôi sửa lại rồi. Từ nay mười hai giờ rưỡi, cậu cho nó hát một bài. Bài gì cũng được."
+    ],
+    "choices": {
+      "ask": { "text": "Bác không sợ ồn nữa sao?", "reply": ["Ồn là khi không ai nghe nhau. Ở đây người ta nghe nhau.", "Hàng xóm phàn nàn thì để tôi nói chuyện."], "effects": { "affinity": 10, "flags": ["tu_resolved"], "reputation": 5, "heat": -10 } },
+      "music": { "text": "Cắm radio vào mixer, channel FM Radio.", "reply": ["*Tiếng radio cũ hòa vào ambient synth. Cả bàn Minh – An quay lại vỗ tay."], "effects": { "affinity": 10, "flags": ["tu_resolved"], "vibe": 10 } },
+      "treat": { "text": "Ly trà chanh ít đá, suốt đời không tính tiền.", "reply": ["Suốt đời của tôi không còn dài đâu, cậu khỏi lo lỗ."], "effects": { "affinity": 10, "treat": true, "flags": ["tu_resolved"] } },
+      "topic": { "text": "Radio này để trong quán cho an toàn bác.", "reply": ["Không. Nó phải ở vỉa hè. Như hồi xưa."], "effects": { "affinity": 2, "flags": ["tu_resolved"] } }
+    }
+  }
+]

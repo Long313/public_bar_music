@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+*.blend1
+*.log
+.vercel
+dist-qa
+dist-p2p
+test-results
+playwright-report

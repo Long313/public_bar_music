@@ -1,0 +1,23 @@
+{
+  "perf": {
+    "high": {
+      "fps": 60,
+      "minFps": 60,
+      "drawCalls": 604,
+      "triangles": 337188
+    },
+    "medium": {
+      "fps": 60,
+      "minFps": 60,
+      "drawCalls": 506,
+      "triangles": 226055
+    },
+    "low": {
+      "fps": 60,
+      "minFps": 60,
+      "drawCalls": 300,
+      "triangles": 121168
+    }
+  },
+  "errors": []
+}

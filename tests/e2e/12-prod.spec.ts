@@ -1,0 +1,56 @@
+import { test, expect } from '@playwright/test';
+import { trackErrors } from './helpers';
+
+test('production build ships without debug tools and is playable', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto('/');
+  await expect(page.getByText('Đang lên đèn…')).toHaveCount(0, { timeout: 30_000 });
+  expect(await page.evaluate(() => typeof (window as any).__pbm)).toBe('undefined');
+  await expect(page.getByText('DEBUG (F9)')).toHaveCount(0);
+  await page.keyboard.press('F9');
+  await expect(page.getByTestId('debug-panel')).toHaveCount(0);
+  await page.getByRole('button', { name: /New Game · Chơi mới/ }).click();
+  await page.getByRole('button', { name: 'Chơi thử · 7 ngày' }).click();
+  await page.getByRole('button', { name: 'Chơi mới', exact: true }).first().click();
+  await expect(page.getByText(/Ngày 1\/7/)).toBeVisible();
+  for (const label of ['Mở cửa kính', 'Bật đèn neon', 'Bật quạt', 'Bật loa']) await page.getByRole('button', { name: label }).click();
+  await page.getByRole('button', { name: 'Chọn đĩa nhạc' }).click();
+  await page.getByRole('button', { name: /Vietnamese Coffee/ }).click();
+  await expect(page.getByText(/Đặt đĩa: Vietnamese Coffee/)).toBeVisible();
+  await page.getByRole('button', { name: /Mixer/ }).click();
+  await expect(page.getByText('Mixer · 8 kênh')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'x4' }).click();
+  await page.waitForTimeout(4000);
+  await expect(page.getByText(/19:(3[5-9]|[45]\d)|20:\d\d/).first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('production build: online lounge through the real server (no debug tools)', async ({ browser }) => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  const errors = trackErrors(page);
+  await page.goto('http://localhost:8789/');
+  await expect(page.getByText('Đang lên đèn…')).toHaveCount(0, { timeout: 30_000 });
+  expect(await page.evaluate(() => typeof (window as any).__pbm)).toBe('undefined');
+  await page.getByRole('button', { name: '🌐 Online · Lounge' }).click();
+  await page.getByTestId('lounge-name').fill('Prod');
+  await page.getByRole('button', { name: /Tạo phòng mới/ }).click();
+  await expect(page.getByTestId('lounge-count')).toContainText('1/16');
+  const code = (await page.getByTestId('lounge-room-code').innerText()).match(/[A-Z]{4}/)![0];
+  const guest = await (await browser.newContext()).newPage();
+  await guest.goto(`http://localhost:8789/?room=${code}`);
+  await expect(guest.getByText('Đang lên đèn…')).toHaveCount(0, { timeout: 30_000 });
+  await guest.getByTestId('lounge-name').fill('Khách');
+  await guest.getByRole('button', { name: 'Vào phòng' }).click();
+  await expect(page.getByTestId('lounge-count')).toContainText('2/16');
+  await guest.getByRole('button', { name: '🎵 Order nhạc' }).click();
+  await guest.getByRole('button', { name: 'Yêu cầu Friday Night' }).click();
+  await page.getByRole('button', { name: '🎵 Order nhạc' }).click();
+  await page.getByRole('button', { name: 'Phát ngay' }).click();
+  await expect(guest.getByTestId('now-playing')).toContainText('Friday Night');
+  await expect(page.getByTestId('lounge-log')).toContainText('Khách yêu cầu: Friday Night.');
+  expect(errors).toEqual([]);
+  await guest.context().close();
+  await ctx.close();
+});

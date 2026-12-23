@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-qa
+dist-p2p
+blender
+docs
+test-results
+playwright-report
+*.blend
+*.blend1
+.env*

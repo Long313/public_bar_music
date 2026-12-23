@@ -1,0 +1,29 @@
+{
+  "high": {
+    "fpsAvg": 60,
+    "fpsMin": 60,
+    "drawCalls": 609,
+    "triangles": 821994,
+    "geometries": 295,
+    "textures": 83,
+    "guests": 11
+  },
+  "medium": {
+    "fpsAvg": 60,
+    "fpsMin": 60,
+    "drawCalls": 518,
+    "triangles": 558747,
+    "geometries": 309,
+    "textures": 79,
+    "guests": 11
+  },
+  "low": {
+    "fpsAvg": 60,
+    "fpsMin": 60,
+    "drawCalls": 314,
+    "triangles": 292928,
+    "geometries": 310,
+    "textures": 63,
+    "guests": 11
+  }
+}

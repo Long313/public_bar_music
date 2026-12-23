@@ -1,0 +1,112 @@
+[
+  {
+    "label": "boot (menu)",
+    "heapMB": 17.7,
+    "geometries": 260,
+    "textures": 79,
+    "programs": 74,
+    "sceneObjects": 1080,
+    "dom": 113,
+    "listeners": 1118
+  },
+  {
+    "label": "after night 1 → menu",
+    "heapMB": 21.8,
+    "geometries": 299,
+    "textures": 81,
+    "programs": 75,
+    "sceneObjects": 1080,
+    "dom": 117,
+    "listeners": 2037
+  },
+  {
+    "label": "after night 2 → menu",
+    "heapMB": 22.5,
+    "geometries": 306,
+    "textures": 82,
+    "programs": 75,
+    "sceneObjects": 1080,
+    "dom": 119,
+    "listeners": 2037
+  },
+  {
+    "label": "after night 3 → menu",
+    "heapMB": 22.7,
+    "geometries": 306,
+    "textures": 82,
+    "programs": 75,
+    "sceneObjects": 1080,
+    "dom": 117,
+    "listeners": 2037
+  },
+  {
+    "label": "after night 4 → menu",
+    "heapMB": 23.1,
+    "geometries": 306,
+    "textures": 82,
+    "programs": 75,
+    "sceneObjects": 1080,
+    "dom": 117,
+    "listeners": 2823
+  },
+  {
+    "label": "after night 5 → menu",
+    "heapMB": 23.3,
+    "geometries": 306,
+    "textures": 82,
+    "programs": 75,
+    "sceneObjects": 1080,
+    "dom": 118,
+    "listeners": 3085
+  },
+  {
+    "label": "after night 6 → menu",
+    "heapMB": 23.4,
+    "geometries": 306,
+    "textures": 82,
+    "programs": 75,
+    "sceneObjects": 1080,
+    "dom": 120,
+    "listeners": 3478
+  },
+  {
+    "label": "after night 7 → menu",
+    "heapMB": 23.5,
+    "geometries": 306,
+    "textures": 82,
+    "programs": 75,
+    "sceneObjects": 1080,
+    "dom": 118,
+    "listeners": 2561
+  },
+  {
+    "label": "after night 8 → menu",
+    "heapMB": 23.6,
+    "geometries": 306,
+    "textures": 82,
+    "programs": 75,
+    "sceneObjects": 1080,
+    "dom": 121,
+    "listeners": 2037
+  },
+  {
+    "label": "after night 9 → menu",
+    "heapMB": 23.8,
+    "geometries": 306,
+    "textures": 82,
+    "programs": 75,
+    "sceneObjects": 1080,
+    "dom": 118,
+    "listeners": 2823
+  },
+  {
+    "label": "after night 10 → menu",
+    "heapMB": 23.9,
+    "geometries": 306,
+    "textures": 82,
+    "programs": 75,
+    "sceneObjects": 1080,
+    "dom": 120,
+    "listeners": 2037
+  }
+]

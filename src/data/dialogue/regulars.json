@@ -1,0 +1,227 @@
+[
+  {
+    "id": "minh_01", "character": "minh", "title": "Thu âm tiếng phố", "arc": "minh", "arcStep": 1,
+    "conditions": { "minDay": 1 },
+    "expression": "happy",
+    "lines": [
+      "Anh ơi, cho em xin thu âm tiếng quạt với tiếng ly đá được không?",
+      "Em đang làm beat lo-fi. Tiếng phố này nghe “thật” hơn mấy sample tải trên mạng nhiều."
+    ],
+    "choices": {
+      "ask": { "text": "Em định làm beat về cái gì?", "reply": ["Về những tối không muốn về nhà.", "Nghe hơi buồn ha. Nhưng beat vui lắm, thiệt."], "effects": { "affinity": 6, "flags": ["minh_sampling"], "memory": "Minh thu âm tiếng phố để làm beat lo-fi." } },
+      "music": { "text": "Mở Midnight Lo-fi cho em thu nền.", "reply": ["Trời ơi đúng tone em cần luôn!", "*Minh giơ điện thoại lên gần loa."], "effects": { "affinity": 7, "flags": ["minh_sampling"], "preset": "midnight_lofi" } },
+      "treat": { "text": "Thu thoải mái. Ly sữa đá này anh mời.", "reply": ["Anh chủ quán chất nhất Sài Gòn!"], "effects": { "affinity": 6, "treat": true, "flags": ["minh_sampling"] } },
+      "topic": { "text": "Nhớ đừng thu mặt khách nha.", "reply": ["Dạ dạ, em chỉ thu tiếng thôi."], "effects": { "affinity": 1, "flags": ["minh_sampling"] } }
+    }
+  },
+  {
+    "id": "minh_02", "character": "minh", "title": "Bỏ IT đi làm nhạc?", "arc": "minh", "arcStep": 2,
+    "conditions": { "minDay": 3, "seen": ["minh_01"] },
+    "expression": "sad",
+    "lines": [
+      "An nói em điên. Em tính bảo lưu một năm để làm nhạc.",
+      "Ba mẹ em chưa biết. Anh thấy em có điên không?"
+    ],
+    "choices": {
+      "ask": { "text": "Em có kế hoạch gì cho năm đó?", "reply": ["Mỗi tuần một beat. Đủ năm mươi hai beat thì làm album.", "Còn tiền thì… em đi dạy kèm.", "L:Nghe không điên lắm đâu."], "effects": { "affinity": 7, "flags": ["minh_plan"] } },
+      "music": { "text": "Mở bài beat em gửi hôm trước qua loa quán.", "reply": ["*Mấy bàn bên cạnh gật gù theo.", "Họ… đang nghe beat của em kìa An!"], "effects": { "affinity": 9, "flags": ["minh_plan"], "vibe": 5 } },
+      "treat": { "text": "Mời cả hai đứa một ly, nói chuyện tử tế với nhau.", "reply": ["An: “Tui không nói ông điên. Tui nói ông liều.”", "Minh: “Liều thì cũng phải có người liều chứ.”"], "effects": { "affinity": 6, "treat": true, "flags": ["minh_plan"] } },
+      "topic": { "text": "Học xong rồi tính em.", "reply": ["…Ai cũng nói vậy hết."], "effects": { "affinity": -4 } }
+    }
+  },
+  {
+    "id": "minh_03", "character": "minh", "title": "Beat tên PUBLIC", "arc": "minh", "arcStep": 3,
+    "conditions": { "minDay": 6, "flags": ["minh_plan"], "minAffinity": 10 },
+    "expression": "happy",
+    "lines": [
+      "Anh nghe thử đi! Beat này em làm toàn bằng tiếng ở quán.",
+      "Kick là tiếng ly đặt xuống bàn inox. Hi-hat là tiếng đá lắc. Pad là tiếng quạt."
+    ],
+    "choices": {
+      "ask": { "text": "Em đặt tên bài là gì?", "reply": ["“Public”. Vì nó là của mọi người ngồi ở đây.", "Em up lên mạng rồi. Có ba trăm lượt nghe!"], "effects": { "affinity": 8, "flags": ["minh_beat"], "reputation": 3, "memory": "Minh làm beat 'Public' từ tiếng của quán." } },
+      "music": { "text": "Phát beat qua loa đỏ, master vừa phải.", "reply": ["*Cả quán nghe lại chính tiếng của mình.", "An lén quay video kìa anh!"], "effects": { "affinity": 9, "flags": ["minh_beat"], "vibe": 8 } },
+      "treat": { "text": "Mời nước ăn mừng ba trăm lượt nghe.", "reply": ["Ba trăm lẻ một, tính luôn anh!"], "effects": { "affinity": 7, "treat": true, "flags": ["minh_beat"] } },
+      "topic": { "text": "Nghe hơi giống nhạc trên mạng.", "reply": ["Hơi buồn nha anh…"], "effects": { "affinity": -5, "flags": ["minh_beat"] } }
+    }
+  },
+  {
+    "id": "minh_04", "character": "minh", "title": "Live set đầu tiên", "arc": "minh", "arcStep": 4,
+    "conditions": { "minDay": 11, "flags": ["minh_beat"], "minAffinity": 18 },
+    "expression": "happy",
+    "lines": [
+      "Anh cho em chơi live một set ngắn được không? Mười lăm phút thôi.",
+      "Em đem laptop với controller tới. Em hồi hộp muốn xỉu."
+    ],
+    "choices": {
+      "ask": { "text": "Em muốn chơi giờ nào?", "reply": ["Mười giờ, lúc đông vừa vừa.", "Không đông quá, em run tay."], "effects": { "affinity": 7, "flags": ["minh_live"], "vibe": 6 } },
+      "music": { "text": "Nhường deck ngay bây giờ.", "reply": ["*Minh đứng sau bàn DJ, tay run run kéo fader.", "*Một tràng vỗ tay từ bàn An."], "effects": { "affinity": 9, "flags": ["minh_live"], "vibe": 10, "reputation": 2 } },
+      "treat": { "text": "Uống ly này cho bớt run.", "reply": ["Sữa đá trị run hiệu quả 100%."], "effects": { "affinity": 6, "treat": true, "flags": ["minh_live"] } },
+      "topic": { "text": "Đợi em giỏi hơn chút nữa nha.", "reply": ["…Dạ."], "effects": { "affinity": -6 } }
+    }
+  },
+  {
+    "id": "an_01", "character": "an", "title": "Đắng mới là cà phê", "arc": "minh", "arcStep": 1,
+    "conditions": { "minDay": 1 },
+    "expression": "neutral",
+    "lines": [
+      "Đen đá. Không đường. Không phải “ít đường”, là không đường.",
+      "Người ta bỏ đường vô là vì sợ cà phê nói thật."
+    ],
+    "choices": {
+      "ask": { "text": "Cà phê nói thật cái gì?", "reply": ["Rằng nó đắng. Rằng nó được rang cháy. Rằng mình mệt.", "Minh nói tui sống khắc nghiệt. Tui nói tui sống rõ ràng."], "effects": { "affinity": 6, "memory": "An uống đen đá không đường — 'đường làm cà phê không nói thật'." } },
+      "music": { "text": "Chuyển sang guitar acoustic mộc.", "reply": ["Ừ. Không trống, không màu mè. Được."], "effects": { "affinity": 6, "preset": "vietnamese_coffee" } },
+      "treat": { "text": "Ly này không đường, quán mời.", "reply": ["Không đường thật không đó? Để tui thử.", "…Đạt."], "effects": { "affinity": 6, "treat": true } },
+      "topic": { "text": "Thêm chút sữa cho dễ uống không em?", "reply": ["Anh nghe tui nói gì không vậy?"], "effects": { "affinity": -4 } }
+    }
+  },
+  {
+    "id": "an_02", "character": "an", "title": "Mặt tiền biết thở", "arc": "minh", "arcStep": 2,
+    "conditions": { "minDay": 5, "seen": ["an_01"], "minAffinity": 6 },
+    "expression": "neutral",
+    "lines": [
+      "Đồ án của tui tên là “Những mặt tiền biết thở”.",
+      "Cửa kính trượt mở ra vỉa hè, ghế nhựa tràn ra đường, ánh đèn rớt xuống mặt nhựa. Quán anh là ví dụ số một."
+    ],
+    "choices": {
+      "ask": { "text": "Mặt tiền “thở” là sao em?", "reply": ["Là nó không đóng lại với phố. Phố đi vô được, quán đi ra được.", "Mấy cái mall kính đen thì nín thở hết rồi."], "effects": { "affinity": 7, "flags": ["an_project"], "memory": "Quán của Long là ví dụ số một trong đồ án của An." } },
+      "music": { "text": "Mở toang cửa kính, cho nhạc tràn ra phố.", "reply": ["*Cánh cửa kính trượt hết cỡ.", "Thấy chưa. Thở."], "effects": { "affinity": 7, "flags": ["an_project"], "heat": 3 } },
+      "treat": { "text": "Cho em vẽ ký họa quán thoải mái, nước quán mời.", "reply": ["Tui sẽ vẽ anh xấu hơn ngoài đời một chút cho công bằng."], "effects": { "affinity": 6, "treat": true, "flags": ["an_project"] } },
+      "topic": { "text": "Quán anh cũ lắm, đừng vẽ.", "reply": ["Cũ mới đáng vẽ."], "effects": { "affinity": 0, "flags": ["an_project"] } }
+    }
+  },
+  {
+    "id": "an_03", "character": "an", "title": "Bản vẽ treo tường", "arc": "minh", "arcStep": 3,
+    "conditions": { "minDay": 12, "flags": ["an_project"], "minAffinity": 15 },
+    "expression": "happy",
+    "lines": [
+      "Đồ án được điểm cao nhất khoa. Thầy hỏi quán này ở đâu để dẫn sinh viên tới.",
+      "Tui tặng anh bản vẽ mặt tiền. Treo cạnh cái đồng hồ đi."
+    ],
+    "choices": {
+      "ask": { "text": "Có cả Minh trong bản vẽ hả?", "reply": ["Có. Ổng ngồi ghế xanh, cầm điện thoại thu âm như mọi khi.", "Đừng nói với ổng là tui vẽ ổng đẹp trai."], "effects": { "affinity": 8, "reputation": 4, "flags": ["an_drawing"] } },
+      "music": { "text": "Bật đúng bài Minh làm từ tiếng quán.", "reply": ["Anh cố tình đúng không.", "*An quay mặt đi, nhưng đang cười."], "effects": { "affinity": 8, "flags": ["an_drawing"] } },
+      "treat": { "text": "Ly đen đá không đường cho kiến trúc sư.", "reply": ["Chưa ra trường nha. Nhưng tui nhận."], "effects": { "affinity": 7, "treat": true, "flags": ["an_drawing"] } },
+      "topic": { "text": "Treo vô chắc bị ẩm.", "reply": ["Thì anh lo chống ẩm. Quán biết thở mà."], "effects": { "affinity": 1, "flags": ["an_drawing"] } }
+    }
+  },
+  {
+    "id": "huy_01", "character": "huy", "title": "45 phút", "arc": "huy", "arcStep": 1,
+    "conditions": { "minDay": 1 },
+    "expression": "sad",
+    "lines": [
+      "*Huy nới cà vạt, đặt balo xuống ghế bên cạnh.",
+      "Cho anh một ly cold brew. Anh ngồi đúng 45 phút rồi về, mai 7 giờ lại đi làm."
+    ],
+    "choices": {
+      "ask": { "text": "Sao lại đúng 45 phút?", "reply": ["Là thời gian một tập podcast. Anh không nghe podcast, anh nghe… quán.", "Về nhà là im lặng quá. Ở công ty thì ồn quá. Ở đây vừa."], "effects": { "affinity": 6, "memory": "Huy ngồi đúng 45 phút mỗi tối — 'ở đây vừa'." } },
+      "music": { "text": "Mở Rainy Sidewalk, nhẹ thôi.", "reply": ["Ừ… vậy đó. Như có ai tắt cái đầu mình giùm."], "effects": { "affinity": 7, "preset": "rainy_sidewalk", "heat": -3 } },
+      "treat": { "text": "Cold brew hôm nay quán mời, tăng ca vất vả rồi.", "reply": ["Lần đầu tiên trong tuần có người nói câu đó với anh."], "effects": { "affinity": 7, "treat": true } },
+      "topic": { "text": "Làm văn phòng chắc lương ổn ha anh.", "reply": ["Ổn. Ổn tới mức không dám nghỉ."], "effects": { "affinity": -1 } }
+    }
+  },
+  {
+    "id": "huy_02", "character": "huy", "title": "Bảng tính lúc nửa đêm", "arc": "huy", "arcStep": 2,
+    "conditions": { "minDay": 3, "seen": ["huy_01"] },
+    "expression": "sad",
+    "lines": [
+      "Sếp nhắn lúc 11 giờ đêm qua. Anh trả lời lúc 11 giờ 01.",
+      "Anh không biết mình sợ mất việc hay sợ không có gì để làm."
+    ],
+    "choices": {
+      "ask": { "text": "Ngoài công việc anh thích làm gì?", "reply": ["Hồi đại học anh chơi bass trong câu lạc bộ. Dở lắm, nhưng vui.", "Giờ cây đàn treo trên tường phủ bụi."], "effects": { "affinity": 7, "flags": ["huy_bass"], "memory": "Huy từng chơi bass hồi đại học." } },
+      "music": { "text": "Tăng channel bass lên một chút.", "reply": ["*Huy vô thức gõ ngón tay theo dòng bass.", "Mi – sol – la… đúng rồi, bài này dễ."], "effects": { "affinity": 7, "flags": ["huy_bass"] } },
+      "treat": { "text": "Lấy giùm anh điện thoại, để úp xuống bàn.", "reply": ["*Huy nhìn chiếc điện thoại úp sấp một lúc lâu.", "…Ừ. 45 phút thôi mà."], "effects": { "affinity": 8, "satisfaction": 10 } },
+      "topic": { "text": "Ai cũng vậy hết anh.", "reply": ["Chắc vậy."], "effects": { "affinity": -2 } }
+    }
+  },
+  {
+    "id": "huy_03", "character": "huy", "title": "Đơn xin nghỉ phép", "arc": "huy", "arcStep": 3,
+    "conditions": { "minDay": 5, "flags": ["huy_bass"], "minAffinity": 10 },
+    "expression": "happy",
+    "lines": [
+      "Anh nộp đơn nghỉ phép một tuần. Lần đầu tiên trong ba năm.",
+      "Anh tính… lau lại cây bass."
+    ],
+    "choices": {
+      "ask": { "text": "Anh tính chơi ở đâu?", "reply": ["Chưa biết. Có khi ngồi đây chơi theo nhạc của em, không cắm điện."], "effects": { "affinity": 8, "flags": ["huy_leave"] } },
+      "music": { "text": "Mở một bản có bass walking cho anh nhập vai.", "reply": ["*Huy hát nhẩm dòng bass, lần đầu không nhìn đồng hồ."], "effects": { "affinity": 8, "flags": ["huy_leave"], "preset": "friday_night" } },
+      "treat": { "text": "Ly ăn mừng ngày phép đầu tiên.", "reply": ["Hôm nay anh ngồi hơn 45 phút được không?", "L:Ngồi tới đóng cửa luôn anh."], "effects": { "affinity": 8, "treat": true, "flags": ["huy_leave"] } },
+      "topic": { "text": "Nghỉ vậy về sếp la không anh?", "reply": ["…Chắc la. Thôi kệ."], "effects": { "affinity": 0, "flags": ["huy_leave"] } }
+    }
+  },
+  {
+    "id": "huy_04", "character": "huy", "title": "Dây đàn mới", "arc": "huy", "arcStep": 4,
+    "conditions": { "minDay": 9, "flags": ["huy_leave"], "minAffinity": 16 },
+    "expression": "happy",
+    "lines": [
+      "*Huy mang theo cây bass điện, không cắm loa.",
+      "Thay dây rồi. Tay còn cứng. Em cho anh ngồi tập ké góc này nha."
+    ],
+    "choices": {
+      "ask": { "text": "Anh có muốn jam với Nam không?", "reply": ["Ông tóc vàng đó hả? Ổng nhìn anh như nhìn loa ngược pha.", "…Thử thì thử."], "effects": { "affinity": 7, "flags": ["huy_jam"], "vibe": 5 } },
+      "music": { "text": "Giảm drums, chừa chỗ cho tiếng bass mộc.", "reply": ["*Tiếng bass không cắm điện lẫn vào tiếng phố, nhỏ mà ấm."], "effects": { "affinity": 8, "flags": ["huy_jam"] } },
+      "treat": { "text": "Cold brew miễn phí cho nhạc công.", "reply": ["Nhạc công nghiệp dư."], "effects": { "affinity": 6, "treat": true } },
+      "topic": { "text": "Anh tập nhỏ thôi nha, hàng xóm.", "reply": ["Không cắm điện mà em."], "effects": { "affinity": 0 } }
+    }
+  },
+  {
+    "id": "thao_01", "character": "thao", "title": "Vỉa hè còn lại", "arc": "thao", "arcStep": 1,
+    "conditions": { "minDay": 1 },
+    "expression": "neutral",
+    "lines": [
+      "Anh đừng nhìn vô máy ảnh nha. Cứ làm như bình thường.",
+      "Em đang chụp bộ ảnh “Vỉa hè còn lại”. Mấy quán em chụp năm ngoái, giờ dẹp gần hết."
+    ],
+    "choices": {
+      "ask": { "text": "Sao em lại chụp những thứ sắp mất?", "reply": ["Vì không ai chụp những thứ sắp mất cả. Người ta chỉ chụp những thứ đang hot.", "Ánh neon xanh của quán anh đẹp nhất lúc mười một giờ, khi phố bớt xe."], "effects": { "affinity": 6, "flags": ["thao_series"], "memory": "Thảo chụp bộ ảnh 'Vỉa hè còn lại'." } },
+      "music": { "text": "Mở ambient, để em chụp trong không khí lặng.", "reply": ["Cảm ơn anh. Nhạc này làm người ta đứng yên lâu hơn. Dễ chụp hơn."], "effects": { "affinity": 6, "flags": ["thao_series"], "preset": "rainy_sidewalk" } },
+      "treat": { "text": "Mời ly soda chanh, chụp thoải mái.", "reply": ["Ly soda này lên hình đẹp nữa. Em chụp nó trước."], "effects": { "affinity": 6, "treat": true, "flags": ["thao_series"] } },
+      "topic": { "text": "Quán anh chắc không dẹp đâu.", "reply": ["Mong vậy.", "*Tiếng màn trập vang lên."], "effects": { "affinity": 1, "flags": ["thao_series"] } }
+    }
+  },
+  {
+    "id": "thao_02", "character": "thao", "title": "Tấm ảnh bị mưa", "arc": "thao", "arcStep": 2,
+    "conditions": { "minDay": 3, "flags": ["thao_series"], "minAffinity": 5 },
+    "expression": "sad",
+    "lines": [
+      "Em có một tấm ảnh chụp ông bán hủ tiếu gõ đầu hẻm này. Ba năm trước.",
+      "Tuần rồi em in ra định tặng ổng. Ổng mất rồi. Không ai trong xóm có ảnh ổng hết."
+    ],
+    "choices": {
+      "ask": { "text": "Em có đưa ảnh cho gia đình không?", "reply": ["Có. Bà vợ ôm tấm ảnh khóc ngay giữa vỉa hè.", "Lúc đó em mới hiểu mình chụp để làm gì."], "effects": { "affinity": 8, "flags": ["thao_purpose"] } },
+      "music": { "text": "Chuyển nhạc chậm lại, im một lúc.", "reply": ["*Tiếng quạt cây, tiếng xe xa.", "…Cảm ơn anh."], "effects": { "affinity": 7, "flags": ["thao_purpose"], "preset": "silent_frequency" } },
+      "treat": { "text": "Ly này cho người chụp những thứ sắp mất.", "reply": ["Anh nói câu đó làm em muốn chụp anh rồi đó."], "effects": { "affinity": 7, "treat": true, "flags": ["thao_purpose"] } },
+      "topic": { "text": "Thôi mình nói chuyện vui đi em.", "reply": ["Ừ… cũng được."], "effects": { "affinity": -3 } }
+    }
+  },
+  {
+    "id": "thao_03", "character": "thao", "title": "Tấm cuối cùng", "arc": "thao", "arcStep": 3,
+    "conditions": { "minDay": 6, "flags": ["thao_purpose"], "minAffinity": 12 },
+    "expression": "happy",
+    "lines": [
+      "Em muốn tấm cuối của bộ ảnh là quán anh, lúc đông người quen nhất.",
+      "Không phải lúc đông khách lạ. Lúc đông người quen."
+    ],
+    "choices": {
+      "ask": { "text": "Làm sao biết lúc nào là đông người quen nhất?", "reply": ["Là lúc anh không cần hỏi ai uống gì nữa.", "Em sẽ đợi."], "effects": { "affinity": 7, "flags": ["thao_photo"], "memory": "Thảo muốn tấm ảnh cuối là quán lúc đông người quen nhất." } },
+      "music": { "text": "Bật disco ball một lúc cho tấm ảnh.", "reply": ["*Những đốm sáng lướt qua mặt khách.", "*Tách."], "effects": { "affinity": 8, "flags": ["thao_photo"], "vibe": 6 } },
+      "treat": { "text": "Mời cả bàn một vòng nước cho tấm hình đẹp.", "reply": ["Anh chơi lớn ghê. Ai cũng cười kìa."], "effects": { "affinity": 8, "treat": true, "money": -60000, "flags": ["thao_photo"], "vibe": 8 } },
+      "topic": { "text": "Quán anh có gì đâu mà chụp.", "reply": ["Có anh."], "effects": { "affinity": 2, "flags": ["thao_photo"] } }
+    }
+  },
+  {
+    "id": "thao_04", "character": "thao", "title": "Triển lãm", "arc": "thao", "arcStep": 4,
+    "conditions": { "minDay": 10, "flags": ["thao_photo"], "minAffinity": 20 },
+    "expression": "happy",
+    "lines": [
+      "Bộ ảnh được nhận triển lãm ở một không gian nhỏ ở quận 3.",
+      "Em muốn mượn quán anh làm buổi khai mạc. Ngay trên vỉa hè. Chiếu ảnh lên cửa cuốn nhà bên."
+    ],
+    "choices": {
+      "ask": { "text": "Cửa cuốn nhà Bác Tư hả?", "reply": ["Em hỏi rồi. Bác nói được, miễn đừng mở nhạc to.", "Ổng còn đòi ngồi hàng đầu."], "effects": { "affinity": 8, "flags": ["thao_exhibit"], "reputation": 5 } },
+      "music": { "text": "Soạn riêng một set ambient cho đêm triển lãm.", "reply": ["Anh là người duy nhất em tin giao phần nhạc."], "effects": { "affinity": 8, "flags": ["thao_exhibit"] } },
+      "treat": { "text": "Đồ uống đêm khai mạc quán bao.", "reply": ["Vậy em in thêm tên quán lên poster."], "effects": { "affinity": 8, "money": -200000, "flags": ["thao_exhibit"], "reputation": 6 } },
+      "topic": { "text": "Để anh hỏi chi phí đã.", "reply": ["Ừ, anh cứ tính."], "effects": { "affinity": 0 } }
+    }
+  }
+]

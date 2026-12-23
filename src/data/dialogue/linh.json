@@ -1,0 +1,109 @@
+[
+  {
+    "id": "linh_01", "character": "linh", "title": "Một bài nhạc làm nhớ người", "arc": "linh", "arcStep": 1,
+    "conditions": { "minDay": 1 },
+    "expression": "neutral",
+    "lines": [
+      "*Linh kéo vành mũ xuống, mắt vẫn nhìn ra dòng xe.",
+      "Anh có bao giờ thấy một bài nhạc làm mình nhớ một người mà mình tưởng đã quên rồi không?"
+    ],
+    "choices": {
+      "ask": { "text": "Bài nào làm em nhớ vậy?", "reply": ["Em không biết tên. Chỉ nhớ có tiếng rè rè như radio bắt sóng không tới.", "Hồi nhỏ, tối nào em cũng nghe nó vọng ra từ đầu hẻm này.", "L:Đầu hẻm này luôn hả?", "Ừ. Ngay chỗ cột điện kia. Lạ ghê, em tưởng mình quên rồi."], "effects": { "affinity": 6, "flags": ["linh_opened"], "memory": "Linh nhớ một bài nhạc rè rè vọng ra từ đầu hẻm." } },
+      "music": { "text": "Im lặng, vặn nhỏ nhạc lại cho cô ấy nghe tiếng phố.", "reply": ["*Bạn hạ volume, để tiếng quạt và tiếng xe trôi vào.", "…Cảm ơn anh. Đôi khi em chỉ cần nghe phố thở."], "effects": { "affinity": 4, "preset": "rainy_sidewalk", "heat": -3 } },
+      "treat": { "text": "Mời cô ấy một ly bạc xỉu, nhà làm.", "reply": ["Ủa, sao anh biết em uống bạc xỉu?", "L:Lần trước em gọi hai ly liền.", "Anh để ý kỹ ghê. Vậy em ngồi thêm chút nữa."], "effects": { "affinity": 7, "treat": true, "satisfaction": 10 } },
+      "topic": { "text": "Hôm nay đường đông ha.", "reply": ["Ừ… đông thật.", "*Linh mỉm cười lịch sự rồi quay lại nhìn phố."], "effects": { "affinity": 0 } }
+    }
+  },
+  {
+    "id": "linh_02", "character": "linh", "title": "Cái ăng-ten trên cột điện", "arc": "linh", "arcStep": 2,
+    "conditions": { "minDay": 3, "seen": ["linh_01"], "minAffinity": 4 },
+    "expression": "neutral",
+    "lines": [
+      "Anh thấy cái móc sắt gỉ trên cột điện không? Chỗ dây quấn thành cuộn đó.",
+      "Hồi xưa ba em treo một cái ăng-ten lên đó. Mẹ em la quá trời, sợ bị bắt."
+    ],
+    "choices": {
+      "ask": { "text": "Ăng-ten để làm gì vậy em?", "reply": ["Để phát sóng. Ba em làm một cái đài nho nhỏ, phát nhạc cho cả xóm nghe mỗi tối.", "Không giấy phép, không quảng cáo. Chỉ có nhạc, với giọng ba đọc mấy lá thư người ta gửi.", "L:Nghe giống… cái quán này ghê."], "effects": { "affinity": 6, "flags": ["linh_father"], "memory": "Ba Linh từng phát một đài FM nhỏ cho cả xóm từ cột điện đầu hẻm." } },
+      "music": { "text": "Bật tiếng radio rè lên một chút.", "reply": ["*Tiếng FM noise lẫn vào guitar.", "…Giống y vậy. Anh làm em nổi da gà rồi đó."], "effects": { "affinity": 5, "flags": ["linh_father"], "preset": "broken_radio" } },
+      "treat": { "text": "Rót thêm cho em ly trà nóng.", "reply": ["Trà nóng giữa trời Sài Gòn, anh đúng là người kỳ lạ.", "Nhưng em thích. Ba em cũng uống trà nóng lúc đọc thư."], "effects": { "affinity": 5, "treat": true } },
+      "topic": { "text": "Giờ cột điện này dây nhợ chằng chịt quá.", "reply": ["Ừ, chắc chẳng ai nhớ cái ăng-ten đó nữa."], "effects": { "affinity": -1 } }
+    }
+  },
+  {
+    "id": "linh_03", "character": "linh", "title": "Tần số 0", "arc": "linh", "arcStep": 3,
+    "conditions": { "minDay": 4, "flags": ["linh_father"], "minAffinity": 10 },
+    "expression": "sad",
+    "lines": [
+      "Hôm qua em đọc tên quán trên biển hiệu. Sidewalk Sessions, Freq. 0.",
+      "Anh biết không… đài của ba em tên là “Tần Số 0”. Vì nó nằm ở chỗ không ai dò tới."
+    ],
+    "choices": {
+      "ask": { "text": "Em nghĩ đó là trùng hợp sao?", "reply": ["Em không tin trùng hợp. Ai đặt tên quán vậy anh?", "L:Ba anh. Ổng nói cái tên đó ổng nghe được từ một người bạn cũ.", "*Linh im lặng rất lâu.", "Vậy là… ba anh có nghe đài của ba em."], "effects": { "affinity": 8, "flags": ["linh_freq"], "memory": "Đài của ba Linh tên là Tần Số 0 — trùng với tên quán." } },
+      "music": { "text": "Chuyển sang preset Frequency Zero.", "reply": ["*Pad mở ra, radio thì thầm ở nền.", "Em không khóc đâu. Chỉ là bụi xe thôi."], "effects": { "affinity": 6, "flags": ["linh_freq"], "preset": "frequency_zero" } },
+      "treat": { "text": "Đặt một ly bạc xỉu xuống, không nói gì.", "reply": ["…Cảm ơn anh. Em kể tiếp sau nha."], "effects": { "affinity": 5, "treat": true, "flags": ["linh_freq"] } },
+      "topic": { "text": "Tên quán là do anh đọc trên mạng thôi.", "reply": ["À… vậy hả.", "*Linh kéo mũ xuống thấp hơn."], "effects": { "affinity": -5 } }
+    }
+  },
+  {
+    "id": "linh_04", "character": "linh", "title": "Cuốn băng cuối cùng", "arc": "linh", "arcStep": 4,
+    "conditions": { "minDay": 5, "flags": ["linh_freq"], "minAffinity": 15 },
+    "expression": "neutral",
+    "lines": [
+      "*Linh đặt lên bàn một cuốn băng cassette, nhãn viết tay đã phai: “TS0 — 1997 — buổi cuối”.",
+      "Mẹ em giữ nó hai mươi mấy năm. Nhà em không còn máy để nghe.",
+      "Anh… có thể mở nó ở đây không? Lúc nửa đêm, đúng giờ ba hay phát."
+    ],
+    "choices": {
+      "ask": { "text": "Em có chắc muốn nghe ở chỗ đông người không?", "reply": ["Không đông đâu. Lúc 0 giờ 30 chỉ còn mấy người quen.", "Em nghĩ ba sẽ muốn có người nghe cùng."], "effects": { "affinity": 6, "flags": ["linh_tape_given"], "memory": "Linh đưa cuốn băng 'TS0 — 1997 — buổi cuối', muốn nghe lúc 00:30." } },
+      "music": { "text": "Hứa sẽ chuẩn bị deck và tiếng vinyl crackle thật ấm.", "reply": ["Anh nói như DJ thật sự vậy.", "L:Anh là DJ thật mà.", "Ừ ha. Vậy em tin anh."], "effects": { "affinity": 7, "flags": ["linh_tape_given"] } },
+      "treat": { "text": "Mời một ly Frequency Zero.", "reply": ["Màu tím xanh này… giống cái đèn trên máy phát của ba em.", "Được, em giao cuốn băng cho anh."], "effects": { "affinity": 8, "treat": true, "flags": ["linh_tape_given"] } },
+      "topic": { "text": "Băng cũ vậy chắc hư rồi em.", "reply": ["Có thể. Nhưng em vẫn muốn thử.", "*Cô vẫn để cuốn băng lại trên quầy."], "effects": { "affinity": -2, "flags": ["linh_tape_given"] } }
+    }
+  },
+  {
+    "id": "linh_05", "character": "linh", "title": "Buổi phát cuối", "arc": "linh", "arcStep": 5, "priority": 5,
+    "conditions": { "minDay": 6, "flags": ["linh_tape_given"], "after": 295, "minAffinity": 18 },
+    "expression": "sad",
+    "lines": [
+      "*00:30. Bạn đặt cuốn băng vào chiếc deck cũ dưới quầy. Tiếng rè, rồi một giọng đàn ông trầm vang lên:",
+      "*“…Đây là Tần Số 0. Đêm nay là đêm cuối. Cảm ơn những ai đã thức cùng tôi…”",
+      "Là ba em. Giọng ba em đó anh."
+    ],
+    "choices": {
+      "ask": { "text": "Ba em… còn nói gì nữa không?", "reply": ["*“…Ai còn nghe, hãy giữ cái tần số này giùm tôi. Nó không thuộc về đài nào, chỉ thuộc về con phố.”", "Ba em mất năm đó. Em chưa từng nghe được buổi phát cuối.", "Cảm ơn anh. Thật sự cảm ơn anh."], "effects": { "affinity": 12, "flags": ["linh_tape_played"], "vibe": 10, "memory": "Cả quán đã nghe buổi phát cuối cùng của Tần Số 0." } },
+      "music": { "text": "Kéo nhỏ mọi channel, chỉ để lại vinyl crackle và giọng nói.", "reply": ["*Cả quán im lặng. Ngay cả tiếng xe máy cũng như chậm lại.", "…Anh làm đúng như ba em sẽ làm."], "effects": { "affinity": 12, "flags": ["linh_tape_played"], "preset": "silent_frequency", "heat": -10 } },
+      "treat": { "text": "Ngồi xuống cạnh cô ấy, rót hai ly trà.", "reply": ["*Hai người nghe đến hết mặt băng.", "Mai em vẫn sẽ tới. Ghế đỏ góc trái, như mọi khi."], "effects": { "affinity": 10, "treat": true, "flags": ["linh_tape_played"] } },
+      "topic": { "text": "Tắt băng, chuyển sang nhạc vui hơn.", "reply": ["*Linh đứng dậy, cầm lại cuốn băng.", "Không sao. Chắc em kỳ vọng nhiều quá."], "effects": { "affinity": -15, "flags": ["linh_tape_refused"] } }
+    }
+  },
+  {
+    "id": "linh_06", "character": "linh", "title": "Ghế đỏ góc trái", "arc": "linh", "arcStep": 6,
+    "conditions": { "minDay": 7, "flags": ["linh_tape_played"] },
+    "expression": "happy",
+    "lines": [
+      "Em quyết định rồi. Em sẽ viết một cuốn sách nhỏ về Tần Số 0.",
+      "Về những người thức khuya trên con phố này. Có cả quán của anh nữa, nếu anh cho phép."
+    ],
+    "choices": {
+      "ask": { "text": "Anh có được đọc trước không?", "reply": ["Chương đầu tiên em viết ở ngay cái bàn này.", "Anh sẽ là người đọc đầu tiên."], "effects": { "affinity": 8, "flags": ["linh_resolved"], "reputation": 3 } },
+      "music": { "text": "Bật lại đúng bài lần đầu em nghe ở quán.", "reply": ["Anh còn nhớ hả?", "Vậy là quán này cũng có ký ức của riêng nó rồi."], "effects": { "affinity": 8, "flags": ["linh_resolved"], "preset": "vietnamese_coffee" } },
+      "treat": { "text": "Ly này quán mời, mừng cuốn sách.", "reply": ["Em sẽ ghi vào lời cảm ơn: “một ly bạc xỉu không tính tiền”."], "effects": { "affinity": 8, "treat": true, "flags": ["linh_resolved"] } },
+      "topic": { "text": "Viết sách có ra tiền không em?", "reply": ["Không nhiều. Nhưng có những thứ không cần ra tiền mới đáng làm.", "Như cái quán này nè."], "effects": { "affinity": 2, "flags": ["linh_resolved"] } }
+    }
+  },
+  {
+    "id": "linh_07", "character": "linh", "title": "Người đọc thư", "arc": "linh", "arcStep": 7,
+    "conditions": { "minDay": 10, "flags": ["linh_resolved"], "minAffinity": 30 },
+    "expression": "happy",
+    "lines": [
+      "Em có ý này. Mỗi tối Chủ nhật, mình đọc một lá thư khách gửi, giống ba em ngày xưa.",
+      "Không cần micro to. Chỉ cần đủ cho mấy bàn ngoài này nghe."
+    ],
+    "choices": {
+      "ask": { "text": "Ai sẽ viết thư cho mình?", "reply": ["Ai cũng có một lá thư chưa gửi mà anh.", "Bác Tư chắc có cả xấp."], "effects": { "affinity": 6, "flags": ["letters_night"], "reputation": 4 } },
+      "music": { "text": "Thử micro ngay bây giờ.", "reply": ["*Tiếng micro rè nhẹ qua cặp loa đỏ. Mấy bàn quay lại nhìn, rồi mỉm cười."], "effects": { "affinity": 6, "flags": ["letters_night"], "vibe": 6 } },
+      "treat": { "text": "Ly đầu tiên của đêm đọc thư, quán mời.", "reply": ["Vậy là chốt nha anh chủ."], "effects": { "affinity": 6, "treat": true, "flags": ["letters_night"] } },
+      "topic": { "text": "Để anh suy nghĩ thêm.", "reply": ["Ừ, không vội. Phố vẫn ở đây mà."], "effects": { "affinity": 0 } }
+    }
+  }
+]

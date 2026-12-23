@@ -1,0 +1,69 @@
+{
+  "fps": [
+    {
+      "label": "menu-high",
+      "fps": 60,
+      "drawCalls": 608,
+      "triangles": 343731
+    },
+    {
+      "label": "night-high",
+      "fps": 60,
+      "drawCalls": 541,
+      "triangles": 276091
+    },
+    {
+      "label": "gameplay-high",
+      "fps": 60,
+      "drawCalls": 539,
+      "triangles": 243621
+    },
+    {
+      "label": "gameplay-medium",
+      "fps": 60,
+      "drawCalls": 444,
+      "triangles": 173573
+    },
+    {
+      "label": "gameplay-low",
+      "fps": 60,
+      "drawCalls": 246,
+      "triangles": 94641
+    },
+    {
+      "label": "mobile-low",
+      "fps": 60,
+      "drawCalls": 272,
+      "triangles": 121765
+    }
+  ],
+  "summary": {
+    "day": 1,
+    "money": 4904000,
+    "rep": 25.234662979397218,
+    "ledger": {
+      "revenue": 385000,
+      "tips": 9000,
+      "customers": 10,
+      "served": 10,
+      "complaints": 0
+    },
+    "history": [
+      {
+        "day": 1,
+        "revenue": 394000,
+        "expenses": 440000,
+        "customers": 10,
+        "satisfaction": 72,
+        "identity": 72,
+        "heat": 99
+      }
+    ],
+    "events": 4
+  },
+  "saved": {
+    "day": 2,
+    "money": 4368000
+  },
+  "errors": []
+}
